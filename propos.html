@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos - Paul Bastille Massé Portfolio</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Styles spécifiques pour la page À propos */
+        .about-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(255,255,255,0.1)"></path></svg>') no-repeat center center / cover;
+            opacity: 0.3;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .story-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .story-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .story-card h2 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .story-card h2 i {
+            color: #667eea;
+        }
+
+        .story-card p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .vision-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 4rem 2rem;
+            margin: 3rem 0;
+            border-radius: 0;
+        }
+
+        .vision-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .vision-section h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        .vision-section p {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .tech-badge {
+            background: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            color: #667eea;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .benefits-list {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .benefit-item:last-child {
+            border-bottom: none;
+        }
+
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f4fd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem auto;
+            max-width: 1000px;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .story-card {
+                padding: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">PBM Portfolio</a>
+            </div>
+            
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="electronique.html"><i class="fas fa-microchip"></i> Électronique</a></li>
+                <li><a href="permis.html"><i class="fas fa-car"></i> Permis</a></li>
+                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> Cursus</a></li>
+                <li><a href="competences.html"><i class="fas fa-tools"></i> Compétences</a></li>
+                <li><a href="sport.html"><i class="fas fa-running"></i> Sport</a></li>
+                <li><a href="langues.html"><i class="fas fa-language"></i> Langues</a></li>
+                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> Projets</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="loisirs.html"><i class="fas fa-heart"></i> Loisirs</a></li>
+                <li><a href="apropos.html" class="active"><i class="fas fa-info-circle"></i> À Propos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <h1><i class="fas fa-lightbulb"></i> L'Histoire de Ce Portfolio</h1>
+        <p>Découvrez pourquoi et comment j'ai conçu cette solution moderne pour remplacer le CV traditionnel</p>
+    </section>
+
+    <main class="story-section">
+        <!-- L'idée originale -->
+        <div class="story-card">
+            <h2><i class="fas fa-rocket"></i> L'Idée Révolutionnaire</h2>
+            <p>
+                Tout a commencé par une simple observation : <strong>pourquoi s'embarrasser avec des CVs papier en 2025 ?</strong> 
+                En tant que développeur passionné par l'innovation, j'ai eu l'idée de révolutionner la présentation professionnelle 
+                en créant quelque chose de bien plus complet et interactif qu'un simple CV.
+            </p>
+            <p>
+                L'objectif était clair : <em>faciliter le travail de présentation de mes compétences, organiser intelligemment 
+                mes activités, et créer un espace centralisé pour tout mon parcours professionnel.</em>
+            </p>
+        </div>
+
+        <!-- L'évolution du projet -->
+        <div class="story-card">
+            <h2><i class="fas fa-chart-line"></i> De CV à Écosystème Complet</h2>
+            <p>
+                Ce qui devait être un simple CV numérique est rapidement devenu quelque chose de beaucoup plus ambitieux. 
+                J'ai réalisé que je pouvais créer un <strong>véritable écosystème professionnel</strong> qui inclut :
+            </p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Parcours Complet</h3>
+                    <p>De ma naissance à mes projets futurs, une timeline interactive de mon évolution</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Compétences Techniques</h3>
+                    <p>Présentation détaillée de mes expertises en développement, électronique et design</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3>Portfolio Interactif</h3>
+                    <p>Mes réalisations concrètes avec captures d'écran et explications techniques</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>Documents Centralisés</h3>
+                    <p>Tous mes certificats, permis et justificatifs accessibles en un clic</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Contact Direct</h3>
+                    <p>Formulaires intégrés et liens directs vers mes réseaux professionnels</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Services & Réalisations</h3>
+                    <p>Présentation claire de ce que je propose et de mes accomplissements</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- La solution moderne -->
+        <div class="story-card">
+            <h2><i class="fas fa-globe"></i> Une Solution 100% Moderne</h2>
+            <p>
+                Imaginez la situation : au lieu d'envoyer un CV PDF qui peut se perdre ou devenir obsolète, 
+                <strong>j'envoie simplement un lien</strong>. L'employeur ou le client accède immédiatement à :
+            </p>
+            
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div>
+                        <strong>Un lien unique</strong> - Plus besoin de gérer plusieurs versions de CV
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-sync"></i>
+                    </div>
+                    <div>
+                        <strong>Toujours à jour</strong> - Mes informations sont mises à jour en temps réel
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div>
+                        <strong>Accessible partout</strong> - Sur ordinateur, tablette ou smartphone
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <div>
+                        <strong>Documents téléchargeables</strong> - Permis, certificats, tout est disponible instantanément
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div>
+                        <strong>Expérience immersive</strong> - Navigation fluide et découverte interactive
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pourquoi cette approche -->
+        <div class="vision-section">
+            <div class="vision-content">
+                <h2>Pourquoi Cette Approche ?</h2>
+                <p>
+                    En tant que professionnel du web et de l'électronique, je côtoie des recruteurs et clients 
+                    qui apprécient l'innovation. Quoi de mieux que de leur montrer mes compétences 
+                    <strong>directement par l'exemple</strong> ?
+                </p>
+                
+                <div class="tech-stack">
+                    <div class="tech-badge">
+                        <i class="fab fa-html5"></i> HTML5/CSS3
+                    </div>
+                    <div class="tech-badge">
+                        <i class="fab fa-js"></i> JavaScript
+                    </div>
+                    <div class="tech-badge">
+                        <i class="fas fa-mobile-alt"></i> Responsive Design
+                    </div>
+                    <div class="tech-badge">
+                        <i class="fas fa-rocket"></i> Performance
+                    </div>
+                    <div class="tech-badge">
+                        <i class="fas fa-shield-alt"></i> Sécurisé
+                    </div>
+                </div>
+                
+                <p>
+                    Ce portfolio démontre concrètement ma maîtrise du développement front-end, 
+                    mon sens du design, et ma capacité à créer des solutions pratiques et élégantes.
+                </p>
+            </div>
+        </div>
+
+        <!-- Statistiques du projet -->
+        <div class="story-card">
+            <h2><i class="fas fa-chart-bar"></i> Le Projet en Chiffres</h2>
+            
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Sections Interactives</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Responsive</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Documents Téléchargeables</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Mises à Jour Possibles</div>
+                </div>
+            </div>
+            
+            <p>
+                Ce site représente des heures de développement, de réflexion sur l'expérience utilisateur, 
+                et d'optimisation pour offrir la meilleure présentation possible de mon profil professionnel.
+            </p>
+        </div>
+
+        <!-- L'avenir -->
+        <div class="story-card">
+            <h2><i class="fas fa-telescope"></i> Vision d'Avenir</h2>
+            <p>
+                Cette plateforme continuera d'évoluer avec mes compétences et mes projets. 
+                J'envisage d'ajouter prochainement :
+            </p>
+            <ul style="color: #666; line-height: 1.8; font-size: 1.1rem; margin-left: 2rem;">
+                <li>🔒 Système d'authentification pour l'accès aux documents sensibles</li>
+                <li>📊 Analytics avancés pour suivre les visites des recruteurs</li>
+                <li>💬 Système de chat intégré pour les échanges directs</li>
+                <li>🌍 Version multilingue (anglais, espagnol)</li>
+                <li>🎨 Thèmes personnalisables selon le secteur d'activité</li>
+            </ul>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h2>Prêt à Découvrir Mon Univers ?</h2>
+            <p>
+                Maintenant que vous connaissez l'histoire, explorez librement toutes les sections 
+                de ce portfolio interactif. Chaque page a été conçue pour vous offrir une expérience unique !
+            </p>
+            
+            <div class="cta-buttons">
+                <a href="projets.html" class="cta-button">
+                    <i class="fas fa-eye"></i>
+                    Voir Mes Projets
+                </a>
+                <a href="competences.html" class="cta-button">
+                    <i class="fas fa-tools"></i>
+                    Découvrir Mes Compétences
+                </a>
+                <a href="contact.html" class="cta-button">
+                    <i class="fas fa-handshake"></i>
+                    Collaborons Ensemble
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
+            <p>Développé avec passion ❤️ - Une approche moderne du portfolio professionnel</p>
+        </div>
+    </footer>
+
+    <script src="static/script.js"></script>
+</body>
+</html>

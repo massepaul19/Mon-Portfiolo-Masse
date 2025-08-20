@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compétences - Paul Bastille Massé Portfolio</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="/cdn.conveythis.com/javascript/conveythis.js?api_key=pub.azc73a5e8e3a0659093a2eaefb0e3ff"></script>
+    <style>
+        /* Styles spécifiques pour la page compétences */
+        .competences-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .competences-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="rgba(255,255,255,0.1)"></path></svg>') no-repeat center center / cover;
+            opacity: 0.3;
+        }
+
+        .competences-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .competences-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .competences-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .skill-section {
+            background: white;
+            border-radius: 20px;
+            margin: 3rem 0;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+        }
+
+        .skill-section.development::before {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+
+        .skill-section.systems::before {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+        }
+
+        .skill-section.electronics::before {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+        }
+
+        .skill-section.design::before {
+            background: linear-gradient(135deg, #E91E63, #C2185B);
+        }
+
+        .skill-section.analytics::before {
+            background: linear-gradient(135deg, #9C27B0, #7B1FA2);
+        }
+
+        .skill-section.creative::before {
+            background: linear-gradient(135deg, #FF5722, #D84315);
+        }
+
+        .skill-section.sport::before {
+            background: linear-gradient(135deg, #607D8B, #455A64);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .section-icon.development { background: linear-gradient(135deg, #4CAF50, #45a049); }
+        .section-icon.systems { background: linear-gradient(135deg, #2196F3, #1976D2); }
+        .section-icon.electronics { background: linear-gradient(135deg, #FF9800, #F57C00); }
+        .section-icon.design { background: linear-gradient(135deg, #E91E63, #C2185B); }
+        .section-icon.analytics { background: linear-gradient(135deg, #9C27B0, #7B1FA2); }
+        .section-icon.creative { background: linear-gradient(135deg, #FF5722, #D84315); }
+        .section-icon.sport { background: linear-gradient(135deg, #607D8B, #455A64); }
+
+        .section-title {
+            flex: 1;
+        }
+
+        .section-title h2 {
+            color: #333;
+            font-size: 2.2rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .skill-level {
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .level-bar {
+            flex: 1;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .level-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .level-fill.expert { width: 90%; background: linear-gradient(90deg, #4CAF50, #45a049); }
+        .level-fill.advanced { width: 80%; background: linear-gradient(90deg, #2196F3, #1976D2); }
+        .level-fill.intermediate { width: 70%; background: linear-gradient(90deg, #FF9800, #F57C00); }
+        .level-fill.beginner { width: 60%; background: linear-gradient(90deg, #FF5722, #D84315); }
+
+        .level-text {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .tool-badge {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: #555;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tool-badge:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .summary-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .summary-section h2 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-section p {
+            color: #666;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .expertise-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .competences-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .skill-section {
+                padding: 2rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .competences-container {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">PBM Portfolio</a>
+            </div>
+            
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="electronique.html"><i class="fas fa-microchip"></i> Électronique</a></li>
+                <li><a href="permis.html"><i class="fas fa-car"></i> Permis</a></li>
+                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> Cursus</a></li>
+                <li><a href="competences.html" class="active"><i class="fas fa-tools"></i> Compétences</a></li>
+                <li><a href="sport.html"><i class="fas fa-running"></i> Sport</a></li>
+                <li><a href="langues.html"><i class="fas fa-language"></i> Langues</a></li>
+                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> Projets</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="loisirs.html"><i class="fas fa-heart"></i> Loisirs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="competences-hero">
+        <h1><i class="fas fa-tools"></i> Mes Compétences</h1>
+        <p>Un aperçu complet de mon expertise technique, créative et professionnelle acquise au fil des années</p>
+    </section>
+
+    <main class="competences-container">
+        
+        <!-- Section Programmation & Développement -->
+        <section class="skill-section development">
+            <div class="section-header">
+                <div class="section-icon development">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Programmation & Développement Web</h2>
+                    <p>Création d'applications complètes et solutions logicielles</p>
+                </div>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fab fa-python"></i> Python
+                    </div>
+                    <div class="skill-description">
+                        Développement d'applications, automation, scripts et analyse de données
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill advanced"></div>
+                        </div>
+                        <span class="level-text">Avancé</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-flask"></i> Flask
+                    </div>
+                    <div class="skill-description">
+                        Framework web Python pour créer des applications web robustes et scalables
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill intermediate"></div>
+                        </div>
+                        <span class="level-text">Intermédiaire</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fab fa-html5"></i> HTML5/CSS3
+                    </div>
+                    <div class="skill-description">
+                        Développement front-end moderne, responsive design et interfaces utilisateur
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill expert"></div>
+                        </div>
+                        <span class="level-text">Expert</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fab fa-js-square"></i> JavaScript
+                    </div>
+                    <div class="skill-description">
+                        Interactions dynamiques, DOM manipulation et développement front-end
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill advanced"></div>
+                        </div>
+                        <span class="level-text">Avancé</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-code"></i> C/C++
+                    </div>
+                    <div class="skill-description">
+                        Programmation système, algorithmes et développement d'applications natives
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill intermediate"></div>
+                        </div>
+                        <span class="level-text">Intermédiaire</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-database"></i> Bases de Données
+                    </div>
+                    <div class="skill-description">
+                        MySQL, PostgreSQL - Conception, requêtes SQL et gestion de données
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill advanced"></div>
+                        </div>
+                        <span class="level-text">Avancé</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tools-list">
+                <span class="tool-badge">VS Code</span>
+                <span class="tool-badge">Git/GitHub</span>
+                <span class="tool-badge">Bootstrap</span>
+                <span class="tool-badge">jQuery</span>
+                <span class="tool-badge">SQLite</span>
+                <span class="tool-badge">MySQL</span>
+                <span class="tool-badge">PostgreSQL</span>
+                <span class="tool-badge">Code::Blocks</span>
+                <span class="tool-badge">GCC Compiler</span>
+            </div>
+        </section>
+
+        <!-- Section Systèmes & Administration -->
+        <section class="skill-section systems">
+            <div class="section-header">
+                <div class="section-icon systems">
+                    <i class="fas fa-server"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Systèmes & Administration</h2>
+                    <p>Maîtrise des environnements multi-OS et outils informatiques</p>
+                </div>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fab fa-linux"></i> Linux
+                    </div>
+                    <div class="skill-description">
+                        Administration système, ligne de commande, configuration serveur
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill advanced"></div>
+                        </div>
+                        <span class="level-text">Avancé</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fab fa-windows"></i> Windows
+                    </div>
+                    <div class="skill-description">
+                        Support technique, dépannage, optimisation et administration
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill expert"></div>
+                        </div>
+                        <span class="level-text">Expert</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-laptop"></i> Manipulation Ordinateur
+                    </div>
+                    <div class="skill-description">
+                        Assemblage PC, diagnostic matériel, maintenance et réparation
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill expert"></div>
+                        </div>
+                        <span class="level-text">Expert</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-tools"></i> Outils Informatiques
+                    </div>
+                    <div class="skill-description">
+                        Suite bureautique, outils de productivité et logiciels spécialisés
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill advanced"></div>
+                        </div>
+                        <span class="level-text">Avancé</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tools-list">
+                <span class="tool-badge">Ubuntu</span>
+                <span class="tool-badge">Terminal</span>
+                <span class="tool-badge">PowerShell</span>
+                <span class="tool-badge">VirtualBox</span>
+                <span class="tool-badge">Office Suite</span>
+                <span class="tool-badge">Disk Management</span>
+            </div>
+        </section>
+
+        <!-- Section Électronique & IoT -->
+        <section class="skill-section electronics">
+            <div class="section-header">
+                <div class="section-icon electronics">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Électronique & Systèmes Embarqués</h2>
+                    <p>Conception et réalisation de projets électroniques innovants</p>
+                </div>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-microchip"></i> Arduino
+                    </div>
+                    <div class="skill-description">
+                        Programmation, prototypage et développement de projets IoT
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill expert"></div>
+                        </div>
+                        <span class="level-text">Expert</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-wifi"></i> ESP32/ESP8266
+                    </div>
+                    <div class="skill-description">
+                        Développement IoT, communication WiFi et projets connectés
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill advanced"></div>
+                        </div>
+                        <span class="level-text">Avancé</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-home"></i> Domotique
+                    </div>
+                    <div class="skill-description">
+                        Systèmes d'automatisation résidentielle et contrôle intelligent
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill intermediate"></div>
+                        </div>
+                        <span class="level-text">Intermédiaire</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-circuit-board"></i> Conception Circuits
+                    </div>
+                    <div class="skill-description">
+                        Design PCB, schémas électroniques et prototypage avancé
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill intermediate"></div>
+                        </div>
+                        <span class="level-text">Intermédiaire</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tools-list">
+                <span class="tool-badge">Tinkercad</span>
+                <span class="tool-badge">Arduino IDE</span>
+                <span class="tool-badge">Fritzing</span>
+                <span class="tool-badge">Multimètre</span>
+                <span class="tool-badge">Oscilloscope</span>
+                <span class="tool-badge">Breadboard</span>
+            </div>
+        </section>
+
+        <!-- Section Design & Créativité -->
+        <section class="skill-section design">
+            <div class="section-header">
+                <div class="section-icon design">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Design Graphique & Créativité</h2>
+                    <p>Création visuelle et conception graphique professionnelle</p>
+                </div>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-paint-brush"></i> Canva Design
+                    </div>
+                    <div class="skill-description">
+                        Création de visuels professionnels, présentations et supports marketing
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill expert"></div>
+                        </div>
+                        <span class="level-text">Expert</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-image"></i> GIMP
+                    </div>
+                    <div class="skill-description">
+                        Retouche photo, manipulation d'images et création graphique avancée
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill advanced"></div>
+                        </div>
+                        <span class="level-text">Avancé</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-cube"></i> Modélisation 3D
+                    </div>
+                    <div class="skill-description">
+                        Conception de modèles 3D pour prototypage et visualisation
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill intermediate"></div>
+                        </div>
+                        <span class="level-text">Intermédiaire</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-copyright"></i> Création de Logos
+                    </div>
+                    <div class="skill-description">
+                        Design d'identité visuelle et création de logos professionnels
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill advanced"></div>
+                        </div>
+                        <span class="level-text">Avancé</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-file-image"></i> Design de Posters
+                    </div>
+                    <div class="skill-description">
+                        Création d'affiches publicitaires, événementielles et promotionnelles
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill advanced"></div>
+                        </div>
+                        <span class="level-text">Avancé</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-file-alt"></i> Rapports & Documents
+                    </div>
+                    <div class="skill-description">
+                        Conception de rapports professionnels, présentations et documentation
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill expert"></div>
+                        </div>
+                        <span class="level-text">Expert</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tools-list">
+                <span class="tool-badge">Canva Pro</span>
+                <span class="tool-badge">GIMP</span>
+                <span class="tool-badge">Blender</span>
+                <span class="tool-badge">Inkscape</span>
+                <span class="tool-badge">Figma</span>
+                <span class="tool-badge">Adobe Creative</span>
+                <span class="tool-badge">PowerPoint</span>
+                <span class="tool-badge">Google Slides</span>
+                <span class="tool-badge">LaTeX</span>
+            </div>
+        </section>
+
+        <!-- Section Analytics & Données -->
+        <section class="skill-section analytics">
+            <div class="section-header">
+                <div class="section-icon analytics">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Analyse de Données & Analytics</h2>
+                    <p>Mesure de performance et analyse comportementale</p>
+                </div>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-chart-pie"></i> Matomo Analytics
+                    </div>
+                    <div class="skill-description">
+                        Implémentation et analyse de données de trafic web respectueuses de la vie privée
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill advanced"></div>
+                        </div>
+                        <span class="level-text">Avancé</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-database"></i> Analyse de Données
+                    </div>
+                    <div class="skill-description">
+                        Traitement et visualisation de données avec Python et outils spécialisés
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill intermediate"></div>
+                        </div>
+                        <span class="level-text">Intermédiaire</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-search"></i> SEO & Performance
+                    </div>
+                    <div class="skill-description">
+                        Optimisation pour moteurs de recherche et amélioration des performances web
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill intermediate"></div>
+                        </div>
+                        <span class="level-text">Intermédiaire</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tools-list">
+                <span class="tool-badge">Matomo</span>
+                <span class="tool-badge">Google Analytics</span>
+                <span class="tool-badge">Pandas</span>
+                <span class="tool-badge">Excel</span>
+                <span class="tool-badge">Power BI</span>
+            </div>
+        </section>
+
+        <!-- Section Production & Impression -->
+        <section class="skill-section creative">
+            <div class="section-header">
+                <div class="section-icon creative">
+                    <i class="fas fa-print"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Sérigraphie & Production</h2>
+                    <p>Réalisation physique et impression professionnelle</p>
+                </div>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-tshirt"></i> Sérigraphie
+                    </div>
+                    <div class="skill-description">
+                        Technique d'impression sur textile et supports divers
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill intermediate"></div>
+                        </div>
+                        <span class="level-text">Intermédiaire</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-print"></i> Impression Numérique
+                    </div>
+                    <div class="skill-description">
+                        Impression haute qualité sur différents supports et matériaux
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill advanced"></div>
+                        </div>
+                        <span class="level-text">Avancé</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-box"></i> Production Physique
+                    </div>
+                    <div class="skill-description">
+                        De la conception à la réalisation de produits physiques et prototypes
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill intermediate"></div>
+                        </div>
+                        <span class="level-text">Intermédiaire</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-cut"></i> Découpe & Finition
+                    </div>
+                    <div class="skill-description">
+                        Techniques de découpe, assemblage et finition professionnelle
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill intermediate"></div>
+                        </div>
+                        <span class="level-text">Intermédiaire</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tools-list">
+                <span class="tool-badge">Écrans sérigraphie</span>
+                <span class="tool-badge">Raclettes</span>
+                <span class="tool-badge">Encres textiles</span>
+                <span class="tool-badge">Imprimantes pro</span>
+                <span class="tool-badge">Vinyle de découpe</span>
+                <span class="tool-badge">Presse à chaud</span>
+            </div>
+        </section>
+
+        <!-- Section Sport & Leadership -->
+        <section class="skill-section sport">
+            <div class="section-header">
+                <div class="section-icon sport">
+                    <i class="fas fa-futbol"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Sport & Développement Personnel</h2>
+                    <p>Compétences acquises dans le cadre sportif et associatif</p>
+                </div>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-users"></i> Esprit d'Équipe
+                    </div>
+                    <div class="skill-description">
+                        Collaboration efficace, communication et synergie de groupe développées au football
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill expert"></div>
+                        </div>
+                        <span class="level-text">Expert</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-trophy"></i> Leadership Sportif
+                    </div>
+                    <div class="skill-description">
+                        Capacité de motivation, gestion d'équipe et performance sous pression
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill advanced"></div>
+                        </div>
+                        <span class="level-text">Avancé</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-clock"></i> Gestion du Temps
+                    </div>
+                    <div class="skill-description">
+                        Équilibre entre études, sport et projets personnels
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill expert"></div>
+                        </div>
+                        <span class="level-text">Expert</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <i class="fas fa-target"></i> Persévérance
+                    </div>
+                    <div class="skill-description">
+                        Détermination et capacité à surmonter les obstacles pour atteindre ses objectifs
+                    </div>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill expert"></div>
+                        </div>
+                        <span class="level-text">Expert</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tools-list">
+                <span class="tool-badge">Football depuis 2016</span>
+                <span class="tool-badge">Jeux inter-lycées</span>
+                <span class="tool-badge">Formation académie</span>
+                <span class="tool-badge">Compétitions</span>
+                <span class="tool-badge">Entraînement régulier</span>
+            </div>
+        </section>
+
+        <!-- Section Résumé des Compétences -->
+        <section class="summary-section">
+            <h2>Synthèse de Mon Expertise</h2>
+            <p>
+                Avec plus de 4 années d'expérience en informatique et une passion constante pour l'innovation, 
+                je combine des compétences techniques solides avec une créativité développée et un esprit d'équipe 
+                forgé par le sport. Cette polyvalence me permet d'aborder chaque projet avec une vision globale 
+                et des solutions adaptées.
+            </p>
+            
+            <div class="expertise-stats">
+                <div class="stat-card">
+                    <div class="stat-number">7+</div>
+                    <div class="stat-label">Domaines d'Expertise</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Technologies Maîtrisées</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Années de Passion Sport</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Motivation d'Apprendre</div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 2rem; font-style: italic;">
+                "La technologie n'est limitée que par notre imagination. Chaque compétence acquise 
+                ouvre de nouvelles possibilités de création et d'innovation."
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
+            <p>Un développeur polyvalent au service de l'innovation ❤️</p>
+        </div>
+    </footer>
+
+    <script src="static/script.js"></script>
+</body>
+</html>

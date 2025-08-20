@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permis de Conduire - Paul Bastille Massé</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="/cdn.conveythis.com/javascript/conveythis.js?api_key=pub.azc73a5e8e3a0659093a2eaefb0e3ff"></script>
+    <style>
+        .permis-hero {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .permis-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="60" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .permis-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .permis-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .permis-hero-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .permis-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 90px 20px;
+        }
+
+        .timeline-permis {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .timeline-permis::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff6b35, #f7931e);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 0 30px;
+            border-left: 5px solid #ff6b35;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .timeline-date {
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .timeline-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .timeline-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .permis-gallery {
+            margin: 60px 0;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .gallery-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 2px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .gallery-caption h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .gallery-caption p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .success-banner {
+            background: linear-gradient(135deg, #ff8c42, #ff6b35);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .success-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255,255,255,0.1),
+                rgba(255,255,255,0.1) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            animation: moveStripes 20s linear infinite;
+        }
+
+        @keyframes moveStripes {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .success-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .auto-ecole-info {
+            background: #fff5f0;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border-left: 5px solid #ff6b35;
+        }
+
+        .auto-ecole-info h3 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-item i {
+            color: #ff6b35;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .permis-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .timeline-permis::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+            }
+            
+            .timeline-marker {
+                left: 20px !important;
+                transform: translateX(-50%);
+            }
+            
+            .timeline-content {
+                margin-left: 60px;
+                margin-right: 0;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">PBM Portfolio</a>
+            </div>
+            
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="electronique.html"><i class="fas fa-microchip"></i> Électronique</a></li>
+                <li><a href="permis.html" class="active"><i class="fas fa-car"></i> Permis</a></li>
+                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> Cursus</a></li>
+                <li><a href="competences.html"><i class="fas fa-tools"></i> Compétences</a></li>
+                <li><a href="sport.html"><i class="fas fa-running"></i> Sport</a></li>
+                <li><a href="langues.html"><i class="fas fa-language"></i> Langues</a></li>
+                <li><a href="analyse.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> Projets</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="loisirs.html"><i class="fas fa-heart"></i> Loisirs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Section Hero -->
+    <section class="permis-hero">
+        <div class="permis-hero-content">
+            <div class="permis-hero-icon">
+                <i class="fas fa-car"></i>
+            </div>
+            <h1>Mon Permis de Conduire</h1>
+            <p>Parcours vers l'autonomie et la mobilité</p>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="permis-content">
+        
+        <!-- Auto-école Info -->
+        <div class="auto-ecole-info">
+            <h3><i class="fas fa-school"></i> Formation à l'Auto-École Kassap</h3>
+            <p>Une formation complète et professionnelle pour obtenir mon permis de conduire en toute sérénité.</p>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fas fa-book"></i>
+                    <span>Cours théoriques complets</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-steering-wheel"></i>
+                    <span>Formation pratique intensive</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-certificate"></i>
+                    <span>Préparation aux examens</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-users"></i>
+                    <span>Encadrement professionnel</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline du parcours -->
+        <div class="timeline-permis">
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <i class="fas fa-play"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Octobre 2023</div>
+                    <div class="timeline-title">Début de la Formation</div>
+                    <div class="timeline-description">
+                        Inscription à l'auto-école Kassap pour débuter mon parcours vers l'obtention du permis de conduire. 
+                        Début des cours théoriques pour apprendre le code de la route et les règles de sécurité routière.
+                    </div>
+                    <div class="timeline-tag">Formation Théorique</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Octobre - Decembre 2023</div>
+                    <div class="timeline-title">Cours Théoriques</div>
+                    <div class="timeline-description">
+                        Apprentissage intensif du code de la route, étude des panneaux de signalisation, 
+                        règles de priorité, conduite défensive et sécurité routière. Préparation aux examens blancs.
+                    </div>
+                    <div class="timeline-tag">Code de la Route</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <i class="fas fa-steering-wheel"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Novembre- Decembre 2023</div>
+                    <div class="timeline-title">Formation Pratique</div>
+                    <div class="timeline-description">
+                        Début des cours de conduite pratique avec un moniteur expérimenté. 
+                        Apprentissage des manœuvres, stationnement, conduite en ville et sur route.
+                    </div>
+                    <div class="timeline-tag">Conduite Pratique</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Janvier 2024</div>
+                    <div class="timeline-title">Examens du Permis</div>
+                    <div class="timeline-description">
+                        Passage des examens théorique et pratique du permis de conduire. 
+                        Réussite aux deux épreuves grâce à une préparation rigoureuse.
+                    </div>
+                    <div class="timeline-tag">Examens</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bannière de succès -->
+        <div class="success-banner">
+            <div class="success-content">
+                <div class="success-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2>Permis Obtenu avec Succès !</h2>
+                <p>Réussite aux examens du permis de conduire en 2024</p>
+            </div>
+        </div>
+
+        <div class="timeline-permis">
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2025</div>
+                    <div class="timeline-title">Retrait du Permis Définitif</div>
+                    <div class="timeline-description">
+                        Retrait officiel de mon permis de conduire définitif cette année. 
+                        Je dispose maintenant de tous les documents nécessaires pour conduire en toute légalité.
+                    </div>
+                    <div class="timeline-tag">Permis Définitif</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Galerie Photos -->
+        <section class="permis-gallery">
+            <h2 class="gallery-title">Documents et Photos</h2>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="static/permis.jpeg" alt="Dossier de demande de permis" onerror="this.src='https://via.placeholder.com/400x250/667eea/ffffff?text=Dossier+Permis'">
+                    <div class="gallery-caption">
+                        <h3>Dossier de Demande</h3>
+                        <p>Dossier complet pour la demande de permis de conduire avec tous les documents requis</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="static/permis-recto.jpg" alt="Recto du permis de conduire" onerror="this.src='https://via.placeholder.com/400x250/11998e/ffffff?text=Permis+Recto'">
+                    <div class="gallery-caption">
+                        <h3>Permis - Recto</h3>
+                        <p>Face avant de mon permis de conduire officiel</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="static/permis-verso.jpg" alt="Verso du permis de conduire" onerror="this.src='https://via.placeholder.com/400x250/38ef7d/ffffff?text=Permis+Verso'">
+                    <div class="gallery-caption">
+                        <h3>Permis - Verso</h3>
+                        <p>Face arrière de mon permis de conduire avec les informations complémentaires</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Informations supplémentaires -->
+        <div class="auto-ecole-info">
+            <h3><i class="fas fa-info-circle"></i> Informations sur le Permis</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Obtenu en 2024</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-car"></i>
+                    <span>Catégorie B (Véhicules légers)</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Valide au Cameroun</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Conduite responsable et sécurisée</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
+            <p>Développé avec passion ❤️</p>
+        </div>
+    </footer>
+
+    <script src="static/script.js"></script>
+    
+    <script>
+        // Animation d'entrée pour les éléments de la timeline
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer tous les éléments de timeline
+        document.querySelectorAll('.timeline-content, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Animation au clic sur les images de la galerie
+        document.querySelectorAll('.gallery-item img').forEach(img => {
+            img.addEventListener('click', () => {
+                // Création d'une modale simple pour agrandir l'image
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.9);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 1000;
+                    cursor: pointer;
+                `;
+                
+                const modalImg = document.createElement('img');
+                modalImg.src = img.src;
+                modalImg.style.cssText = `
+                    max-width: 90%;
+                    max-height: 90%;
+                    object-fit: contain;
+                    border-radius: 10px;
+                `;
+                
+                modal.appendChild(modalImg);
+                document.body.appendChild(modal);
+                
+                modal.addEventListener('click', () => {
+                    document.body.removeChild(modal);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langues - Paul Bastille Massé Portfolio</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="/cdn.conveythis.com/javascript/conveythis.js?api_key=pub.azc73a5e8e3a0659093a2eaefb0e3ff"></script>
+    <style>
+        /* Styles pour la page langues */
+        .languages-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .languages-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        }
+
+        .languages-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .languages-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .languages-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .language-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .language-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .language-card:hover::before {
+            width: 10px;
+        }
+
+        .language-card.native::before {
+            background: linear-gradient(to bottom, #00b09b, #96c93d);
+        }
+
+        .language-card.intermediate::before {
+            background: linear-gradient(to bottom, #ffd89b, #19547b);
+        }
+
+        .language-card.beginner::before {
+            background: linear-gradient(to bottom, #fc466b, #3f5efb);
+        }
+
+        .language-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .language-flag {
+            width: 60px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .language-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+            margin: 0;
+        }
+
+        .language-level {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: auto;
+        }
+
+        .level-native {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            color: white;
+        }
+
+        .level-intermediate {
+            background: linear-gradient(135deg, #ffd89b, #19547b);
+            color: white;
+        }
+
+        .level-beginner {
+            background: linear-gradient(135deg, #fc466b, #3f5efb);
+            color: white;
+        }
+
+        .language-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .skill-category h4 {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .skill-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .skill-label {
+            min-width: 100px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .skill-progress {
+            flex: 1;
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1.5s ease;
+            position: relative;
+        }
+
+        .skill-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .native-fill { background: linear-gradient(90deg, #00b09b, #96c93d); }
+        .intermediate-fill { background: linear-gradient(90deg, #ffd89b, #19547b); }
+        .beginner-fill { background: linear-gradient(90deg, #fc466b, #3f5efb); }
+
+        .skill-percentage {
+            min-width: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .language-description {
+            color: #666;
+            line-height: 1.7;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .language-achievements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .achievement-tag {
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .learning-goals {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .learning-goals h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .learning-goals p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        .future-languages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .future-lang-card {
+            background: white;
+            border: 2px dashed #ddd;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .future-lang-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+        }
+
+        .future-lang-card .flag {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .future-lang-card h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .future-lang-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .languages-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .language-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .languages-container {
+                padding: 2rem 1rem;
+            }
+            
+            .future-languages {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation d'entrée */
+        .language-card {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .language-card:nth-child(1) { animation-delay: 0.1s; }
+        .language-card:nth-child(2) { animation-delay: 0.2s; }
+        .language-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">PBM Portfolio</a>
+            </div>
+            
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="electronique.html"><i class="fas fa-microchip"></i> Électronique</a></li>
+                <li><a href="permis.html"><i class="fas fa-car"></i> Permis</a></li>
+                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> Cursus</a></li>
+                <li><a href="competences.html"><i class="fas fa-tools"></i> Compétences</a></li>
+                <li><a href="sport.html"><i class="fas fa-running"></i> Sport</a></li>
+                <li><a href="langues.html" class="active"><i class="fas fa-language"></i> Langues</a></li>
+                <li><a href="analyse.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> Projets</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="loisirs.html"><i class="fas fa-heart"></i> Loisirs</a></li>
+                <li><a href="propos.html"><i class="fas fa-heart"></i> A Propos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="languages-hero">
+        <div class="container">
+            <h1><i class="fas fa-globe"></i> Mes Compétences Linguistiques</h1>
+            <p>Communication multilingue et ouverture culturelle</p>
+        </div>
+    </section>
+
+    <main class="languages-container">
+        <!-- Français - Langue Maternelle -->
+        <div class="language-card native">
+            <div class="language-header">
+                <div class="language-flag">🇫🇷</div>
+                <h2 class="language-name">Français</h2>
+                <span class="language-level level-native">Natif</span>
+            </div>
+            
+            <div class="language-details">
+                <div class="skill-category">
+                    <h4><i class="fas fa-comments"></i> Expression Orale</h4>
+                    <div class="skill-bars">
+                        <div class="skill-bar">
+                            <span class="skill-label">Fluidité</span>
+                            <div class="skill-progress">
+                                <div class="skill-fill native-fill" style="width: 95%"></div>
+                            </div>
+                            <span class="skill-percentage">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <span class="skill-label">Précision</span>
+                            <div class="skill-progress">
+                                <div class="skill-fill native-fill" style="width: 90%"></div>
+                            </div>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h4><i class="fas fa-book"></i> Expression Écrite</h4>
+                    <div class="skill-bars">
+                        <div class="skill-bar">
+                            <span class="skill-label">Rédaction</span>
+                            <div class="skill-progress">
+                                <div class="skill-fill native-fill" style="width: 95%"></div>
+                            </div>
+                            <span class="skill-percentage">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <span class="skill-label">Orthographe</span>
+                            <div class="skill-progress">
+                                <div class="skill-fill native-fill" style="width: 90%"></div>
+                            </div>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          
+            <div class="language-achievements">
+                <span class="achievement-tag">
+                    <i class="fas fa-graduation-cap"></i> Formation académique
+                </span>
+                
+                <span class="achievement-tag">
+                    <i class="fas fa-code"></i> Documentation technique
+                </span>
+            </div>
+        </div>
+
+        <!-- Anglais - Niveau Intermédiaire -->
+        <div class="language-card intermediate">
+            <div class="language-header">
+                <div class="language-flag">🇺🇸</div>
+                <h2 class="language-name">Anglais</h2>
+                <span class="language-level level-intermediate">Intermédiaire</span>
+            </div>
+            
+            <div class="language-details">
+                <div class="skill-category">
+                    <h4><i class="fas fa-ear"></i> Compréhension</h4>
+                    <div class="skill-bars">
+                        <div class="skill-bar">
+                            <span class="skill-label">Écoute</span>
+                            <div class="skill-progress">
+                                <div class="skill-fill intermediate-fill" style="width: 70%"></div>
+                            </div>
+                            <span class="skill-percentage">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <span class="skill-label">Lecture</span>
+                            <div class="skill-progress">
+                                <div class="skill-fill intermediate-fill" style="width: 75%"></div>
+                            </div>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h4><i class="fas fa-microphone"></i> Expression</h4>
+                    <div class="skill-bars">
+                        <div class="skill-bar">
+                            <span class="skill-label">Oral</span>
+                            <div class="skill-progress">
+                                <div class="skill-fill intermediate-fill" style="width: 60%"></div>
+                            </div>
+                            <span class="skill-percentage">60%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <span class="skill-label">Écrit</span>
+                            <div class="skill-progress">
+                                <div class="skill-fill intermediate-fill" style="width: 65%"></div>
+                            </div>
+                            <span class="skill-percentage">65%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="language-description">
+                <strong>Bonne compréhension</strong> de l'anglais, particulièrement dans le domaine technique et informatique. 
+                Capable de lire la documentation technique, suivre des tutoriels et comprendre les discussions sur les forums 
+                spécialisés (Arduino, GitHub, etc.). Expression orale en cours d'amélioration.
+            </p>
+            
+            <div class="language-achievements">
+                <span class="achievement-tag">
+                    <i class="fas fa-code"></i> Documentation technique
+                </span>
+                <span class="achievement-tag">
+                    <i class="fab fa-github"></i> Projets GitHub
+                </span>
+                <span class="achievement-tag">
+                    <i class="fas fa-microchip"></i> Forums Arduino
+                </span>
+                <span class="achievement-tag">
+                    <i class="fas fa-graduation-cap"></i> Formation continue
+                </span>
+            </div>
+        </div>
+
+        <!-- Allemand - Niveau Débutant -->
+        <div class="language-card beginner">
+            <div class="language-header">
+                <div class="language-flag">🇩🇪</div>
+                <h2 class="language-name">Allemand</h2>
+                <span class="language-level level-beginner">Débutant</span>
+            </div>
+            
+            <div class="language-details">
+                <div class="skill-category">
+                    <h4><i class="fas fa-seedling"></i> Bases Acquises</h4>
+                    <div class="skill-bars">
+                        <div class="skill-bar">
+                            <span class="skill-label">Vocabulaire</span>
+                            <div class="skill-progress">
+                                <div class="skill-fill beginner-fill" style="width: 30%"></div>
+                            </div>
+                            <span class="skill-percentage">30%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <span class="skill-label">Grammaire</span>
+                            <div class="skill-progress">
+                                <div class="skill-fill beginner-fill" style="width: 25%"></div>
+                            </div>
+                            <span class="skill-percentage">25%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h4><i class="fas fa-chart-line"></i> Progression</h4>
+                    <div class="skill-bars">
+                        <div class="skill-bar">
+                            <span class="skill-label">Motivation</span>
+                            <div class="skill-progress">
+                                <div class="skill-fill beginner-fill" style="width: 85%"></div>
+                            </div>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <span class="skill-label">Potentiel</span>
+                            <div class="skill-progress">
+                                <div class="skill-fill beginner-fill" style="width: 90%"></div>
+                            </div>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="language-description">
+                <strong>Niveau débutant</strong> avec des bases solides en cours d'acquisition. Connaissance des expressions 
+                courantes, salutations et vocabulaire technique de base. Apprentissage en autodidacte avec des ressources 
+                en ligne et applications mobiles.
+            </p>
+            
+            <div class="language-achievements">
+                <span class="achievement-tag">
+                    <i class="fas fa-mobile-alt"></i> Apps d'apprentissage
+                </span>
+                <span class="achievement-tag">
+                    <i class="fas fa-book-open"></i> Autoformation
+                </span>
+                <span class="achievement-tag">
+                    <i class="fas fa-target"></i> Objectif B1
+                </span>
+            </div>
+        </div>
+
+        <!-- Section Objectifs d'apprentissage -->
+        <div class="learning-goals">
+            <h2><i class="fas fa-rocket"></i> Ouvert à de Nouveaux Défis Linguistiques</h2>
+            <p>
+                Conscient de l'importance de la communication multilingue dans le monde professionnel moderne, 
+                je suis ouvert à l'apprentissage de nouvelles langues selon les besoins des projets et collaborations. 
+                Ma capacité d'adaptation et ma motivation d'apprendre me permettent d'acquérir rapidement les bases 
+                nécessaires pour communiquer efficacement.
+            </p>
+        </div>
+
+        <!-- Langues futures potentielles -->
+        <h2 style="text-align: center; color: #333; margin: 3rem 0 2rem 0;">
+            <i class="fas fa-globe-americas"></i> Langues Envisagées selon les Opportunités
+        </h2>
+
+<!--      
+        <div class="future-languages">
+            <div class="future-lang-card">
+                <div class="flag">🇪🇸</div>
+                <h3>Espagnol</h3>
+                <p>Langue internationale, utile pour l'expansion en Amérique Latine</p>
+            </div>
+            
+            <div class="future-lang-card">
+                <div class="flag">🇨🇳</div>
+                <h3>Chinois (Mandarin)</h3>
+                <p>Opportunités technologiques et commerciales en Asie</p>
+            </div>
+            
+            <div class="future-lang-card">
+                <div class="flag">🇯🇵</div>
+                <h3>Japonais</h3>
+                <p>Innovation technologique et culture d'entreprise</p>
+            </div>
+            
+            <div class="future-lang-card">
+                <div class="flag">🇵🇹</div>
+                <h3>Portugais</h3>
+                <p>Marchés émergents africains et brésiliens</p>
+            </div>
+        </div>
+-->
+        <!-- Call to action -->
+        <div style="text-align: center; margin: 4rem 0;">
+            <p style="font-size: 1.2rem; color: #666; margin-bottom: 2rem;">
+                Besoin d'une collaboration multilingue ? Contactons-nous pour discuter des solutions !
+            </p>
+            <a href="contact.html" style="display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 1rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; transition: transform 0.3s ease;">
+                <i class="fas fa-envelope"></i>
+                Me Contacter
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="static/script.js"></script>
+    <script>
+        // Animation des barres de progression au scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const skillFills = entry.target.querySelectorAll('.skill-fill');
+                    skillFills.forEach((fill, index) => {
+                        setTimeout(() => {
+                            fill.style.width = fill.dataset.width || fill.style.width;
+                        }, index * 200);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.language-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

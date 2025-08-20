@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Paul Basthylle Massé</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="static/style_contact.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="/cdn.conveythis.com/javascript/conveythis.js?api_key=pub.azc73a5e8e3a0659093a2eaefb0e3ff"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">PBM Portfolio</a>
+            </div>
+            
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="electronique.html"><i class="fas fa-microchip"></i> Électronique</a></li>
+                <li><a href="permis.html"><i class="fas fa-car"></i> Permis</a></li>
+                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> Cursus</a></li>
+                <li><a href="competences.html"><i class="fas fa-tools"></i> Compétences</a></li>
+                <li><a href="sport.html"><i class="fas fa-running"></i> Sport</a></li>
+                <li><a href="langues.html"><i class="fas fa-language"></i> Langues</a></li>
+                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> Projets</a></li>
+                <li><a href="contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="loisirs.html"><i class="fas fa-heart"></i> Loisirs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Section Contact -->
+    <section id="contact" class="main-content">
+        
+        <div class="header">
+            <h1>💬 Me Contacter</h1>
+            <p>Paul-Basthylle Masse</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info fade-in">
+                <h3>Informations de contact</h3>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>paolocisse6@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+237 673 485 193</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Melen, Yaoundé, Cameroun</span>
+                </div>
+                
+                <!-- Contact rapide WhatsApp -->
+                
+                <a href="https://wa.me/237673485193?text=Bonjour%20Paul,%20je%20vous%20contacte%20depuis%20votre%20site%20web." class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
+		    <i class="fab fa-whatsapp"></i>
+		    <span>Message WhatsApp rapide</span>
+		</a>
+                
+                
+                <!-- Liens sociaux ORIGINAUX -->
+		<div class="social-section">
+		    <h3>Retrouvez-moi sur</h3>
+		    <div class="social-links">
+			<a href="https://www.linkedin.com/in/paul-bastille-masse" class="social-link linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+			    <i class="fab fa-linkedin"></i>
+			</a>
+			<a href="https://github.com/massepaul19" class="social-link github" target="_blank" rel="noopener noreferrer" title="GitHub">
+			    <i class="fab fa-github"></i>
+			</a>
+			<a href="https://www.facebook.com/paul.bastille.masse" class="social-link facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
+			    <i class="fab fa-facebook"></i>
+			</a>
+			<a href="https://wa.me/237673485193" class="social-link whatsapp" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+			    <i class="fab fa-whatsapp"></i>
+			</a>
+			<a href="https://forum.arduino.cc/u/paul-basthylle" class="social-link arduino" target="_blank" rel="noopener noreferrer" title="Arduino Community">
+			    <i class="fas fa-microchip"></i>
+			</a>
+			<!-- Nouveaux liens avec les bons logos -->
+			<a href="https://www.tinkercad.com/users/f2qljlxgGAM" class="social-link tinkercad" target="_blank" rel="noopener noreferrer" title="Tinkercad">
+			    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+				<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+			    </svg>
+			</a>
+			<a href="https://worwi.com/profile/paul-bastille-masse" class="social-link worwi" target="_blank" rel="noopener noreferrer" title="Worwi">
+			    <i class="fas fa-network-wired"></i>
+			</a>
+			<a href="https://forum.matomo.org/u/paul-basthylle" class="social-link matomo" target="_blank" rel="noopener noreferrer" title="Matomo Analytics">
+			    <i class="fas fa-chart-pie"></i>
+			</a>
+			
+			<!-- Nouveaux liens ajoutés -->
+			<a href="https://m.me/paul.bastille.masse" class="social-link messenger" target="_blank" rel="noopener noreferrer" title="Messenger">
+			    <i class="fab fa-facebook-messenger"></i>
+			</a>
+			<a href="mailto:votre-email@gmail.com" class="social-link gmail" target="_blank" rel="noopener noreferrer" title="Gmail">
+			    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+				<path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.428l10.136 7.596 10.136-7.596h.428c.904 0 1.636.732 1.636 1.636z"/>
+			    </svg>
+			</a>
+			<a href="https://t.me/votre-username" class="social-link telegram" target="_blank" rel="noopener noreferrer" title="Telegram">
+			    <i class="fab fa-telegram"></i>
+			</a>
+		    </div>
+		</div>
+
+                <div class="availability-status">
+                    <div class="status-indicator">
+                        <div class="status-dot available"></div>
+                        <span>Disponible pour nouveaux projets</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form fade-in">
+                <h3>Envoyez-moi un message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="from_name">
+                            <i class="fas fa-user"></i>
+                            Nom complet *
+                        </label>
+                        <input type="text" id="from_name" name="from_name" required placeholder="Votre nom complet">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="from_email">
+                            <i class="fas fa-envelope"></i>
+                            Email *
+                        </label>
+                        <input type="email" id="from_email" name="from_email" required placeholder="votre.email@exemple.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">
+                            <i class="fas fa-phone"></i>
+                            Téléphone
+                        </label>
+                        <input type="tel" id="phone" name="phone" placeholder="+237 673 485 193">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">
+                            <i class="fas fa-tag"></i>
+                            Sujet *
+                        </label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Choisissez un sujet</option>
+                            <option value="collaboration">Proposition de collaboration</option>
+                            <option value="emploi">Opportunité d'emploi</option>
+                            <option value="projet">Discussion de projet</option>
+                            <option value="consultation">Consultation technique</option>
+                            <option value="formation">Formation/Enseignement</option>
+                            <option value="electronique">Projet électronique</option>
+                            <option value="arduino">Projet Arduino</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">
+                            <i class="fas fa-comment"></i>
+                            Message *
+                        </label>
+                        <textarea id="message" name="message" required 
+                                placeholder="Décrivez votre demande, projet ou toute question que vous pourriez avoir..."></textarea>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <span>J'aimerais recevoir des nouvelles de vos projets</span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        Envoyer le message
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Section Carte Google Maps -->
+        <div class="map-section fade-in">
+            <div class="map-header">
+                <h3><i class="fas fa-map-marker-alt"></i> Ma Localisation</h3>
+                <p>Retrouvez-moi à Melen, Yaoundé</p>
+            </div>
+            
+            <div class="map-container" id="map">
+                <!-- La carte sera chargée ici -->
+                <div class="map-placeholder" id="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>Carte de localisation</h4>
+                    <p>Melen, Yaoundé, Cameroun</p>
+                    <button class="directions-btn" onclick="loadGoogleMap()">
+                        <i class="fas fa-map"></i>
+                        Charger la carte
+                    </button>
+                </div>
+            </div>
+
+            <div class="map-info">
+                <div class="map-details">
+                    <div class="detail-item">
+                        <i class="fas fa-home"></i>
+                        <div>
+                            <strong>Quartier</strong><br>
+                            Melen, Yaoundé
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Disponibilité</strong><br>
+                            Lun - Ven : 8h - 18h
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-car"></i>
+                        <div>
+                            <strong>Transport</strong><br>
+                            Accessible en voiture/taxi
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-coffee"></i>
+                        <div>
+                            <strong>Rendez-vous</strong><br>
+                            Sur demande uniquement
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <a href="https://www.google.com/maps/dir//Melen,+Yaoundé,+Cameroon" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="directions-btn">
+                        <i class="fas fa-route"></i>
+                        Obtenir l'itinéraire
+                    </a>
+                    
+                    <a href="https://www.google.com/maps/place/Melen,+Yaoundé,+Cameroon" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="directions-btn" 
+                       style="margin-left: 10px;">
+                        <i class="fas fa-external-link-alt"></i>
+                        Voir sur Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Paul-Basthylle MASSE MASSE. Tous droits réservés.</p>
+        </div>
+    </footer>
+    <script src="static/script.js"></script>
+    <script src="static/script_contact.js"></script>
+</body>
+</html>

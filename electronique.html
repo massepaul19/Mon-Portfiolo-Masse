@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Électronique et Projets - Paul Bastille Massé</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="/cdn.conveythis.com/javascript/conveythis.js?api_key=pub.azc73a5e8e3a0659093a2eaefb0e3ff"></script>
+    <style>
+        .electronics-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .electronics-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 119, 198, 0.15) 0%, transparent 50%);
+            background-size: 300px 300px, 200px 200px, 150px 150px;
+            animation: circuitFloat 20s linear infinite;
+        }
+
+        .electronics-hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.2)"/><circle cx="50" cy="30" r="1.5" fill="rgba(255,255,255,0.3)"/><circle cx="80" cy="40" r="2.5" fill="rgba(255,255,255,0.15)"/><circle cx="30" cy="60" r="1" fill="rgba(255,255,255,0.4)"/><circle cx="70" cy="70" r="2" fill="rgba(255,255,255,0.2)"/><line x1="20" y1="20" x2="30" y2="60" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/><line x1="50" y1="30" x2="70" y2="70" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/><line x1="80" y1="40" x2="30" y2="60" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></svg>');
+            opacity: 0.4;
+        }
+
+        @keyframes circuitFloat {
+            0% { transform: translateX(0px) translateY(0px); }
+            33% { transform: translateX(-30px) translateY(-30px); }
+            66% { transform: translateX(20px) translateY(-10px); }
+            100% { transform: translateX(0px) translateY(0px); }
+        }
+
+        .electronics-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .electronics-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.2); }
+            100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 30px rgba(255,255,255,0.4); }
+        }
+
+        .hero-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .hero-icon {
+            font-size: 3rem;
+            animation: iconFloat 4s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .hero-icon:nth-child(1) { animation-delay: 0s; }
+        .hero-icon:nth-child(2) { animation-delay: 1s; }
+        .hero-icon:nth-child(3) { animation-delay: 2s; }
+        .hero-icon:nth-child(4) { animation-delay: 3s; }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .electronics-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 60px 0 40px 0;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+	
+	.books-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            font-weight: 300;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-image-container {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .book-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            padding: 10px;
+            background: white;
+        }
+
+        .book-image-placeholder {
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .book-content {
+            padding: 25px;
+        }
+
+        .book-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .book-description {
+            font-size: 0.95rem;
+            color: #6c757d;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .book-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: #95a5a6;
+        }
+
+        .book-category {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .download-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .download-button:hover {
+            background: linear-gradient(45deg, #218838, #1da085);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .books-section {
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .book-image-container {
+                height: 180px;
+            }
+        }
+	
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 5px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -50px;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover::before {
+            transform: scale(1.2);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .skill-card.arduino { border-top-color: #00979D; }
+        .skill-card.esp32 { border-top-color: #E7352C; }
+        .skill-card.iot { border-top-color: #4CAF50; }
+        .skill-card.robotics { border-top-color: #FF9800; }
+        .skill-card.web { border-top-color: #2196F3; }
+        .skill-card.domotique { border-top-color: #9C27B0; }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            color: inherit;
+        }
+
+        .skill-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .skill-description {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .skill-technologies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-tag {
+            background: #f8f9fa;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: #666;
+            border: 1px solid #e9ecef;
+        }
+
+        .projects-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 60px 0;
+            margin: 60px 0;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .project-link {
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: #5a67d8;
+        }
+
+        .project-link.tinkercad { background: #1976D2; }
+        .project-link.wokwi { background: #4CAF50; }
+        .project-link.github { background: #333; }
+        .project-link.pdf { background: #DC3545; }
+
+        .documents-section {
+            margin: 60px 0;
+        }
+
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .document-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .document-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .document-card:hover::before {
+            left: 100%;
+        }
+
+        .document-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            border-color: #5a67d8;
+        }
+
+        .document-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .document-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .document-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .download-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .download-button:hover {
+            transform: scale(1.05);
+        }
+
+        .resources-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 60px 0;
+            margin: 60px 0;
+        }
+
+        .resources-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .resource-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: background 0.3s ease, transform 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .resource-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .resource-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .resource-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .resource-link {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        .passion-section {
+            text-align: center;
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            margin: 60px 0;
+        }
+
+        .passion-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .passion-quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            line-height: 1.8;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 768px) {
+            .electronics-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-icons {
+                gap: 20px;
+            }
+            
+            .hero-icon {
+                font-size: 2.5rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">PBM Portfolio</a>
+            </div>
+            
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="electronique.html" class="active"><i class="fas fa-microchip"></i> Électronique</a></li>
+                <li><a href="permis.html"><i class="fas fa-car"></i> Permis</a></li>
+                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> Cursus</a></li>
+                <li><a href="competences.html"><i class="fas fa-tools"></i> Compétences</a></li>
+                <li><a href="sport.html"><i class="fas fa-running"></i> Sport</a></li>
+                <li><a href="langues.html"><i class="fas fa-language"></i> Langues</a></li>
+                <li><a href="analyse.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> Projets</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="loisirs.html"><i class="fas fa-heart"></i> Loisirs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Section Hero -->
+    <section class="electronics-hero">
+        <div class="electronics-hero-content">
+            <h1>Électronique & IoT</h1>
+            <p>Passion pour la domotique, l'automatisation et les systèmes embarqués</p>
+            
+            <div class="hero-icons">
+                <div class="hero-icon"><i class="fas fa-microchip"></i></div>
+                <div class="hero-icon"><i class="fas fa-robot"></i></div>
+                <div class="hero-icon"><i class="fas fa-home"></i></div>
+                <div class="hero-icon"><i class="fas fa-wifi"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="electronics-content">
+        
+        <!-- Section Compétences -->
+        <div class="section-header">
+            <h2>Mes Domaines d'Expertise</h2>
+            <p>Technologies et compétences en développement</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card arduino">
+                <div class="skill-header">
+                    <div class="skill-icon" style="color: #00979D;"><i class="fab fa-arduino"></i></div>
+                    <div class="skill-title">Arduino</div>
+                </div>
+                <div class="skill-description">
+                    Programmation de microcontrôleurs Arduino pour des projets d'automatisation et de contrôle. 
+                    Maîtrise des capteurs, actionneurs et communication série.
+                </div>
+                <div class="skill-technologies">
+                    <span class="tech-tag">Arduino IDE</span>
+                    <span class="tech-tag">C++</span>
+                    <span class="tech-tag">Capteurs</span>
+                    <span class="tech-tag">Servomoteurs</span>
+                </div>
+            </div>
+
+            <div class="skill-card esp32">
+                <div class="skill-header">
+                    <div class="skill-icon" style="color: #E7352C;"><i class="fas fa-microchip"></i></div>
+                    <div class="skill-title">ESP32</div>
+                </div>
+                <div class="skill-description">
+                    Développement sur ESP32 pour des projets IoT avec connectivité WiFi et Bluetooth. 
+                    Intégration de systèmes embarqués connectés.
+                </div>
+                <div class="skill-technologies">
+                    <span class="tech-tag">ESP-IDF</span>
+                    <span class="tech-tag">WiFi</span>
+                    <span class="tech-tag">Bluetooth</span>
+                    <span class="tech-tag">MQTT</span>
+                </div>
+            </div>
+
+            <div class="skill-card domotique">
+                <div class="skill-header">
+                    <div class="skill-icon" style="color: #9C27B0;"><i class="fas fa-home"></i></div>
+                    <div class="skill-title">Domotique</div>
+                </div>
+                <div class="skill-description">
+                    Conception de systèmes domotiques pour l'automatisation résidentielle. 
+                    Contrôle à distance, télécommandes et systèmes intelligents.
+                </div>
+                <div class="skill-technologies">
+                    <span class="tech-tag">Home Automation</span>
+                    <span class="tech-tag">Remote Control</span>
+                    <span class="tech-tag">Smart Home</span>
+                    <span class="tech-tag">Sensors</span>
+                </div>
+            </div>
+
+            <div class="skill-card iot">
+                <div class="skill-header">
+                    <div class="skill-icon" style="color: #4CAF50;"><i class="fas fa-wifi"></i></div>
+                    <div class="skill-title">IoT & Réseaux</div>
+                </div>
+                <div class="skill-description">
+                    Développement de solutions IoT pour connecter plusieurs maisons et appareils. 
+                    Travail sur les protocoles réseau et les sockets.
+                </div>
+                <div class="skill-technologies">
+                    <span class="tech-tag">IoT Protocols</span>
+                    <span class="tech-tag">Socket Programming</span>
+                    <span class="tech-tag">Network Design</span>
+                    <span class="tech-tag">Multi-Home</span>
+                </div>
+            </div>
+
+            <div class="skill-card robotics">
+                <div class="skill-header">
+                    <div class="skill-icon" style="color: #FF9800;"><i class="fas fa-robot"></i></div>
+                    <div class="skill-title">Robotique</div>
+                </div>
+                <div class="skill-description">
+                    Passion pour la robotique avec objectif de faire carrière dans ce domaine. 
+                    Développement de systèmes automatisés et robotiques.
+                </div>
+                <div class="skill-technologies">
+                    <span class="tech-tag">Automation</span>
+                    <span class="tech-tag">Control Systems</span>
+                    <span class="tech-tag">Actuators</span>
+                    <span class="tech-tag">AI Integration</span>
+                </div>
+            </div>
+
+            <div class="skill-card web">
+                <div class="skill-header">
+                    <div class="skill-icon" style="color: #2196F3;"><i class="fas fa-globe"></i></div>
+                    <div class="skill-title">Développement Web</div>
+                </div>
+                <div class="skill-description">
+                    Création d'applications web avec frontend moderne et backend Flask Python. 
+                    Intégration des systèmes électroniques avec des interfaces web.
+                </div>
+                <div class="skill-technologies">
+                    <span class="tech-tag">HTML/CSS/JS</span>
+                    <span class="tech-tag">Python Flask</span>
+                    <span class="tech-tag">API REST</span>
+                    <span class="tech-tag">Web IoT</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Projets -->
+        <div class="projects-section">
+            <div class="section-header">
+                <h2>Mes Projets Électroniques</h2>
+                <p>Simulations et prototypes développés</p>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="static/images/projets/tinkercad-domotique.png" alt="Projet Domotique Tinkercad" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<i class=&quot;fas fa-home&quot;></i>'">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">Système Domotique Arduino</div>
+                        <div class="project-description">
+                            Conception d'un système domotique complet avec Arduino pour contrôler l'éclairage, 
+                            la température et la sécurité d'une maison via télécommande.
+                        </div>
+                        <div class="project-links">
+                            <a href="static/documents/pdf/projet-domotique.pdf" class="project-link pdf" target="_blank">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </a>
+                            <a href="#" class="project-link tinkercad" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Tinkercad
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="static/images/projets/wokwi-esp32-iot.png" alt="Projet IoT ESP32" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<i class=&quot;fas fa-wifi&quot;></i>'">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">Réseau IoT Multi-Maisons</div>
+                        <div class="project-description">
+                            Développement d'un système IoT avec ESP32 pour connecter et contrôler plusieurs maisons. 
+                            Communication via WiFi et protocoles réseau.
+                        </div>
+                        <div class="project-links">
+                            <a href="static/documents/pdf/projet-iot-multi-maisons.pdf" class="project-link pdf" target="_blank">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </a>
+                            <a href="#" class="project-link wokwi" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Wokwi
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="static/images/projets/robot-telecommande.jpg" alt="Robot télécommandé" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<i class=&quot;fas fa-robot&quot;></i>'">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">Robot Télécommandé</div>
+                        <div class="project-description">
+                            Création d'un robot autonome avec système de télécommande avancé. 
+                            Intégration de capteurs et contrôle à distance via application mobile.
+                        </div>
+                        <div class="project-links">
+                            <a href="static/documents/pdf/robot-telecommande.pdf" class="project-link pdf" target="_blank">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </a>
+                            <a href="#" class="project-link github" target="_blank">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="static/images/projets/automatisation-industrielle.jpg" alt="Automatisation" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<i class=&quot;fas fa-cogs&quot;></i>'">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">Système d'Automatisation</div>
+                        <div class="project-description">
+                            Développement d'un système d'automatisation pour processus industriels. 
+                            Contrôle de machines et monitoring en temps réel.
+                        </div>
+                        <div class="project-links">
+                            <a href="static/documents/pdf/automatisation-industrielle.pdf" class="project-link pdf" target="_blank">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </a>
+                            <a href="#" class="project-link tinkercad" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Simulation
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="static/images/projets/interface-web-iot.png" alt="Interface Web IoT" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<i class=&quot;fas fa-globe&quot;></i>'">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">Interface Web IoT</div>
+                        <div class="project-description">
+                            Application web avec Flask Python pour contrôler des dispositifs IoT. 
+                            Dashboard en temps réel et API REST pour intégration.
+                        </div>
+                        <div class="project-links">
+                            <a href="static/documents/pdf/interface-web-iot.pdf" class="project-link pdf" target="_blank">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </a>
+                            <a href="#" class="project-link github" target="_blank">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="static/images/projets/systeme-securite.jpg" alt="Système Sécurité" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<i class=&quot;fas fa-shield-alt&quot;></i>'">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">Système de Sécurité Intelligent</div>
+                        <div class="project-description">
+                            Système de sécurité avec détection de mouvement, caméras et alertes. 
+                            Intégration avec application mobile et notifications en temps réel.
+                        </div>
+                        <div class="project-links">
+                            <a href="static/documents/pdf/systeme-securite.pdf" class="project-link pdf" target="_blank">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </a>
+                            <a href="#" class="project-link wokwi" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Wokwi
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Documents -->
+        <div class="documents-section">
+            <div class="section-header">
+                <h2>Documents et Certifications</h2>
+                <p>Mes formations et réalisations en électronique</p>
+            </div>
+	</div>	
+	<!-- Section Livres -->
+    <div class="books-section">
+        <div class="section-header">
+            <h2>Mes Livres Techniques</h2>
+            <p>Collection de références en électronique et programmation</p>
+        </div>
+        
+        <div class="books-grid">
+            <div class="book-card">
+                <div class="book-image-container">
+                    <img src="static/arduino/arduino1.png" alt="Le Grand Livre d'Arduino" class="book-image">
+                </div>
+                <div class="book-content">
+                    <div class="book-meta">
+                        <span class="book-category">Arduino</span>
+                        <span>PDF • 15 MB</span>
+                    </div>
+                    <div class="book-title">Le Grand Livre d'Arduino</div>
+                    <div class="book-description">
+                        Guide complet pour apprendre la programmation Arduino, des bases aux projets avancés. Idéal pour débuter en électronique embarquée.
+                    </div>
+                    <a href="static/arduino/le-grand-livre-dx27arduino_compress.pdf" class="download-button" target="_blank">
+                        <i class="fas fa-download"></i> Télécharger
+                    </a>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-image-container">
+                    <div class="book-image-placeholder">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                </div>
+                <div class="book-content">
+                    <div class="book-meta">
+                        <span class="book-category">Électronique</span>
+                        <span>PDF • 12 MB</span>
+                    </div>
+                    <div class="book-title">Électronique Pratique</div>
+                    <div class="book-description">
+                        Manuel pratique d'électronique avec des exemples concrets et des projets à réaliser soi-même.
+                    </div>
+                    <a href="static/documents/pdf/electronique-pratique.pdf" class="download-button" target="_blank">
+                        <i class="fas fa-download"></i> Télécharger
+                    </a>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-image-container">
+                    <div class="book-image-placeholder">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                </div>
+                <div class="book-content">
+                    <div class="book-meta">
+                        <span class="book-category">IoT</span>
+                        <span>PDF • 18 MB</span>
+                    </div>
+                    <div class="book-title">ESP32 et Internet des Objets</div>
+                    <div class="book-description">
+                        Découvrez les possibilités infinies de l'ESP32 pour créer des objets connectés intelligents.
+                    </div>
+                    <a href="static/documents/pdf/esp32-iot-guide.pdf" class="download-button" target="_blank">
+                        <i class="fas fa-download"></i> Télécharger
+                    </a>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-image-container">
+                    <div class="book-image-placeholder">
+                        <i class="fas fa-code"></i>
+                    </div>
+                </div>
+                <div class="book-content">
+                    <div class="book-meta">
+                        <span class="book-category">Programmation</span>
+                        <span>PDF • 22 MB</span>
+                    </div>
+                    <div class="book-title">Python pour l'Embarqué</div>
+                    <div class="book-description">
+                        Utilisez Python avec MicroPython et CircuitPython pour vos projets d'électronique embarquée.
+                    </div>
+                    <a href="static/documents/pdf/python-embarque.pdf" class="download-button" target="_blank">
+                        <i class="fas fa-download"></i> Télécharger
+                    </a>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-image-container">
+                    <div class="book-image-placeholder">
+                        <i class="fas fa-home"></i>
+                    </div>
+                </div>
+                <div class="book-content">
+                    <div class="book-meta">
+                        <span class="book-category">Domotique</span>
+                        <span>PDF • 16 MB</span>
+                    </div>
+                    <div class="book-title">Domotique et Maison Intelligente</div>
+                    <div class="book-description">
+                        Guide complet pour automatiser votre maison avec des solutions modernes et accessibles.
+                    </div>
+                    <a href="static/documents/pdf/domotique-complete.pdf" class="download-button" target="_blank">
+                        <i class="fas fa-download"></i> Télécharger
+                    </a>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-image-container">
+                    <div class="book-image-placeholder">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                </div>
+                <div class="book-content">
+                    <div class="book-meta">
+                        <span class="book-category">Réseaux</span>
+                        <span>PDF • 14 MB</span>
+                    </div>
+                    <div class="book-title">Réseaux et Communication IoT</div>
+                    <div class="book-description">
+                        Maîtrisez les protocoles de communication pour vos projets IoT : WiFi, Bluetooth, LoRa et plus.
+                    </div>
+                    <a href="static/documents/pdf/reseaux-iot.pdf" class="download-button" target="_blank">
+                        <i class="fas fa-download"></i> Télécharger
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+        <!-- Section Ressources -->
+        <div class="resources-section">
+            <div class="resources-content">
+                <div class="section-header" style="color: white;">
+                    <h2>Ressources et Communautés</h2>
+                    <p>Plateformes et communautés qui m'inspirent</p>
+                </div>
+                
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fab fa-arduino"></i>
+                        </div>
+                        <div class="resource-title">Arduino Community</div>
+                        <div class="resource-description">
+                            Membre actif de la communauté Arduino, partage d'expériences et apprentissage collaboratif
+                        </div>
+                        <a href="https://forum.arduino.cc/" class="resource-link" target="_blank">
+                            Visiter la communauté
+                        </a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="resource-title">Coursera</div>
+                        <div class="resource-description">
+                            Plateforme de formation continue, où j'ai obtenu ma certification en électronique
+                        </div>
+                        <a href="https://www.coursera.org/" class="resource-link" target="_blank">
+                            Voir mes cours
+                        </a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <div class="resource-title">Tinkercad</div>
+                        <div class="resource-description">
+                            Outil principal pour la simulation de circuits électroniques et prototypage rapide
+                        </div>
+                        <a href="https://www.tinkercad.com/" class="resource-link" target="_blank">
+                            Mes simulations
+                        </a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div class="resource-title">Wokwi</div>
+                        <div class="resource-description">
+                            Simulateur avancé pour projets ESP32, Arduino et circuits complexes
+                        </div>
+                        <a href="https://wokwi.com/" class="resource-link" target="_blank">
+                            Voir mes projets
+                        </a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <div class="resource-title">GitHub</div>
+                        <div class="resource-description">
+                            Dépôt de mes codes sources et projets open source en électronique
+                        </div>
+                        <a href="https://github.com/" class="resource-link" target="_blank">
+                            Mon profil GitHub
+                        </a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="resource-title">Concours & Bourses</div>
+                        <div class="resource-description">
+                            Participation à des concours d'innovation et candidatures pour bourses d'études
+                        </div>
+                        <a href="static/documents/pdf/participations-concours.pdf" class="resource-link" target="_blank">
+                            Voir mes participations
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Passion -->
+        <div class="passion-section">
+            <div class="passion-content">
+                <div class="section-header" style="color: white;">
+                    <h2>Ma Passion pour la Robotique</h2>
+                </div>
+                
+                <div class="passion-quote">
+                    "La robotique représente l'avenir de notre société. Mon objectif est de contribuer à cette révolution 
+                    technologique en développant des solutions intelligentes qui améliorent la vie quotidienne. 
+                    De la domotique aux systèmes industriels, chaque projet est une étape vers cet objectif de carrière."
+                </div>
+                
+                <div style="display: flex; justify-content: center; gap: 40px; margin: 40px 0; flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;"><i class="fas fa-home"></i></div>
+                        <div style="font-weight: bold;">Domotique Intelligente</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;"><i class="fas fa-industry"></i></div>
+                        <div style="font-weight: bold;">Automatisation Industrielle</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;"><i class="fas fa-robot"></i></div>
+                        <div style="font-weight: bold;">Robotique Avancée</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Objectifs -->
+        <div class="section-header">
+            <h2>Objectifs et Projets Futurs</h2>
+            <p>Mes ambitions dans le domaine de l'électronique et de la robotique</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card" style="border-top-color: #FF6B6B;">
+                <div class="skill-header">
+                    <div class="skill-icon" style="color: #FF6B6B;"><i class="fas fa-rocket"></i></div>
+                    <div class="skill-title">Innovation Technologique</div>
+                </div>
+                <div class="skill-description">
+                    Développer des solutions innovantes dans le domaine de l'IoT et des systèmes embarqués 
+                    pour résoudre des problèmes concrets du quotidien.
+                </div>
+            </div>
+
+            <div class="skill-card" style="border-top-color: #4ECDC4;">
+                <div class="skill-header">
+                    <div class="skill-icon" style="color: #4ECDC4;"><i class="fas fa-network-wired"></i></div>
+                    <div class="skill-title">Réseaux Multi-Habitats</div>
+                </div>
+                <div class="skill-description">
+                    Créer des systèmes de communication avancés pour connecter et gérer plusieurs habitations 
+                    via des protocoles réseau optimisés.
+                </div>
+            </div>
+
+            <div class="skill-card" style="border-top-color: #45B7D1;">
+                <div class="skill-header">
+                    <div class="skill-icon" style="color: #45B7D1;"><i class="fas fa-brain"></i></div>
+                    <div class="skill-title">Intelligence Artificielle</div>
+                </div>
+                <div class="skill-description">
+                    Intégrer des solutions d'IA dans mes projets robotiques pour créer des systèmes 
+                    adaptatifs et intelligents.
+                </div>
+            </div>
+
+            <div class="skill-card" style="border-top-color: #F7DC6F;">
+                <div class="skill-header">
+                    <div class="skill-icon" style="color: #F39C12;"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="skill-title">Formation Continue</div>
+                </div>
+                <div class="skill-description">
+                    Poursuivre ma spécialisation en ingénierie électronique et me tenir à jour 
+                    avec les dernières technologies émergentes.
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
+            <p>Développé avec passion pour l'électronique ⚡</p>
+        </div>
+    </footer>
+
+    <script src="static/script.js"></script>
+    
+    <script>
+        // Animation d'entrée pour les éléments
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animation des cartes de compétences
+        document.querySelectorAll('.skill-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = `opacity 0.8s ease ${index * 0.1}s, transform 0.8s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Animation des cartes de projets
+        document.querySelectorAll('.project-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`;
+            observer.observe(card);
+        });
+
+        // Animation des documents
+        document.querySelectorAll('.document-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.9)';
+            card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Animation des ressources
+        document.querySelectorAll('.resource-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateX(-30px)';
+            card.style.transition = `opacity 0.7s ease ${index * 0.1}s, transform 0.7s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Effet parallaxe pour le hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.electronics-hero');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // Animation des icônes du hero
+        const heroIcons = document.querySelectorAll('.hero-icon');
+        setInterval(() => {
+            heroIcons.forEach((icon, index) => {
+                const delay = index * 500;
+                setTimeout(() => {
+                    icon.style.transform += ' scale(1.1)';
+                    setTimeout(() => {
+                        icon.style.transform = icon.style.transform.replace(' scale(1.1)', '');
+                    }, 200);
+                }, delay);
+            });
+        }, 3000);
+
+        // Gestion des images manquantes
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('error', function() {
+                const fallback = this.getAttribute('onerror');
+                if (fallback) {
+                    this.parentElement.innerHTML = fallback.split("'")[1];
+                }
+            });
+        });
+
+        // Effet de survol sur les cartes de compétences
+        document.querySelectorAll('.skill-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform += ' scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = card.style.transform.replace(' scale(1.02)', '');
+            });
+        });
+
+        // Animation du background du hero
+        let animationOffset = 0;
+        setInterval(() => {
+            animationOffset += 0.5;
+            const hero = document.querySelector('.electronics-hero::before');
+            // L'animation CSS se charge du mouvement
+        }, 100);
+
+        // Tracking des téléchargements (simulation)
+        document.querySelectorAll('.download-button, .project-link.pdf').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const fileName = this.href.split('/').pop();
+                console.log(`Téléchargement initié: ${fileName}`);
+                // Ici vous pourriez ajouter du tracking analytics
+            });
+        });
+    </script>
+</body>
+</html>

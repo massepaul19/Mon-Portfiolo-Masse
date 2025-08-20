@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets - Paul-Basthylle Massé</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="/cdn.conveythis.com/javascript/conveythis.js?api_key=pub.azc73a5e8e3a0659093a2eaefb0e3ff"></script>
+    <style>
+        /* Styles spécifiques pour la page projets */
+        .projects-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        /* Couleurs spécifiques par catégorie */
+        .category-web .category-icon {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .category-electronics .category-icon {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+        
+        .category-analytics .category-icon {
+            background: linear-gradient(135deg, #fd7e14, #ff8c00);
+        }
+        
+        .category-security .category-icon {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+        }
+        
+        .category-sport .category-icon {
+            background: linear-gradient(135deg, #e91e63, #ad1457);
+        }
+
+        .category-academic .category-icon {
+            background: linear-gradient(135deg, #6f42c1, #563d7c);
+        }
+
+        .projects-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .projects-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .projects-container {
+            max-width: 1700px;
+            margin: 0 auto;
+            padding: 5rem 1rem;
+        }
+
+        .project-category {
+            margin-bottom: 5rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .category-title {
+            font-size: 2.2rem;
+            color: #333;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .category-description {
+            color: #666;
+            font-size: 1.1rem;
+            margin-left: auto;
+            max-width: 400px;
+            text-align: right;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .project-card  {
+            width: 100%;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 3rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+/*
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+*/
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-style: italic;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-completed {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-progress {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .status-planning {
+            background: #6c757d;
+            color: white;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            padding: 4px 10px;
+            background: #f8f9ff;
+            color: #667eea;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid #e8ebff;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-link {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .link-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .link-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .link-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .link-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .link-disabled {
+            background: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .project-metrics {
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem;
+            background: #f8f9ff;
+            margin-top: 1rem;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .projects-hero h1 {
+                font-size: 2rem;
+            }
+
+            .projects-hero p {
+                font-size: 1.1rem;
+            }
+
+            .category-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .category-description {
+                text-align: center;
+                margin: 1rem 0 0 0;
+                max-width: none;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .project-links {
+                flex-direction: column;
+            }
+        }
+
+        /* Animations d'entrée */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+        .project-card:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">PBM Portfolio</a>
+            </div>
+            
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="electronique.html"><i class="fas fa-microchip"></i> Électronique</a></li>
+                <li><a href="permis.html"><i class="fas fa-car"></i> Permis</a></li>
+                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> Cursus</a></li>
+                <li><a href="competences.html"><i class="fas fa-tools"></i> Compétences</a></li>
+                <li><a href="sport.html"><i class="fas fa-running"></i> Sport</a></li>
+                <li><a href="langues.html"><i class="fas fa-language"></i> Langues</a></li>
+                <li><a href="analyse.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="projets.html" class="active"><i class="fas fa-project-diagram"></i> Projets</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="loisirs.html"><i class="fas fa-heart"></i> Loisirs</a></li>
+                <li><a href="propos.html"><i class="fas fa-heart"></i> A Propos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="projects-hero">
+        <div class="hero-content">
+            <h1><i class="fas fa-project-diagram"></i> Mes Projets</h1>
+            <p>Découvrez mes réalisations dans le développement web, l'électronique, l'analyse de données et plus encore. Chaque projet reflète ma passion pour l'innovation technologique.</p>
+        </div>
+    </section>
+
+    <!-- Projets Container -->
+    <div class="projects-container">
+
+        <!-- Développement Web -->
+        <section class="project-category category-web">
+            <div class="category-header">
+                <div class="category-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div>
+                    <h2 class="category-title">Développement Web</h2>
+                </div>
+                <p class="category-description">Applications web modernes avec HTML5, CSS3, JavaScript et frameworks récents</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Application Football -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <img src="static/foot/foot2.png" alt="Application Football FootMaster">
+                        <div class="project-status status-completed">Terminé</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">FootMaster - Application Football</h3>
+                        <p class="project-description">Application web complète pour la gestion d'équipes de football, suivi des matchs, statistiques en temps réel et communauté de joueurs. Interface intuitive et responsive.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Backend</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="http://37.60.244.227:5000/" class="project-link link-primary" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Voir l'app
+                            </a>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Terminé</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">5</div>
+                                <div class="metric-label">Fonctionnalités</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Logement Étudiants -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <i class="fas fa-home" style="font-size: 3rem; color: #667eea;"></i>
+                        <div class="project-status status-completed">En ligne</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Service Logement Étudiants - Etudiants</h3>
+                        <p class="project-description">Plateforme web dédiée aux étudiants français pour la recherche et réservation de logements. Interface moderne avec système de filtres et gestion des réservations en temps réel.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Géolocalisation</span>
+                            <span class="tech-tag">API</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://msnlm-frontend.onrender.com/" class="project-link link-primary" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Visiter le site
+                            </a>
+                            <a href="contact.html" class="project-link link-secondary">
+                                <i class="fas fa-info-circle"></i> Plus d'infos
+                            </a>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Opérationnel</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">500+</div>
+                                <div class="metric-label">Logements</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Application Coopérative Cacao -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <img src="static/cacao.png" alt="Application cacao">
+                        <div class="project-status status-progress">Amélioration à la demande</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Système de Gestion - Coopérative Cacao</h3>
+                        <p class="project-description">Application web pour la gestion d'une coopérative de cacao à Bobog. Stockage de données, calculs automatiques, visualisation de l'évolution, statistiques et tableau de bord administratif pour optimiser la production.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Base de données</span>
+                            <span class="tech-tag">Dashboard</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="contact.html" class="project-link link-secondary">
+                                <i class="fas fa-envelope"></i> Me contacter
+                            </a>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">90%</div>
+                                <div class="metric-label">Avancement</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">3</div>
+                                <div class="metric-label">Modules</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Personnel -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <img src="static/ma_photo.png" alt="Portfolio Paul-Basthylle">
+                        <div class="project-status status-completed">Terminé</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Portfolio Personnel</h3>
+                        <p class="project-description">Site web portfolio moderne présentant mes compétences, projets et parcours. Design responsive avec animations, formulaires de contact et intégration d'analytics.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Responsive</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="index.html" class="project-link link-primary">
+                                <i class="fas fa-home"></i> Voir le site
+                            </a>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Terminé</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">12</div>
+                                <div class="metric-label">Pages</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projets Académiques -->
+        <section class="project-category category-academic">
+            <div class="category-header">
+                <div class="category-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div>
+                    <h2 class="category-title">Projets Académiques</h2>
+                </div>
+                <p class="category-description">Outils développés pour l'université et l'éducation</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Calculateur MGP -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <img src="static/academique.png" alt="Calculateur MGP">
+                        <div class="project-status status-completed">Terminé</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Calculateur MGP - Université de Yaoundé 1</h3>
+                        <p class="project-description">Application web de calcul automatique de la Moyenne Générale Pondérée pour les étudiants du lycée et de l'Université de Yaoundé 1. Interface intuitive avec sauvegarde et historique des notes.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Calculs</span>
+                            <span class="tech-tag">LocalStorage</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://calcul-mgp.onrender.com/" class="project-link link-primary" target="_blank">
+                                <i class="fas fa-calculator"></i> Utiliser l'outil
+                            </a>
+                            <a href="contact.html" class="project-link link-secondary">
+                                <i class="fas fa-info-circle"></i> Plus d'infos
+                            </a>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Fonctionnel</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">200+</div>
+                                <div class="metric-label">Utilisateurs</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Électronique & IoT -->
+        <section class="project-category">
+            <div class="category-header">
+                <div class="category-icon">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <div>
+                    <h2 class="category-title">Électronique & IoT</h2>
+                </div>
+                <p class="category-description">Projets Arduino, systèmes embarqués et solutions domotiques intelligentes</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Système de Signalisation -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <img src="static/projet.png" alt="Système de Signalisation Intelligent">
+                        <div class="project-status status-completed">Terminé</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Système de Signalisation Intelligent</h3>
+                        <p class="project-description">Feux de circulation automatisés avec Arduino. Gestion des cycles de feux, détection de véhicules et mode d'urgence. Projet d'étude en électronique appliquée.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Arduino</span>
+                            <span class="tech-tag">LED</span>
+                            <span class="tech-tag">Capteurs</span>
+                            <span class="tech-tag">C++</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="electronique.html" class="project-link link-primary">
+                                <i class="fas fa-info-circle"></i> Détails
+                            </a>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Fonctionnel</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">4</div>
+                                <div class="metric-label">Capteurs</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Système Domotique -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <i class="fas fa-home" style="font-size: 3rem; color: #4ECDC4;"></i>
+                        <div class="project-status status-planning">Planifié</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Système Domotique Multi-Maisons</h3>
+                        <p class="project-description">Projet ambitieux de contrôle domotique connecté au serveur. Application web pour gérer plusieurs maisons : éclairage, sécurité, température. En phase d'apprentissage et de conception.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Arduino</span>
+                            <span class="tech-tag">WiFi</span>
+                            <span class="tech-tag">Serveur Web</span>
+                            <span class="tech-tag">IoT</span>
+                            <span class="tech-tag">Capteurs</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link link-disabled">
+                                <i class="fas fa-clock"></i> En préparation
+                            </a>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">10%</div>
+                                <div class="metric-label">Conception</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">∞</div>
+                                <div class="metric-label">Potentiel</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analyse de Données -->
+        <section class="project-category">
+            <div class="category-header">
+                <div class="category-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div>
+                    <h2 class="category-title">Analyse de Données</h2>
+                </div>
+                <p class="category-description">Solutions d'analytics et de tracking avec Matomo et outils de visualisation</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Intégration Matomo -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <img src="static/matomo/matomo.png" alt="Matomo Analytics">
+                        <div class="project-status status-completed">Actif</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Implémentation Matomo Analytics</h3>
+                        <p class="project-description">Mise en place de solutions d'analyse web respectueuses de la vie privée. Tableaux de bord personnalisés, suivi des conversions et rapports automatisés pour différents projets clients.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Matomo</span>
+                            <span class="tech-tag">Analytics</span>
+                            <span class="tech-tag">GDPR</span>
+                            <span class="tech-tag">Dashboard</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="analyse.html" class="project-link link-primary">
+                                <i class="fas fa-chart-bar"></i> Voir Analytics
+                            </a>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">24/7</div>
+                                <div class="metric-label">Monitoring</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">3</div>
+                                <div class="metric-label">Sites suivis</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sécurité Réseau -->
+        <section class="project-category">
+            <div class="category-header">
+                <div class="category-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <h2 class="category-title">Sécurité Réseau</h2>
+                </div>
+                <p class="category-description">Solutions de sécurisation avec pfSense et administration système</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Configuration pfSense -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <img src="static/pfsense/pfsense.png" alt="pfSense Security">
+                        <div class="project-status status-completed">Opérationnel</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Configuration pfSense</h3>
+                        <p class="project-description">Mise en place de pare-feu pfSense pour sécuriser les infrastructures réseau. Configuration VPN, règles de filtrage et monitoring de sécurité pour environments multi-clients.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">pfSense</span>
+                            <span class="tech-tag">Firewall</span>
+                            <span class="tech-tag">VPN</span>
+                            <span class="tech-tag">Sécurité</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link link-secondary">
+                                <i class="fas fa-lock"></i> Confidentiel
+                            </a>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">99.9%</div>
+                                <div class="metric-label">Uptime</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">5</div>
+                                <div class="metric-label">Règles actives</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sport & Applications -->
+        <section class="project-category">
+            <div class="category-header">
+                <div class="category-icon">
+                    <i class="fas fa-futbol"></i>
+                </div>
+                <div>
+                    <h2 class="category-title">Projets Sportifs</h2>
+                </div>
+                <p class="category-description">Applications et outils liés à ma passion pour le football</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Analyse Performance Football -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <img src="static/foot1.jpeg" alt="Football Analysis">
+                        <div class="project-status status-progress">En cours</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Outil d'Analyse Performance</h3>
+                        <p class="project-description">Développement d'outils d'analyse des performances footballistiques. Suivi des statistiques personnelles, progression technique et planification d'entraînements adaptés.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Data Analysis</span>
+                            <span class="tech-tag">Charts</span>
+                            <span class="tech-tag">Performance</span>
+                            <span class="tech-tag">Mobile</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="sport.html" class="project-link link-primary">
+                                <i class="fas fa-running"></i> Mon parcours
+                            </a>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">7+</div>
+                                <div class="metric-label">Années exp.</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">50+</div>
+                                <div class="metric-label">Matchs suivis</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+    
+    <!-- Liens sociaux ORIGINAUX -->
+	<div class="social-section">
+	    <h3>Retrouvez-moi sur</h3>
+	    <div class="social-links">
+		<a href="https://www.linkedin.com/in/paul-bastille-masse" class="social-link linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+		    <i class="fab fa-linkedin"></i>
+		</a>
+		<a href="https://github.com/massepaul19" class="social-link github" target="_blank" rel="noopener noreferrer" title="GitHub">
+		    <i class="fab fa-github"></i>
+		</a>
+		<a href="https://www.facebook.com/paul.bastille.masse" class="social-link facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
+		    <i class="fab fa-facebook"></i>
+		</a>
+		<a href="https://wa.me/237673485193" class="social-link whatsapp" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+		    <i class="fab fa-whatsapp"></i>
+		</a>
+		<a href="https://forum.arduino.cc/u/paul-basthylle" class="social-link arduino" target="_blank" rel="noopener noreferrer" title="Arduino Community">
+		    <i class="fas fa-microchip"></i>
+		</a>
+		<!-- Nouveaux liens avec les bons logos -->
+		<a href="https://www.tinkercad.com/users/f2qljlxgGAM" class="social-link tinkercad" target="_blank" rel="noopener noreferrer" title="Tinkercad">
+		    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+		        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+		    </svg>
+		</a>
+		<a href="https://m.me/paul.bastille.masse" class="social-link messenger" target="_blank" rel="noopener noreferrer" title="Messenger">
+		    <i class="fab fa-facebook-messenger"></i>
+		</a>
+		<a href="mailto:votre-email@gmail.com" class="social-link gmail" target="_blank" rel="noopener noreferrer" title="Gmail">
+		    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.428l10.136 7.596 10.136-7.596h.428c.904 0 1.636.732 1.636 1.636z"/>
+		    </svg>
+		</a>
+		<a href="https://t.me/votre-username" class="social-link telegram" target="_blank" rel="noopener noreferrer" title="Telegram">
+		    <i class="fab fa-telegram"></i>
+		</a>
+		<a href="https://worwi.com/profile/paul-bastille-masse" class="social-link worwi" target="_blank" rel="noopener noreferrer" title="Worwi">
+		    <i class="fas fa-network-wired"></i>
+		</a>
+		<a href="https://forum.matomo.org/u/paul-basthylle" class="social-link matomo" target="_blank" rel="noopener noreferrer" title="Matomo Analytics">
+		    <i class="fas fa-chart-pie"></i>
+		</a>
+	    </div>
+	</div>
+     </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Paul-Basthylle MASSE MASSE. Tous droits réservés.</p>
+            <p>Développé avec passion ❤️</p>
+        </div>
+    </footer>
+
+    <script src="static/script.js"></script>
+    <script>
+        // Animation d'entrée des cartes
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer tous les éléments fade-in
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animation compteur pour les métriques
+        function animateCounters() {
+            const counters = document.querySelectorAll('.metric-value');
+            counters.forEach(counter => {
+                const target = counter.textContent;
+                if (!isNaN(target) && target !== '∞') {
+                    let current = 0;
+                    const increment = target / 20;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            counter.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current);
+                        }
+                    }, 50);
+                }
+            });
+        }
+
+        // Démarrer l'animation des compteurs après un délai
+        setTimeout(animateCounters, 1000);
+    </script>
+</body>
+</html>
