@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="title">Permis de Conduire - Paul Basthylle Massé Portfolio</title>
+    <title data-translate="title">Permis de Conduire - Paul Basthylle Massé</title>
     <link rel="stylesheet" href="static/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
+        /* Hero Section */
         .permis-hero {
             background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
             padding: 80px 0;
@@ -52,6 +53,8 @@
             margin: 0 auto;
             padding: 90px 20px;
         }
+
+        /* Timeline */
         .timeline-permis {
             position: relative;
             margin: 40px 0;
@@ -134,6 +137,8 @@
             font-size: 0.9rem;
             font-weight: bold;
         }
+
+        /* Gallery */
         .permis-gallery {
             margin: 60px 0;
         }
@@ -195,6 +200,8 @@
             color: #666;
             line-height: 1.5;
         }
+
+        /* Success Banner */
         .success-banner {
             background: linear-gradient(135deg, #ff8c42, #ff6b35);
             color: white;
@@ -239,6 +246,8 @@
             50% { transform: scale(1.1); }
             100% { transform: scale(1); }
         }
+
+        /* Info Boxes */
         .auto-ecole-info {
             background: #fff5f0;
             padding: 30px;
@@ -266,85 +275,38 @@
             color: #ff6b35;
             font-size: 1.2rem;
         }
+
+        /* Responsive */
         @media (max-width: 768px) {
             .permis-hero h1 {
                 font-size: 2rem;
             }
+
             .timeline-permis::before {
                 left: 20px;
             }
+
             .timeline-item {
                 flex-direction: column !important;
                 align-items: flex-start;
             }
+
             .timeline-marker {
                 left: 20px !important;
                 transform: translateX(-50%);
             }
+
             .timeline-content {
                 margin-left: 60px;
                 margin-right: 0;
             }
+
             .gallery-grid {
                 grid-template-columns: 1fr;
             }
         }
-        /* Styles pour les blocs de loisirs adaptés */
-        .loisir-block {
-            display: flex;
-            align-items: center;
-            margin: 4rem 0;
-            padding: 2rem 0;
-            gap: 3rem;
-        }
-        .loisir-block.left-image {
-            flex-direction: row;
-        }
-        .loisir-block.right-image {
-            flex-direction: row-reverse;
-        }
-        .block-image {
-            flex: 1;
-            text-align: center;
-        }
-        .block-image img, .block-image i {
-            max-width: 100%;
-            height: auto;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        .block-content {
-            flex: 1;
-            padding: 1.5rem;
-        }
-        .block-header {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
-            font-weight: bold;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-        }
-        .block-header.permis {
-            background: linear-gradient(135deg, #ff6b35, #f7931e);
-            color: white;
-        }
-        .loisir-features {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-        .feature-tag {
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-        .feature-tag.permis {
-            background: linear-gradient(135deg, #ff6b35, #f7931e);
-            color: white;
-        }
+
+        /* Animations */
         .fade-in-up {
             opacity: 0;
             transform: translateY(30px);
@@ -353,16 +315,6 @@
         .fade-in-up.visible {
             opacity: 1;
             transform: translateY(0);
-        }
-        @media (max-width: 768px) {
-            .loisir-block {
-                flex-direction: column !important;
-                text-align: center;
-            }
-            .block-image, .block-content {
-                flex: none;
-                max-width: 100%;
-            }
         }
     </style>
 </head>
@@ -408,13 +360,13 @@
                 <li><a href="projets.html"><i class="fas fa-project-diagram"></i> <span data-translate="nav.projects">Projets</span></a></li>
                 <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-translate="nav.contact">Contact</span></a></li>
                 <li><a href="loisirs.html"><i class="fas fa-heart"></i> <span data-translate="nav.hobbies">Loisirs</span></a></li>
-                <li><a href="propos.html"><i class="fas fa-user"></i> <span data-translate="nav.about">À Propos</span></a></li>
+                <li><a href="propos.html"><i class="fas fa-info-circle"></i> <span data-translate="nav.about">À Propos</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Section Hero -->
-    <section class="permis-hero">
+    <section class="permis-hero fade-in-up">
         <div class="permis-hero-content">
             <div class="permis-hero-icon">
                 <i class="fas fa-car"></i>
@@ -426,32 +378,35 @@
 
     <!-- Contenu Principal -->
     <main class="permis-content">
-        <!-- Bloc Auto-école -->
-        <div class="loisir-block left-image fade-in-up">
-            <div class="block-image">
-                <i class="fas fa-school" style="font-size: 4rem; color: #ff6b35;"></i>
-            </div>
-            <div class="block-content">
-                <div class="block-header permis" data-translate="school.header">🚗 Auto-École Kassap</div>
-                <h3 data-translate="school.title">Formation Complète et Professionnelle</h3>
-                <p data-translate="school.description1">
-                    Une formation rigoureuse pour obtenir mon permis de conduire en toute sérénité, avec un encadrement professionnel et des outils adaptés.
-                </p>
-                <p data-translate="school.description2">
-                    Ce parcours m'a permis de développer une conduite responsable et sécurisée, tout en renforçant ma confiance sur la route.
-                </p>
-                <div class="loisir-features">
-                    <span class="feature-tag permis" data-translate="school.tag1">Cours théoriques</span>
-                    <span class="feature-tag permis" data-translate="school.tag2">Formation pratique</span>
-                    <span class="feature-tag permis" data-translate="school.tag3">Préparation aux examens</span>
-                    <span class="feature-tag permis" data-translate="school.tag4">Encadrement professionnel</span>
+        <!-- Auto-école Info -->
+        <div class="auto-ecole-info fade-in-up">
+            <h3><i class="fas fa-school"></i> <span data-translate="school.title">Formation à l'Auto-École Kassap</span></h3>
+            <p data-translate="school.description">Une formation complète et professionnelle pour obtenir mon permis de conduire en toute sérénité.</p>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fas fa-book"></i>
+                    <span data-translate="school.feature1">Cours théoriques complets</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-steering-wheel"></i>
+                    <span data-translate="school.feature2">Formation pratique intensive</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-certificate"></i>
+                    <span data-translate="school.feature3">Préparation aux examens</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-users"></i>
+                    <span data-translate="school.feature4">Encadrement professionnel</span>
                 </div>
             </div>
         </div>
 
         <!-- Timeline du parcours -->
         <div class="timeline-permis">
-            <div class="timeline-item">
+            <!-- Début de la Formation -->
+            <div class="timeline-item fade-in-up">
                 <div class="timeline-marker">
                     <i class="fas fa-play"></i>
                 </div>
@@ -465,7 +420,9 @@
                     <div class="timeline-tag" data-translate="timeline.start.tag">Formation Théorique</div>
                 </div>
             </div>
-            <div class="timeline-item">
+
+            <!-- Cours Théoriques -->
+            <div class="timeline-item fade-in-up">
                 <div class="timeline-marker">
                     <i class="fas fa-book-open"></i>
                 </div>
@@ -479,7 +436,9 @@
                     <div class="timeline-tag" data-translate="timeline.theory.tag">Code de la Route</div>
                 </div>
             </div>
-            <div class="timeline-item">
+
+            <!-- Formation Pratique -->
+            <div class="timeline-item fade-in-up">
                 <div class="timeline-marker">
                     <i class="fas fa-steering-wheel"></i>
                 </div>
@@ -493,7 +452,9 @@
                     <div class="timeline-tag" data-translate="timeline.practice.tag">Conduite Pratique</div>
                 </div>
             </div>
-            <div class="timeline-item">
+
+            <!-- Examens du Permis -->
+            <div class="timeline-item fade-in-up">
                 <div class="timeline-marker">
                     <i class="fas fa-clipboard-check"></i>
                 </div>
@@ -510,7 +471,7 @@
         </div>
 
         <!-- Bannière de succès -->
-        <div class="success-banner">
+        <div class="success-banner fade-in-up">
             <div class="success-content">
                 <div class="success-icon">
                     <i class="fas fa-trophy"></i>
@@ -520,34 +481,30 @@
             </div>
         </div>
 
-        <!-- Bloc Retrait du Permis -->
-        <div class="loisir-block right-image fade-in-up">
-            <div class="block-image">
-                <i class="fas fa-id-card" style="font-size: 4rem; color: #ff6b35;"></i>
-            </div>
-            <div class="block-content">
-                <div class="block-header permis" data-translate="final.header">📄 Permis Définitif</div>
-                <h3 data-translate="final.title">Retrait du Permis en 2025</h3>
-                <p data-translate="final.description1">
-                    Après la réussite aux examens, j'ai retiré mon permis de conduire définitif en 2025.
-                    Ce document officiel me permet de conduire en toute légalité et autonomie.
-                </p>
-                <p data-translate="final.description2">
-                    Une étape importante vers l'indépendance et la responsabilité sur la route.
-                </p>
-                <div class="loisir-features">
-                    <span class="feature-tag permis" data-translate="final.tag1">Catégorie B</span>
-                    <span class="feature-tag permis" data-translate="final.tag2">Valide au Cameroun</span>
-                    <span class="feature-tag permis" data-translate="final.tag3">Conduite responsable</span>
-                    <span class="feature-tag permis" data-translate="final.tag4">Autonomie</span>
+        <!-- Retrait du Permis Définitif -->
+        <div class="timeline-permis">
+            <div class="timeline-item fade-in-up">
+                <div class="timeline-marker">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-date" data-translate="timeline.final.date">2025</div>
+                    <div class="timeline-title" data-translate="timeline.final.title">Retrait du Permis Définitif</div>
+                    <div class="timeline-description" data-translate="timeline.final.description">
+                        Retrait officiel de mon permis de conduire définitif cette année.
+                        Je dispose maintenant de tous les documents nécessaires pour conduire en toute légalité.
+                    </div>
+                    <div class="timeline-tag" data-translate="timeline.final.tag">Permis Définitif</div>
                 </div>
             </div>
         </div>
 
         <!-- Galerie Photos -->
-        <section class="permis-gallery">
+        <section class="permis-gallery fade-in-up">
             <h2 class="gallery-title" data-translate="gallery.title">Documents et Photos</h2>
+
             <div class="gallery-grid">
+                <!-- Dossier de demande -->
                 <div class="gallery-item">
                     <img src="static/permis.jpeg" alt="Dossier de demande de permis" onerror="this.src='https://via.placeholder.com/400x250/667eea/ffffff?text=Dossier+Permis'">
                     <div class="gallery-caption">
@@ -555,6 +512,8 @@
                         <p data-translate="gallery.item1.description">Dossier complet pour la demande de permis de conduire avec tous les documents requis</p>
                     </div>
                 </div>
+
+                <!-- Recto du permis -->
                 <div class="gallery-item">
                     <img src="static/permis-recto.jpg" alt="Recto du permis de conduire" onerror="this.src='https://via.placeholder.com/400x250/11998e/ffffff?text=Permis+Recto'">
                     <div class="gallery-caption">
@@ -562,6 +521,8 @@
                         <p data-translate="gallery.item2.description">Face avant de mon permis de conduire officiel</p>
                     </div>
                 </div>
+
+                <!-- Verso du permis -->
                 <div class="gallery-item">
                     <img src="static/permis-verso.jpg" alt="Verso du permis de conduire" onerror="this.src='https://via.placeholder.com/400x250/38ef7d/ffffff?text=Permis+Verso'">
                     <div class="gallery-caption">
@@ -573,50 +534,57 @@
         </section>
 
         <!-- Informations supplémentaires -->
-        <div class="auto-ecole-info">
+        <div class="auto-ecole-info fade-in-up">
             <h3><i class="fas fa-info-circle"></i> <span data-translate="info.title">Informations sur le Permis</span></h3>
             <div class="info-grid">
                 <div class="info-item">
                     <i class="fas fa-calendar-alt"></i>
-                    <span data-translate="info.year">Obtenu en 2024</span>
+                    <span data-translate="info.item1">Obtenu en 2024</span>
                 </div>
                 <div class="info-item">
                     <i class="fas fa-car"></i>
-                    <span data-translate="info.category">Catégorie B (Véhicules légers)</span>
+                    <span data-translate="info.item2">Catégorie B (Véhicules légers)</span>
                 </div>
                 <div class="info-item">
                     <i class="fas fa-map-marked-alt"></i>
-                    <span data-translate="info.validity">Valide au Cameroun</span>
+                    <span data-translate="info.item3">Valide au Cameroun</span>
                 </div>
                 <div class="info-item">
                     <i class="fas fa-shield-alt"></i>
-                    <span data-translate="info.responsibility">Conduite responsable et sécurisée</span>
+                    <span data-translate="info.item4">Conduite responsable et sécurisée</span>
                 </div>
             </div>
         </div>
 
-        <!-- Liens Rapides -->
-        <div class="quick-links">
-            <a href="cursus.html" class="quick-link">
-                <div class="icon-container"><i class="fas fa-graduation-cap"></i></div>
-                <span data-translate="quicklinks.education">Mon parcours académique</span>
-            </a>
-            <a href="competences.html" class="quick-link">
-                <div class="icon-container"><i class="fas fa-tools"></i></div>
-                <span data-translate="quicklinks.skills">Compétences développées</span>
-            </a>
-            <a href="contact.html" class="quick-link">
-                <div class="icon-container"><i class="fas fa-envelope"></i></div>
-                <span data-translate="quicklinks.contact">Échangeons sur mes projets</span>
-            </a>
-            <a href="loisirs.html" class="quick-link">
-                <div class="icon-container"><i class="fas fa-heart"></i></div>
-                <span data-translate="quicklinks.hobbies">Mes loisirs et passions</span>
-            </a>
+        <!-- Section avantages -->
+        <div class="auto-ecole-info fade-in-up">
+            <h3><i class="fas fa-star"></i> <span data-translate="benefits.title">Les Avantages de Mon Permis</span></h3>
+            <p data-translate="benefits.description">
+                L'obtention de mon permis de conduire représente bien plus qu'une simple formalité administrative.
+                C'est un véritable atout pour ma mobilité et mon autonomie professionnelle et personnelle.
+            </p>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span data-translate="benefits.item1">Mobilité professionnelle accrue</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-road"></i>
+                    <span data-translate="benefits.item2">Autonomie pour les déplacements</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <span data-translate="benefits.item3">Gestion optimisée du temps</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-hands-helping"></i>
+                    <span data-translate="benefits.item4">Capacité à aider mon entourage</span>
+                </div>
+            </div>
         </div>
     </main>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-content">
             <p data-translate="footer.copyright">&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
@@ -630,119 +598,258 @@
         // Traductions spécifiques à la page
         const permisTranslations = {
             fr: {
-                "title": "Permis de Conduire - Paul Basthylle Massé Portfolio",
+                "title": "Permis de Conduire - Paul Basthylle Massé",
                 "logo": "PBM Portfolio",
                 "nav.home": "Accueil", "nav.electronics": "Électronique", "nav.license": "Permis", "nav.education": "Cursus",
                 "nav.skills": "Compétences", "nav.sports": "Sport", "nav.languages": "Langues", "nav.analytics": "Analytics",
                 "nav.projects": "Projets", "nav.contact": "Contact", "nav.hobbies": "Loisirs", "nav.about": "À Propos",
                 "hero.title": "Mon Permis de Conduire",
                 "hero.subtitle": "Parcours vers l'autonomie et la mobilité",
-                "school.header": "🚗 Auto-École Kassap",
-                "school.title": "Formation Complète et Professionnelle",
-                "school.description1": "Une formation rigoureuse pour obtenir mon permis de conduire en toute sérénité, avec un encadrement professionnel et des outils adaptés.",
-                "school.description2": "Ce parcours m'a permis de développer une conduite responsable et sécurisée, tout en renforçant ma confiance sur la route.",
-                "school.tag1": "Cours théoriques", "school.tag2": "Formation pratique", "school.tag3": "Préparation aux examens", "school.tag4": "Encadrement professionnel",
-                "timeline.start.date": "Octobre 2023", "timeline.start.title": "Début de la Formation", "timeline.start.description": "Inscription à l'auto-école Kassap pour débuter mon parcours vers l'obtention du permis de conduire. Début des cours théoriques pour apprendre le code de la route et les règles de sécurité routière.", "timeline.start.tag": "Formation Théorique",
-                "timeline.theory.date": "Octobre - Décembre 2023", "timeline.theory.title": "Cours Théoriques", "timeline.theory.description": "Apprentissage intensif du code de la route, étude des panneaux de signalisation, règles de priorité, conduite défensive et sécurité routière. Préparation aux examens blancs.", "timeline.theory.tag": "Code de la Route",
-                "timeline.practice.date": "Novembre - Décembre 2023", "timeline.practice.title": "Formation Pratique", "timeline.practice.description": "Début des cours de conduite pratique avec un moniteur expérimenté. Apprentissage des manœuvres, stationnement, conduite en ville et sur route.", "timeline.practice.tag": "Conduite Pratique",
-                "timeline.exam.date": "Janvier 2024", "timeline.exam.title": "Examens du Permis", "timeline.exam.description": "Passage des examens théorique et pratique du permis de conduire. Réussite aux deux épreuves grâce à une préparation rigoureuse.", "timeline.exam.tag": "Examens",
-                "success.title": "Permis Obtenu avec Succès !", "success.subtitle": "Réussite aux examens du permis de conduire en 2024",
-                "final.header": "📄 Permis Définitif", "final.title": "Retrait du Permis en 2025", "final.description1": "Après la réussite aux examens, j'ai retiré mon permis de conduire définitif en 2025. Ce document officiel me permet de conduire en toute légalité et autonomie.", "final.description2": "Une étape importante vers l'indépendance et la responsabilité sur la route.", "final.tag1": "Catégorie B", "final.tag2": "Valide au Cameroun", "final.tag3": "Conduite responsable", "final.tag4": "Autonomie",
-                "gallery.title": "Documents et Photos", "gallery.item1.title": "Dossier de Demande", "gallery.item1.description": "Dossier complet pour la demande de permis de conduire avec tous les documents requis", "gallery.item2.title": "Permis - Recto", "gallery.item2.description": "Face avant de mon permis de conduire officiel", "gallery.item3.title": "Permis - Verso", "gallery.item3.description": "Face arrière de mon permis de conduire avec les informations complémentaires",
-                "info.title": "Informations sur le Permis", "info.year": "Obtenu en 2024", "info.category": "Catégorie B (Véhicules légers)", "info.validity": "Valide au Cameroun", "info.responsibility": "Conduite responsable et sécurisée",
-                "quicklinks.education": "Mon parcours académique", "quicklinks.skills": "Compétences développées", "quicklinks.contact": "Échangeons sur mes projets", "quicklinks.hobbies": "Mes loisirs et passions",
-                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.", "footer.developed": "Développé avec passion"
+                "school.title": "Formation à l'Auto-École Kassap",
+                "school.description": "Une formation complète et professionnelle pour obtenir mon permis de conduire en toute sérénité.",
+                "school.feature1": "Cours théoriques complets",
+                "school.feature2": "Formation pratique intensive",
+                "school.feature3": "Préparation aux examens",
+                "school.feature4": "Encadrement professionnel",
+                "timeline.start.date": "Octobre 2023",
+                "timeline.start.title": "Début de la Formation",
+                "timeline.start.description": "Inscription à l'auto-école Kassap pour débuter mon parcours vers l'obtention du permis de conduire. Début des cours théoriques pour apprendre le code de la route et les règles de sécurité routière.",
+                "timeline.start.tag": "Formation Théorique",
+                "timeline.theory.date": "Octobre - Décembre 2023",
+                "timeline.theory.title": "Cours Théoriques",
+                "timeline.theory.description": "Apprentissage intensif du code de la route, étude des panneaux de signalisation, règles de priorité, conduite défensive et sécurité routière. Préparation aux examens blancs.",
+                "timeline.theory.tag": "Code de la Route",
+                "timeline.practice.date": "Novembre - Décembre 2023",
+                "timeline.practice.title": "Formation Pratique",
+                "timeline.practice.description": "Début des cours de conduite pratique avec un moniteur expérimenté. Apprentissage des manœuvres, stationnement, conduite en ville et sur route.",
+                "timeline.practice.tag": "Conduite Pratique",
+                "timeline.exam.date": "Janvier 2024",
+                "timeline.exam.title": "Examens du Permis",
+                "timeline.exam.description": "Passage des examens théorique et pratique du permis de conduire. Réussite aux deux épreuves grâce à une préparation rigoureuse.",
+                "timeline.exam.tag": "Examens",
+                "timeline.final.date": "2025",
+                "timeline.final.title": "Retrait du Permis Définitif",
+                "timeline.final.description": "Retrait officiel de mon permis de conduire définitif cette année. Je dispose maintenant de tous les documents nécessaires pour conduire en toute légalité.",
+                "timeline.final.tag": "Permis Définitif",
+                "success.title": "Permis Obtenu avec Succès !",
+                "success.subtitle": "Réussite aux examens du permis de conduire en 2024",
+                "gallery.title": "Documents et Photos",
+                "gallery.item1.title": "Dossier de Demande",
+                "gallery.item1.description": "Dossier complet pour la demande de permis de conduire avec tous les documents requis",
+                "gallery.item2.title": "Permis - Recto",
+                "gallery.item2.description": "Face avant de mon permis de conduire officiel",
+                "gallery.item3.title": "Permis - Verso",
+                "gallery.item3.description": "Face arrière de mon permis de conduire avec les informations complémentaires",
+                "info.title": "Informations sur le Permis",
+                "info.item1": "Obtenu en 2024",
+                "info.item2": "Catégorie B (Véhicules légers)",
+                "info.item3": "Valide au Cameroun",
+                "info.item4": "Conduite responsable et sécurisée",
+                "benefits.title": "Les Avantages de Mon Permis",
+                "benefits.description": "L'obtention de mon permis de conduire représente bien plus qu'une simple formalité administrative. C'est un véritable atout pour ma mobilité et mon autonomie professionnelle et personnelle.",
+                "benefits.item1": "Mobilité professionnelle accrue",
+                "benefits.item2": "Autonomie pour les déplacements",
+                "benefits.item3": "Gestion optimisée du temps",
+                "benefits.item4": "Capacité à aider mon entourage",
+                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.",
+                "footer.developed": "Développé avec passion"
             },
             en: {
-                "title": "Driving License - Paul Basthylle Massé Portfolio",
+                "title": "Driver's License - Paul Basthylle Massé",
                 "logo": "PBM Portfolio",
                 "nav.home": "Home", "nav.electronics": "Electronics", "nav.license": "License", "nav.education": "Education",
                 "nav.skills": "Skills", "nav.sports": "Sports", "nav.languages": "Languages", "nav.analytics": "Analytics",
                 "nav.projects": "Projects", "nav.contact": "Contact", "nav.hobbies": "Hobbies", "nav.about": "About",
-                "hero.title": "My Driving License",
-                "hero.subtitle": "Journey towards autonomy and mobility",
-                "school.header": "🚗 Kassap Driving School",
-                "school.title": "Complete and Professional Training",
-                "school.description1": "A rigorous training to obtain my driving license with peace of mind, with professional supervision and adapted tools.",
-                "school.description2": "This journey allowed me to develop responsible and safe driving, while strengthening my confidence on the road.",
-                "school.tag1": "Theoretical courses", "school.tag2": "Practical training", "school.tag3": "Exam preparation", "school.tag4": "Professional supervision",
-                "timeline.start.date": "October 2023", "timeline.start.title": "Start of Training", "timeline.start.description": "Registration at Kassap driving school to begin my journey towards obtaining a driving license. Start of theoretical courses to learn the highway code and road safety rules.", "timeline.start.tag": "Theoretical Training",
-                "timeline.theory.date": "October - December 2023", "timeline.theory.title": "Theoretical Courses", "timeline.theory.description": "Intensive learning of the highway code, study of road signs, priority rules, defensive driving and road safety. Preparation for mock exams.", "timeline.theory.tag": "Highway Code",
-                "timeline.practice.date": "November - December 2023", "timeline.practice.title": "Practical Training", "timeline.practice.description": "Start of practical driving lessons with an experienced instructor. Learning maneuvers, parking, driving in the city and on the road.", "timeline.practice.tag": "Practical Driving",
-                "timeline.exam.date": "January 2024", "timeline.exam.title": "License Exams", "timeline.exam.description": "Passing the theoretical and practical driving license exams. Success in both tests thanks to rigorous preparation.", "timeline.exam.tag": "Exams",
-                "success.title": "License Obtained Successfully!", "success.subtitle": "Success in driving license exams in 2024",
-                "final.header": "📄 Definitive License", "final.title": "License Withdrawal in 2025", "final.description1": "After passing the exams, I withdrew my definitive driving license in 2025. This official document allows me to drive legally and independently.", "final.description2": "An important step towards independence and responsibility on the road.", "final.tag1": "Category B", "final.tag2": "Valid in Cameroon", "final.tag3": "Responsible driving", "final.tag4": "Autonomy",
-                "gallery.title": "Documents and Photos", "gallery.item1.title": "Application File", "gallery.item1.description": "Complete file for the driving license application with all required documents", "gallery.item2.title": "License - Front", "gallery.item2.description": "Front side of my official driving license", "gallery.item3.title": "License - Back", "gallery.item3.description": "Back side of my driving license with additional information",
-                "info.title": "License Information", "info.year": "Obtained in 2024", "info.category": "Category B (Light vehicles)", "info.validity": "Valid in Cameroon", "info.responsibility": "Responsible and safe driving",
-                "quicklinks.education": "My academic journey", "quicklinks.skills": "Developed skills", "quicklinks.contact": "Let's discuss my projects", "quicklinks.hobbies": "My hobbies and passions",
-                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. All rights reserved.", "footer.developed": "Developed with passion"
+                "hero.title": "My Driver's License",
+                "hero.subtitle": "Path to autonomy and mobility",
+                "school.title": "Training at Kassap Driving School",
+                "school.description": "Complete and professional training to obtain my driver's license with peace of mind.",
+                "school.feature1": "Complete theoretical courses",
+                "school.feature2": "Intensive practical training",
+                "school.feature3": "Exam preparation",
+                "school.feature4": "Professional supervision",
+                "timeline.start.date": "October 2023",
+                "timeline.start.title": "Start of Training",
+                "timeline.start.description": "Registration at Kassap driving school to begin my journey towards obtaining my driver's license. Start of theoretical courses to learn the highway code and road safety rules.",
+                "timeline.start.tag": "Theoretical Training",
+                "timeline.theory.date": "October - December 2023",
+                "timeline.theory.title": "Theoretical Courses",
+                "timeline.theory.description": "Intensive learning of the highway code, study of traffic signs, priority rules, defensive driving and road safety. Preparation for mock exams.",
+                "timeline.theory.tag": "Highway Code",
+                "timeline.practice.date": "November - December 2023",
+                "timeline.practice.title": "Practical Training",
+                "timeline.practice.description": "Start of practical driving lessons with an experienced instructor. Learning maneuvers, parking, city and road driving.",
+                "timeline.practice.tag": "Practical Driving",
+                "timeline.exam.date": "January 2024",
+                "timeline.exam.title": "License Exams",
+                "timeline.exam.description": "Passing the theoretical and practical driving license exams. Success in both tests thanks to rigorous preparation.",
+                "timeline.exam.tag": "Exams",
+                "timeline.final.date": "2025",
+                "timeline.final.title": "Retrieval of Final License",
+                "timeline.final.description": "Official retrieval of my final driver's license this year. I now have all the necessary documents to drive legally.",
+                "timeline.final.tag": "Final License",
+                "success.title": "License Obtained Successfully!",
+                "success.subtitle": "Success in driver's license exams in 2024",
+                "gallery.title": "Documents and Photos",
+                "gallery.item1.title": "Application File",
+                "gallery.item1.description": "Complete file for driver's license application with all required documents",
+                "gallery.item2.title": "License - Front",
+                "gallery.item2.description": "Front side of my official driver's license",
+                "gallery.item3.title": "License - Back",
+                "gallery.item3.description": "Back side of my driver's license with additional information",
+                "info.title": "License Information",
+                "info.item1": "Obtained in 2024",
+                "info.item2": "Category B (Light vehicles)",
+                "info.item3": "Valid in Cameroon",
+                "info.item4": "Responsible and safe driving",
+                "benefits.title": "The Benefits of My License",
+                "benefits.description": "Obtaining my driver's license represents much more than a simple administrative formality. It is a real asset for my mobility and my professional and personal autonomy.",
+                "benefits.item1": "Increased professional mobility",
+                "benefits.item2": "Autonomy for travel",
+                "benefits.item3": "Optimized time management",
+                "benefits.item4": "Ability to help those around me",
+                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. All rights reserved.",
+                "footer.developed": "Developed with passion"
             },
             ru: {
-                "title": "Водительские права - Портфолио Поля Бастиля Массе",
+                "title": "Водительские права - Поль Бастиль Массе",
                 "logo": "PBM Портфолио",
-                "nav.home": "Главная", "nav.electronics": "Электроника", "nav.license": "Лицензия", "nav.education": "Образование",
+                "nav.home": "Главная", "nav.electronics": "Электроника", "nav.license": "Права", "nav.education": "Образование",
                 "nav.skills": "Навыки", "nav.sports": "Спорт", "nav.languages": "Языки", "nav.analytics": "Аналитика",
                 "nav.projects": "Проекты", "nav.contact": "Контакты", "nav.hobbies": "Хобби", "nav.about": "Обо мне",
                 "hero.title": "Мои водительские права",
                 "hero.subtitle": "Путь к автономии и мобильности",
-                "school.header": "🚗 Автошкола Kassap",
-                "school.title": "Полное и профессиональное обучение",
-                "school.description1": "Строгое обучение для получения водительских прав с уверенностью, с профессиональным сопровождением и адаптированными инструментами.",
-                "school.description2": "Этот путь позволил мне развить ответственное и безопасное вождение, укрепив уверенность на дороге.",
-                "school.tag1": "Теоретические курсы", "school.tag2": "Практическое обучение", "school.tag3": "Подготовка к экзаменам", "school.tag4": "Профессиональное сопровождение",
-                "timeline.start.date": "Октябрь 2023", "timeline.start.title": "Начало обучения", "timeline.start.description": "Регистрация в автошколе Kassap для начала пути к получению водительских прав. Начало теоретических курсов для изучения правил дорожного движения и безопасности.", "timeline.start.tag": "Теоретическое обучение",
-                "timeline.theory.date": "Октябрь - декабрь 2023", "timeline.theory.title": "Теоретические курсы", "timeline.theory.description": "Интенсивное изучение правил дорожного движения, дорожных знаков, правил приоритета, оборонительного вождения и безопасности. Подготовка к пробным экзаменам.", "timeline.theory.tag": "Правила дорожного движения",
-                "timeline.practice.date": "Ноябрь - декабрь 2023", "timeline.practice.title": "Практическое обучение", "timeline.practice.description": "Начало практических уроков вождения с опытным инструктором. Изучение маневров, парковки, вождения в городе и на дороге.", "timeline.practice.tag": "Практическое вождение",
-                "timeline.exam.date": "Январь 2024", "timeline.exam.title": "Экзамены на права", "timeline.exam.description": "Сдача теоретического и практического экзаменов на водительские права. Успешная сдача обоих тестов благодаря тщательной подготовке.", "timeline.exam.tag": "Экзамены",
-                "success.title": "Права получены успешно!", "success.subtitle": "Успешная сдача экзаменов на водительские права в 2024 году",
-                "final.header": "📄 Окончательные права", "final.title": "Получение прав в 2025 году", "final.description1": "После сдачи экзаменов я получил окончательные водительские права в 2025 году. Этот официальный документ позволяет мне легально и независимо водить автомобиль.", "final.description2": "Важный шаг на пути к независимости и ответственности на дороге.", "final.tag1": "Категория B", "final.tag2": "Действительно в Камеруне", "final.tag3": "Ответственное вождение", "final.tag4": "Автономия",
-                "gallery.title": "Документы и фотографии", "gallery.item1.title": "Папка заявки", "gallery.item1.description": "Полная папка для заявки на водительские права со всеми необходимыми документами", "gallery.item2.title": "Права - Лицевая сторона", "gallery.item2.description": "Лицевая сторона моих официальных водительских прав", "gallery.item3.title": "Права - Оборотная сторона", "gallery.item3.description": "Оборотная сторона моих водительских прав с дополнительной информацией",
-                "info.title": "Информация о правах", "info.year": "Получено в 2024", "info.category": "Категория B (Легковые автомобили)", "info.validity": "Действительно в Камеруне", "info.responsibility": "Ответственное и безопасное вождение",
-                "quicklinks.education": "Мой академический путь", "quicklinks.skills": "Развитые навыки", "quicklinks.contact": "Давайте обсудим мои проекты", "quicklinks.hobbies": "Мои хобби и увлечения",
-                "footer.copyright": "© 2025 Поль Бастиль МАССЕ. Все права защищены.", "footer.developed": "Разработано с страстью"
+                "school.title": "Обучение в автошколе Kassap",
+                "school.description": "Полное и профессиональное обучение для получения водительских прав с уверенностью.",
+                "school.feature1": "Полные теоретические курсы",
+                "school.feature2": "Интенсивная практическая подготовка",
+                "school.feature3": "Подготовка к экзаменам",
+                "school.feature4": "Профессиональное сопровождение",
+                "timeline.start.date": "Октябрь 2023",
+                "timeline.start.title": "Начало обучения",
+                "timeline.start.description": "Запись в автошколу Kassap для начала пути к получению водительских прав. Начало теоретических занятий для изучения правил дорожного движения и безопасности.",
+                "timeline.start.tag": "Теоретическая подготовка",
+                "timeline.theory.date": "Октябрь - декабрь 2023",
+                "timeline.theory.title": "Теоретические курсы",
+                "timeline.theory.description": "Интенсивное изучение правил дорожного движения, дорожных знаков, правил приоритета, защитного вождения и безопасности. Подготовка к пробным экзаменам.",
+                "timeline.theory.tag": "Правила дорожного движения",
+                "timeline.practice.date": "Ноябрь - декабрь 2023",
+                "timeline.practice.title": "Практическая подготовка",
+                "timeline.practice.description": "Начало практических занятий по вождению с опытным инструктором. Изучение маневров, парковки, вождения в городе и на дороге.",
+                "timeline.practice.tag": "Практическое вождение",
+                "timeline.exam.date": "Январь 2024",
+                "timeline.exam.title": "Экзамены на права",
+                "timeline.exam.description": "Сдача теоретического и практического экзаменов на водительские права. Успешная сдача обоих экзаменов благодаря тщательной подготовке.",
+                "timeline.exam.tag": "Экзамены",
+                "timeline.final.date": "2025",
+                "timeline.final.title": "Получение постоянных прав",
+                "timeline.final.description": "Официальное получение моих постоянных водительских прав в этом году. Теперь у меня есть все необходимые документы для легального вождения.",
+                "timeline.final.tag": "Постоянные права",
+                "success.title": "Права получены успешно!",
+                "success.subtitle": "Успешная сдача экзаменов на водительские права в 2024 году",
+                "gallery.title": "Документы и фотографии",
+                "gallery.item1.title": "Папка заявления",
+                "gallery.item1.description": "Полный пакет документов для подачи заявления на водительские права со всеми необходимыми документами",
+                "gallery.item2.title": "Права - Лицевая сторона",
+                "gallery.item2.description": "Лицевая сторона моих официальных водительских прав",
+                "gallery.item3.title": "Права - Оборотная сторона",
+                "gallery.item3.description": "Оборотная сторона моих водительских прав с дополнительной информацией",
+                "info.title": "Информация о правах",
+                "info.item1": "Получено в 2024",
+                "info.item2": "Категория B (легковые автомобили)",
+                "info.item3": "Действительно в Камеруне",
+                "info.item4": "Ответственное и безопасное вождение",
+                "benefits.title": "Преимущества моих прав",
+                "benefits.description": "Получение водительских прав представляет собой гораздо больше, чем просто административную формальность. Это настоящий актив для моей мобильности и профессиональной и личной автономии.",
+                "benefits.item1": "Повышенная профессиональная мобильность",
+                "benefits.item2": "Автономность в передвижении",
+                "benefits.item3": "Оптимизированное управление временем",
+                "benefits.item4": "Возможность помогать окружающим",
+                "footer.copyright": "© 2025 Поль Бастиль МАССЕ. Все права защищены.",
+                "footer.developed": "Разработано с страстью"
             },
             de: {
-                "title": "Führerschein - Paul Basthylle Massé Portfolio",
+                "title": "Führerschein - Paul Basthylle Massé",
                 "logo": "PBM Portfolio",
                 "nav.home": "Startseite", "nav.electronics": "Elektronik", "nav.license": "Führerschein", "nav.education": "Werdegänge",
                 "nav.skills": "Fähigkeiten", "nav.sports": "Sport", "nav.languages": "Sprachen", "nav.analytics": "Analysen",
                 "nav.projects": "Projekte", "nav.contact": "Kontakt", "nav.hobbies": "Hobbys", "nav.about": "Über mich",
                 "hero.title": "Mein Führerschein",
                 "hero.subtitle": "Weg zur Autonomie und Mobilität",
-                "school.header": "🚗 Fahrschule Kassap",
-                "school.title": "Umfassende und professionelle Ausbildung",
-                "school.description1": "Eine gründliche Ausbildung, um meinen Führerschein mit Gelassenheit zu erwerben, mit professioneller Betreuung und angepassten Werkzeugen.",
-                "school.description2": "Dieser Weg ermöglichte es mir, verantwortungsvolles und sicheres Fahren zu entwickeln und mein Selbstvertrauen auf der Straße zu stärken.",
-                "school.tag1": "Theoriekurse", "school.tag2": "Praktische Ausbildung", "school.tag3": "Prüfungsvorbereitung", "school.tag4": "Professionelle Betreuung",
-                "timeline.start.date": "Oktober 2023", "timeline.start.title": "Beginn der Ausbildung", "timeline.start.description": "Anmeldung an der Fahrschule Kassap, um meinen Weg zum Führerschein zu beginnen. Beginn der Theoriekurse, um die Verkehrsregeln und Sicherheitsvorschriften zu lernen.", "timeline.start.tag": "Theoretische Ausbildung",
-                "timeline.theory.date": "Oktober - Dezember 2023", "timeline.theory.title": "Theoriekurse", "timeline.theory.description": "Intensives Lernen der Verkehrsregeln, Studium der Verkehrsschilder, Vorfahrtsregeln, defensives Fahren und Verkehrssicherheit. Vorbereitung auf Probeprüfungen.", "timeline.theory.tag": "Verkehrsregeln",
-                "timeline.practice.date": "November - Dezember 2023", "timeline.practice.title": "Praktische Ausbildung", "timeline.practice.description": "Beginn der praktischen Fahrstunden mit einem erfahrenen Fahrlehrer. Lernen von Manövern, Parken, Fahren in der Stadt und auf der Straße.", "timeline.practice.tag": "Praktisches Fahren",
-                "timeline.exam.date": "Januar 2024", "timeline.exam.title": "Führerscheinprüfungen", "timeline.exam.description": "Ablegen der theoretischen und praktischen Führerscheinprüfungen. Erfolg in beiden Tests dank gründlicher Vorbereitung.", "timeline.exam.tag": "Prüfungen",
-                "success.title": "Führerschein erfolgreich bestanden!", "success.subtitle": "Erfolg in den Führerscheinprüfungen 2024",
-                "final.header": "📄 Endgültiger Führerschein", "final.title": "Führerscheinabholung 2025", "final.description1": "Nach dem Bestehen der Prüfungen habe ich meinen endgültigen Führerschein 2025 abgeholt. Dieses offizielle Dokument ermöglicht es mir, legal und unabhängig zu fahren.", "final.description2": "Ein wichtiger Schritt in Richtung Unabhängigkeit und Verantwortung auf der Straße.", "final.tag1": "Klasse B", "final.tag2": "Gültig in Kamerun", "final.tag3": "Verantwortungsvolles Fahren", "final.tag4": "Autonomie",
-                "gallery.title": "Dokumente und Fotos", "gallery.item1.title": "Antragsunterlagen", "gallery.item1.description": "Vollständige Unterlagen für den Führerscheinantrag mit allen erforderlichen Dokumenten", "gallery.item2.title": "Führerschein - Vorderseite", "gallery.item2.description": "Vorderseite meines offiziellen Führerscheins", "gallery.item3.title": "Führerschein - Rückseite", "gallery.item3.description": "Rückseite meines Führerscheins mit zusätzlichen Informationen",
-                "info.title": "Führerschein-Informationen", "info.year": "Erworben 2024", "info.category": "Klasse B (Leichtfahrzeuge)", "info.validity": "Gültig in Kamerun", "info.responsibility": "Verantwortungsvolles und sicheres Fahren",
-                "quicklinks.education": "Mein akademischer Werdegang", "quicklinks.skills": "Entwickelte Fähigkeiten", "quicklinks.contact": "Lassen Sie uns über meine Projekte sprechen", "quicklinks.hobbies": "Meine Hobbys und Leidenschaften",
-                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Alle Rechte vorbehalten.", "footer.developed": "Mit Leidenschaft entwickelt"
+                "school.title": "Ausbildung in der Fahrschule Kassap",
+                "school.description": "Eine vollständige und professionelle Ausbildung, um meinen Führerschein mit Gelassenheit zu erwerben.",
+                "school.feature1": "Umfassende Theoriekurse",
+                "school.feature2": "Intensive praktische Ausbildung",
+                "school.feature3": "Prüfungsvorbereitung",
+                "school.feature4": "Professionelle Betreuung",
+                "timeline.start.date": "Oktober 2023",
+                "timeline.start.title": "Beginn der Ausbildung",
+                "timeline.start.description": "Einschreibung in der Fahrschule Kassap, um meinen Weg zum Führerschein zu beginnen. Beginn der Theoriekurse, um die Straßenverkehrsordnung und Verkehrsregeln zu lernen.",
+                "timeline.start.tag": "Theoretische Ausbildung",
+                "timeline.theory.date": "Oktober - Dezember 2023",
+                "timeline.theory.title": "Theoriekurse",
+                "timeline.theory.description": "Intensives Lernen der Straßenverkehrsordnung, Studium der Verkehrsschilder, Vorfahrtsregeln, defensives Fahren und Verkehrssicherheit. Vorbereitung auf Probeprüfungen.",
+                "timeline.theory.tag": "Straßenverkehrsordnung",
+                "timeline.practice.date": "November - Dezember 2023",
+                "timeline.practice.title": "Praktische Ausbildung",
+                "timeline.practice.description": "Beginn der praktischen Fahrstunden mit einem erfahrenen Fahrlehrer. Lernen von Manövern, Parken, Stadt- und Landstraßenfahren.",
+                "timeline.practice.tag": "Praktisches Fahren",
+                "timeline.exam.date": "Januar 2024",
+                "timeline.exam.title": "Führerscheinprüfungen",
+                "timeline.exam.description": "Ablegen der theoretischen und praktischen Führerscheinprüfungen. Erfolg in beiden Prüfungen dank gründlicher Vorbereitung.",
+                "timeline.exam.tag": "Prüfungen",
+                "timeline.final.date": "2025",
+                "timeline.final.title": "Abholung des endgültigen Führerscheins",
+                "timeline.final.description": "Offizielle Abholung meines endgültigen Führerscheins in diesem Jahr. Ich verfüge nun über alle notwendigen Dokumente, um legal zu fahren.",
+                "timeline.final.tag": "Endgültiger Führerschein",
+                "success.title": "Führerschein erfolgreich bestanden!",
+                "success.subtitle": "Erfolgreiche Führerscheinprüfungen im Jahr 2024",
+                "gallery.title": "Dokumente und Fotos",
+                "gallery.item1.title": "Antragsunterlagen",
+                "gallery.item1.description": "Vollständige Unterlagen für den Führerscheinantrag mit allen erforderlichen Dokumenten",
+                "gallery.item2.title": "Führerschein - Vorderseite",
+                "gallery.item2.description": "Vorderseite meines offiziellen Führerscheins",
+                "gallery.item3.title": "Führerschein - Rückseite",
+                "gallery.item3.description": "Rückseite meines Führerscheins mit zusätzlichen Informationen",
+                "info.title": "Führerschein-Informationen",
+                "info.item1": "Erworben 2024",
+                "info.item2": "Klasse B (Leichtfahrzeuge)",
+                "info.item3": "Gültig in Kamerun",
+                "info.item4": "Verantwortungsvolles und sicheres Fahren",
+                "benefits.title": "Die Vorteile meines Führerscheins",
+                "benefits.description": "Der Erwerb meines Führerscheins stellt viel mehr als eine einfache administrative Formalität dar. Es ist ein echter Vorteil für meine Mobilität und meine berufliche und persönliche Autonomie.",
+                "benefits.item1": "Erhöhte berufliche Mobilität",
+                "benefits.item2": "Autonomie für Reisen",
+                "benefits.item3": "Optimiertes Zeitmanagement",
+                "benefits.item4": "Fähigkeit, meinen Mitmenschen zu helfen",
+                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Alle Rechte vorbehalten.",
+                "footer.developed": "Mit Leidenschaft entwickelt"
             }
         };
         window.translator.registerPageTranslations(permisTranslations);
     </script>
     <script src="static/script.js"></script>
     <script>
-        // Animations au scroll
+        // Animation d'entrée pour les éléments
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
                 }
             });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+        }, observerOptions);
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
 
         // Animation au clic sur les images de la galerie
         document.querySelectorAll('.gallery-item img').forEach(img => {
             img.addEventListener('click', () => {
+                // Création d'une modale simple pour agrandir l'image
                 const modal = document.createElement('div');
                 modal.style.cssText = `
                     position: fixed;
@@ -757,6 +864,7 @@
                     z-index: 1000;
                     cursor: pointer;
                 `;
+
                 const modalImg = document.createElement('img');
                 modalImg.src = img.src;
                 modalImg.style.cssText = `
@@ -765,8 +873,10 @@
                     object-fit: contain;
                     border-radius: 10px;
                 `;
+
                 modal.appendChild(modalImg);
                 document.body.appendChild(modal);
+
                 modal.addEventListener('click', () => {
                     document.body.removeChild(modal);
                 });
