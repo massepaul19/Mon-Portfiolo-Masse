@@ -106,27 +106,38 @@ nav {
 .flag-icon {
     font-size: 0.9em;
 }
+	/* Version réduite du logo */
+	.logo {
+	    font-size: 1.2rem;
+	    font-weight: bold;
+	    background: var(--gradient);
+	    -webkit-background-clip: text;
+	    -webkit-text-fill-color: transparent;
+	    background-clip: text;
+	    z-index: 1001;
+	}
 
-.logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    z-index: 1001;
-}
+	.logo a {
+	    text-decoration: none;
+	    color: inherit;
+	    display: inline-block;
+	    transition: var(--transition);
+	}
 
-.logo a {
-    text-decoration: none;
-    color: inherit;
-    display: inline-block;
-    transition: var(--transition);
-}
+	.logo a:hover {
+	    transform: scale(1.03);
+	}
 
-.logo a:hover {
-    transform: scale(1.05);
-}
+	/* Version encore plus compacte pour mobile */
+	@media (max-width: 768px) {
+	    .logo {
+		font-size: 1rem;
+	    }
+	    
+	    .logo a:hover {
+		transform: scale(1.02);
+	    }
+	}
 
 .nav-links {
     display: flex;
