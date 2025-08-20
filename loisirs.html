@@ -6,18 +6,39 @@
     <title>Loisirs - Paul Bastille Massé Portfolio</title>
     <link rel="stylesheet" href="static/style.css">
     <link rel="stylesheet" href="static/style_loisirs.css">
+    <!--<link rel="stylesheet" href="static/style_traduction.css"> -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <script src="/cdn.conveythis.com/javascript/conveythis.js?api_key=pub.azc73a5e8e3a0659093a2eaefb0e3ff"></script>
-    
+
 </head>
 <body>
-
-    <!-- Navigation -->
+    
+<!-- Navigation -->
     <nav>
         <div class="nav-container">
-            <div class="logo">
-                <a href="index.html">PBM Portfolio</a>
+            <div class="nav-left">
+                <div class="logo">
+                    <a href="index.html">PBM Portfolio</a>
+                </div>
+                <!-- Contrôles de traduction intégrés -->
+                <div class="translation-controls">
+                    <button class="lang-btn active" data-lang="fr">
+                        <span class="flag-icon">🇫🇷</span>
+                        <span>FR</span>
+                    </button>
+                    <button class="lang-btn" data-lang="en">
+                        <span class="flag-icon">🇬🇧</span>
+                        <span>EN</span>
+                    </button>
+                    <button class="lang-btn" data-lang="ru">
+                        <span class="flag-icon">🇷🇺</span>
+                        <span>RU</span>
+                    </button>
+                    <button class="lang-btn" data-lang="de">
+                        <span class="flag-icon">🇩🇪</span>
+                        <span>DE</span>
+                    </button>
+                </div>
+                
             </div>
             
             <button class="mobile-toggle" id="mobile-toggle">
@@ -36,286 +57,423 @@
                 <li><a href="projets.html"><i class="fas fa-project-diagram"></i> Projets</a></li>
                 <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
                 <li><a href="loisirs.html" class="active"><i class="fas fa-heart"></i> Loisirs</a></li>
-                <li><a href="propos.html"><i class="fas fa-heart"></i> A Propos</a></li>
+                <li><a href="propos.html"><i class="fas fa-user"></i> A Propos</a></li>
             </ul>
         </div>
     </nav>
 
+    <!-- Notification de traduction -->
+    <div class="translation-notification" id="translationNotification">
+        <i class="fas fa-language"></i>
+        <span id="notificationText">Traduction en cours...</span>
+    </div>
+
     <!-- En-tête de la page -->
     <header class="page-header">
-        <h1><i class="fas fa-heart"></i> Mes Loisirs & Activités</h1>
-        <p>Entre passion, travail et découvertes, les activités qui façonnent mon quotidien</p>
+        <h1><i class="fas fa-heart"></i> <span data-translate="header.title">Mes Loisirs & Activités</span></h1>
+        <p data-translate="header.subtitle">Entre passion, travail et découvertes, les activités qui façonnent mon quotidien</p>
     </header>
-
     <main>
-        <!-- Blocs principaux des loisirs -->
-            
-            <!-- Bloc Foi Chrétienne -->
-            <div class="loisir-block left-image fade-in-up">
-                <div class="block-image">
-                    <i class="fas fa-church" style="font-size: 4rem; color: #FFD700;"></i>
-                </div>
-                <div class="block-content">
-                    <div class="block-header faith">✝️ Foi Chrétienne</div>
-                    <h3>Ma Fondation Spirituelle</h3>
-                    <p>Ma foi chrétienne est le pilier central de ma vie. Elle guide mes décisions, nourrit mes valeurs et m'inspire dans tous mes projets. C'est dans cette relation avec Dieu que je puise ma force, ma créativité et ma passion pour aider les autres à travers la technologie.</p>
-                    <p>Cette dimension spirituelle influence ma façon d'aborder les défis, de collaborer en équipe et de concevoir des solutions qui ont un impact positif sur la communauté.</p>
-                    
-                    <!-- Verset biblique favori -->
-                    <div style="background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,165,0,0.1)); border-left: 4px solid #FFD700; padding: 1.5rem; margin: 2rem 0; border-radius: 8px; font-style: italic;">
-                        <p style="font-size: 1.2rem; color: #333; margin-bottom: 0.5rem; font-weight: 600;">
-                            "C'est dans la tranquillité et le repos que sera votre salut, c'est dans le calme et la confiance que sera votre force."
-                        </p>
-                        <p style="font-size: 1rem; color: #666; margin: 0; text-align: right;">
-                            - Ésaïe 30:15 ✝️
-                        </p>
-                    </div>
+        <!-- Bloc Foi Chrétienne -->
+        <div class="loisir-block left-image fade-in-up">
+            <div class="block-image">
+                <i class="fas fa-church" style="font-size: 4rem; color: #FFD700;"></i>
+            </div>
+            <div class="block-content">
+                <div class="block-header faith" data-translate="faith.header">✝️ Foi Chrétienne</div>
+                <h3 data-translate="faith.title">Ma Fondation Spirituelle</h3>
+                <p data-translate="faith.description1">Ma foi chrétienne est le pilier central de ma vie. Elle guide mes décisions, nourrit mes valeurs et m'inspire dans tous mes projets. C'est dans cette relation avec Dieu que je puise ma force, ma créativité et ma passion pour aider les autres à travers la technologie.</p>
+                <p data-translate="faith.description2">Cette dimension spirituelle influence ma façon d'aborder les défis, de collaborer en équipe et de concevoir des solutions qui ont un impact positif sur la communauté.</p>
+                <div style="background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,165,0,0.1)); border-left: 4px solid #FFD700; padding: 1.5rem; margin: 2rem 0; border-radius: 8px; font-style: italic;">
+                    <p style="font-size: 1.2rem; color: #333; margin-bottom: 0.5rem; font-weight: 600;" data-translate="faith.verse">
+                        "C'est dans la tranquillité et le repos que sera votre salut, c'est dans le calme et la confiance que sera votre force."
+                    </p>
+                    <p style="font-size: 1rem; color: #666; margin: 0; text-align: right;" data-translate="faith.reference">
+                        - Ésaïe 30:15 ✝️
+                    </p>
                 </div>
             </div>
-
-            <!-- Bloc Football -->
-            <div class="loisir-block right-image fade-in-up">
-                <div class="block-image">
-                    <img src="static/foot1.jpeg" alt="Paulo jouant au football" />
-                </div>
-                <div class="block-content">
-                    <div class="block-header sport">⚽ Football Passion</div>
-                    <h3>Le Terrain, Mon Terrain d'Expression</h3>
-                    <p>Depuis 2016, le football est bien plus qu'un loisir pour moi - c'est une véritable école de vie. Chaque weekend, je foule les terrains avec ma passion intacte, que ce soit dans des matchs amicaux ou des compétitions plus sérieuses.</p>
-                    <p>Ce sport m'a appris la discipline, l'esprit d'équipe et la persévérance - des qualités qui se reflètent directement dans mes projets technologiques. C'est aussi ma meilleure façon de me détendre et de garder l'équilibre entre mental et physique.</p>
-                    <div class="loisir-features">
-                        <span class="feature-tag sport">Matchs weekend</span>
-                        <span class="feature-tag sport">Compétitions</span>
-                        <span class="feature-tag sport">Esprit d'équipe</span>
-                        <span class="feature-tag sport">Forme physique</span>
-                    </div>
+        </div>
+        <!-- Bloc Football -->
+        <div class="loisir-block right-image fade-in-up">
+            <div class="block-image">
+                <i class="fas fa-futbol" style="font-size: 4rem; color: #4ECDC4;"></i>
+            </div>
+            <div class="block-content">
+                <div class="block-header sport" data-translate="football.header">⚽ Football Passion</div>
+                <h3 data-translate="football.title">Le Terrain, Mon Terrain d'Expression</h3>
+                <p data-translate="football.description1">Depuis 2016, le football est bien plus qu'un loisir pour moi - c'est une véritable école de vie. Chaque weekend, je foule les terrains avec ma passion intacte, que ce soit dans des matchs amicaux ou des compétitions plus sérieuses.</p>
+                <p data-translate="football.description2">Ce sport m'a appris la discipline, l'esprit d'équipe et la persévérance - des qualités qui se reflètent directement dans mes projets technologiques. C'est aussi ma meilleure façon de me détendre et de garder l'équilibre entre mental et physique.</p>
+                <div class="loisir-features">
+                    <span class="feature-tag sport" data-translate="football.tag1">Matchs weekend</span>
+                    <span class="feature-tag sport" data-translate="football.tag2">Compétitions</span>
+                    <span class="feature-tag sport" data-translate="football.tag3">Esprit d'équipe</span>
+                    <span class="feature-tag sport" data-translate="football.tag4">Forme physique</span>
                 </div>
             </div>
-
-            <!-- Bloc Agriculture/Cacao -->
-            <div class="loisir-block left-image fade-in-up">
-                <div class="block-image">
-                    <img src="static/images/champ1.jpeg" alt="Paulo jouant au football" />
-                </div>
-                <div class="block-content">
-                    <div class="block-header cacao">🌱 Travail dans le Cacao</div>
-                    <h3>Connexion avec la Terre et Tradition Familiale</h3>
-                    <p>Je travaille également dans une cacaoyère familiale, une activité qui me connecte à mes racines et me fait découvrir l'agriculture traditionnelle. Cette expérience me sensibilise aux cycles naturels et à l'importance du travail de la terre.</p>
-                    <p>Au-delà de l'aspect physique, cette activité développe ma patience, ma persévérance et mon respect pour le travail manuel - des valeurs qui enrichissent ma vision du développement durable et de la technologie au service de l'agriculture.</p>
-                    <div class="loisir-features">
-                        <span class="feature-tag agriculture">Agriculture traditionnelle</span>
-                        <span class="feature-tag agriculture">Connexion nature</span>
-                        <span class="feature-tag agriculture">Travail familial</span>
-                        <span class="feature-tag agriculture">Développement durable</span>
-                    </div>
+        </div>
+        <!-- Bloc Agriculture/Cacao -->
+        <div class="loisir-block left-image fade-in-up">
+            <div class="block-image">
+                <i class="fas fa-seedling" style="font-size: 4rem; color: #8B4513;"></i>
+            </div>
+            <div class="block-content">
+                <div class="block-header cacao" data-translate="cacao.header">🌱 Travail dans le Cacao</div>
+                <h3 data-translate="cacao.title">Connexion avec la Terre et Tradition Familiale</h3>
+                <p data-translate="cacao.description1">Je travaille également dans une cacaoyère familiale, une activité qui me connecte à mes racines et me fait découvrir l'agriculture traditionnelle. Cette expérience me sensibilise aux cycles naturels et à l'importance du travail de la terre.</p>
+                <p data-translate="cacao.description2">Au-delà de l'aspect physique, cette activité développe ma patience, ma persévérance et mon respect pour le travail manuel - des valeurs qui enrichissent ma vision du développement durable et de la technologie au service de l'agriculture.</p>
+                <div class="loisir-features">
+                    <span class="feature-tag agriculture" data-translate="cacao.tag1">Agriculture traditionnelle</span>
+                    <span class="feature-tag agriculture" data-translate="cacao.tag2">Connexion nature</span>
+                    <span class="feature-tag agriculture" data-translate="cacao.tag3">Travail familial</span>
+                    <span class="feature-tag agriculture" data-translate="cacao.tag4">Développement durable</span>
                 </div>
             </div>
-
-           
-            <!-- Bloc Développement -->
-            <div class="loisir-block right-image fade-in-up">
-                <div class="block-image">
-                    <i class="fas fa-code" style="font-size: 4rem; color: #4ECDC4;"></i>
-                </div>
-                <div class="block-content">
-                    <div class="block-header coding">💻 Passion du Code</div>
-                    <h3>Créer, Observer, Reproduire</h3>
-                    <p>Le développement n'est pas seulement mon métier, c'est un véritable loisir créatif ! J'adore observer des applications existantes, analyser leur fonctionnement et me lancer le défi de les reproduire avec ma propre touche d'innovation.</p>
-                    <p>Cette approche d'apprentissage par l'observation et la reproduction me permet de découvrir constamment de nouvelles techniques, d'améliorer mes compétences et de développer mon œil critique sur l'UX/UI.</p>
-                    <div class="loisir-features">
-                        <span class="feature-tag coding">Applications web</span>
-                        <span class="feature-tag coding">Analyse UX/UI</span>
-                        <span class="feature-tag coding">Projets personnels</span>
-                        <span class="feature-tag coding">Innovation</span>
-                    </div>
+        </div>
+        <!-- Bloc Développement -->
+        <div class="loisir-block right-image fade-in-up">
+            <div class="block-image">
+                <i class="fas fa-code" style="font-size: 4rem; color: #4ECDC4;"></i>
+            </div>
+            <div class="block-content">
+                <div class="block-header coding" data-translate="coding.header">💻 Passion du Code</div>
+                <h3 data-translate="coding.title">Créer, Observer, Reproduire</h3>
+                <p data-translate="coding.description1">Le développement n'est pas seulement mon métier, c'est un véritable loisir créatif ! J'adore observer des applications existantes, analyser leur fonctionnement et me lancer le défi de les reproduire avec ma propre touche d'innovation.</p>
+                <p data-translate="coding.description2">Cette approche d'apprentissage par l'observation et la reproduction me permet de découvrir constamment de nouvelles techniques, d'améliorer mes compétences et de développer mon œil critique sur l'UX/UI.</p>
+                <div class="loisir-features">
+                    <span class="feature-tag coding" data-translate="coding.tag1">Applications web</span>
+                    <span class="feature-tag coding" data-translate="coding.tag2">Analyse UX/UI</span>
+                    <span class="feature-tag coding" data-translate="coding.tag3">Projets personnels</span>
+                    <span class="feature-tag coding" data-translate="coding.tag4">Innovation</span>
                 </div>
             </div>
-
-            <!-- Bloc Apprentissage -->
-            <div class="loisir-block left-image fade-in-up">
-                <div class="block-image">
-                    <i class="fas fa-lightbulb" style="font-size: 4rem; color: #A8E6CF;"></i>
-                </div>
-                <div class="block-content">
-                    <div class="block-header learning">🎓 Apprentissage Continu</div>
-                    <h3>Curiosité Sans Limite</h3>
-                    <p>Ma soif d'apprendre ne s'arrête jamais ! Que ce soit en explorant de nouveaux frameworks, en découvrant les dernières tendances tech ou en perfectionnant mes compétences pratiques, chaque jour est une opportunité d'évoluer.</p>
-                    <p>J'aime particulièrement les défis qui me poussent à connecter différents domaines - de l'agriculture au commerce, du sport à la technologie. Cette diversité d'expériences nourrit ma créativité.</p>
-                    <div class="loisir-features">
-                        <span class="feature-tag learning">Veille technologique</span>
-                        <span class="feature-tag learning">Défis multiples</span>
-                        <span class="feature-tag learning">Expérimentation</span>
-                        <span class="feature-tag learning">Auto-formation</span>
-                    </div>
-                </div>
-            </div>
-        
-
+        </div>
         <!-- Section centrale sur l'équilibre -->
         <section class="passion-section">
-            <h2>L'Équilibre de Mes Activités</h2>
-            <p>Chacune de mes activités nourrit les autres dans un cercle vertueux de croissance personnelle et professionnelle</p>
-            
+            <h2 data-translate="balance.title">L'Équilibre de Mes Activités</h2>
+            <p data-translate="balance.subtitle">Chacune de mes activités nourrit les autres dans un cercle vertueux de croissance personnelle et professionnelle</p>
             <div class="passion-grid">
                 <div class="passion-card fade-in-up">
                     <div class="passion-icon">🙏</div>
-                    <h4>Spiritualité</h4>
-                    <p>Ma foi guide mes valeurs et m'inspire à créer des projets qui ont du sens et servent la communauté</p>
+                    <h4 data-translate="balance.spirituality.title">Spiritualité</h4>
+                    <p data-translate="balance.spirituality.description">Ma foi guide mes valeurs et m'inspire à créer des projets qui ont du sens et servent la communauté</p>
                 </div>
-                
                 <div class="passion-card fade-in-up">
                     <div class="passion-icon">⚽</div>
-                    <h4>Sport</h4>
-                    <p>Le football développe mon esprit d'équipe, ma discipline et me maintient en forme physique et mentale</p>
+                    <h4 data-translate="balance.sport.title">Sport</h4>
+                    <p data-translate="balance.sport.description">Le football développe mon esprit d'équipe, ma discipline et me maintient en forme physique et mentale</p>
                 </div>
-                
                 <div class="passion-card fade-in-up">
                     <div class="passion-icon">🌱</div>
-                    <h4>Agriculture</h4>
-                    <p>Le travail de la terre m'enseigne la patience, la persévérance et le respect des cycles naturels</p>
+                    <h4 data-translate="balance.agriculture.title">Agriculture</h4>
+                    <p data-translate="balance.agriculture.description">Le travail de la terre m'enseigne la patience, la persévérance et le respect des cycles naturels</p>
                 </div>
-                
-                <div class="passion-card fade-in-up">
-                    <div class="passion-icon">🛒</div>
-                    <h4>Commerce</h4>
-                    <p>L'expérience client enrichit ma compréhension des besoins utilisateurs pour mes projets tech</p>
-                </div>
-                
                 <div class="passion-card fade-in-up">
                     <div class="passion-icon">💡</div>
-                    <h4>Créativité</h4>
-                    <p>Le développement stimule ma créativité et me permet d'exprimer mes idées innovantes</p>
-                </div>
-                
-                <div class="passion-card fade-in-up">
-                    <div class="passion-icon">🎯</div>
-                    <h4>Équilibre</h4>
-                    <p>Cette diversité d'activités crée un équilibre enrichissant entre théorie et pratique</p>
+                    <h4 data-translate="balance.creativity.title">Créativité</h4>
+                    <p data-translate="balance.creativity.description">Le développement stimule ma créativité et me permet d'exprimer mes idées innovantes</p>
                 </div>
             </div>
         </section>
-
-        <!-- Mes Pensées Philosophiques -->
-        <section class="philosophy-section" style="margin: 4rem 0;">
-            <h2 style="text-align: center; margin-bottom: 3rem; color: #333;">🧠 Mes Pensées & Réflexions</h2>
-            
-            <div class="thoughts-grid">
-                <!-- Citation sur l'appréciation -->
-                <div class="thought-card fade-in-up" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
-                    <div class="thought-icon">🎯</div>
-                    <h4>Sur l'Appréciation</h4>
-                    <p style="font-style: italic; line-height: 1.6;">
-                        "Quand on comprend que tout ce qu'on fait ne sera jamais apprécié par tout le monde - que ce soit bien ou mal, grandiose ou ordinaire - on libère son potentiel. Même les plus célèbres ne plaisent pas à tous, mais il y aura toujours au moins une personne pour apprécier notre travail."
-                    </p>
-                </div>
-
-                <!-- Citation sur la force -->
-                <div class="thought-card fade-in-up" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); color: white;">
-                    <div class="thought-icon">💪</div>
-                    <h4>Sur la Force</h4>
-                    <p style="font-style: italic; line-height: 1.6;">
-                        "Les critiques nous rendent forts. Sans elles, comment saurait-on vraiment qu'on vit ? Ce n'est pas ce qu'on nous dit qui nous affaiblit, mais notre manière de réagir qui détermine qui nous sommes vraiment."
-                    </p>
-                </div>
-
-                <!-- Citation sur la résilience -->
-                <div class="thought-card fade-in-up" style="background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%); color: white;">
-                    <div class="thought-icon">🌱</div>
-                    <h4>Sur la Résilience</h4>
-                    <p style="font-style: italic; line-height: 1.6;">
-                        "Il y a ceux qui sont faibles, ceux qui sont forts, et ceux qui ont bâti leur force grâce aux épreuves. Ces derniers sourient face aux difficultés qu'ils ont déjà surmontées - c'est leur méthode de défense et leur victoire."
-                    </p>
-                </div>
-
-                <!-- Citation sur l'unicité -->
-                <div class="thought-card fade-in-up" style="background: linear-gradient(135deg, #a8e6cf 0%, #88d8a3 100%); color: white;">
-                    <div class="thought-icon">🎭</div>
-                    <h4>Sur l'Unicité</h4>
-                    <p style="font-style: italic; line-height: 1.6;">
-                        "Nous n'avons pas tous les mêmes réactions face aux nouvelles, c'est normal : nous n'avons pas le même passé, le même moral, ni subi les mêmes épreuves. Cette diversité fait notre richesse."
-                    </p>
-                </div>
-
-                <!-- Citation sur la persévérance -->
-                <div class="thought-card fade-in-up" style="background: linear-gradient(135deg, #ffd93d 0%, #ff6b35 100%); color: white;">
-                    <div class="thought-icon">🚀</div>
-                    <h4>Sur la Persévérance</h4>
-                    <p style="font-style: italic; line-height: 1.6;">
-                        "Si nous étions restés concentrés sur ce qu'on nous avait dit de ne pas faire, nous n'aurions jamais accompli ce que nous avons déjà réalisé. C'est parce que nous avons dépassé les interdits d'hier que nous accomplissons les projets d'aujourd'hui."
-                    </p>
-                </div>
-
-                <!-- Citation spirituelle -->
-                <div class="thought-card fade-in-up" style="background: linear-gradient(135deg, #ffd700 0%, #ffb347 100%); color: white;">
-                    <div class="thought-icon">✝️</div>
-                    <h4>Sur la Foi</h4>
-                    <p style="font-style: italic; line-height: 1.6;">
-                        "C'est une grâce d'avoir un regard droit : les difficultés peuvent venir, mais avec cette confiance en Dieu, on dit 'Seigneur, Tu as déjà fait ceci, Tu as promis cela'. L'essentiel est de connaître la volonté de Dieu en tout ce qu'on entreprend. Car lorsque Dieu dit oui, personne ne peut dire non."
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Citation personnelle principale -->
-        <div class="single-block fade-in-up" style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin: 4rem auto;">
-            <h3 style="color: white; margin-bottom: 2rem;">💭 Ma Philosophie de Vie</h3>
-            <p style="font-size: 1.3rem; font-style: italic; line-height: 1.8; color: rgba(255,255,255,0.9);">
-                "Que ce soit sur un terrain de football, dans une cacaoyère ou devant un écran de code, je cultive la même passion : donner le meilleur de moi-même et apprendre de chaque expérience. Mes activités diverses ne sont pas séparées mais forment un tout cohérent qui enrichit ma vision du monde et nourrit ma créativité technologique."
-            </p>
-            <div style="margin-top: 2rem; font-weight: bold; font-size: 1.1rem;">
-                - Paul-Basthylle MASSE MASSE
-            </div>
-        </div>
-
-        <!-- Liens vers les sections connexes -->
-        <div class="quick-links" style="margin: 4rem 0;">
-            <a href="sport.html" class="quick-link">
-                <div class="icon-container">
-                    <i class="fas fa-running"></i>
-                </div>
-                <span>Mon parcours sportif</span>
-            </a>
-            
-            <a href="projets.html" class="quick-link">
-                <div class="icon-container">
-                    <i class="fas fa-project-diagram"></i>
-                </div>
-                <span>Mes projets créatifs</span>
-            </a>
-            
-            <a href="competences.html" class="quick-link">
-                <div class="icon-container">
-                    <i class="fas fa-tools"></i>
-                </div>
-                <span>Compétences développées</span>
-            </a>
-            
-            <a href="contact.html" class="quick-link">
-                <div class="icon-container">
-                    <i class="fas fa-envelope"></i>
-                </div>
-                <span>Échangeons sur nos passions</span>
-            </a>
-        </div>
     </main>
-
     <footer>
         <div class="footer-content">
-            <p>&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
-            <p>Développé avec passion ❤️</p>
+            <p data-translate="footer.copyright">&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
+            <p data-translate="footer.developed">Développé avec passion ❤️</p>
         </div>
     </footer>
-
-    <script src="static/script.js"></script>
-    
-    <!-- Script pour les animations au scroll -->
     <script>
+        // Dictionnaire de traductions
+        const translations = {
+            fr: {
+                'logo': 'PBM Portfolio',
+                'nav.home': 'Accueil',
+                'nav.electronics': 'Électronique',
+                'nav.license': 'Permis',
+                'nav.education': 'Cursus',
+                'nav.skills': 'Compétences',
+                'nav.sports': 'Sport',
+                'nav.languages': 'Langues',
+                'nav.analytics': 'Analytics',
+                'nav.projects': 'Projets',
+                'nav.contact': 'Contact',
+                'nav.hobbies': 'Loisirs',
+                'nav.about': 'À Propos',
+                'header.title': 'Mes Loisirs & Activités',
+                'header.subtitle': 'Entre passion, travail et découvertes, les activités qui façonnent mon quotidien',
+                'faith.header': '✝️ Foi Chrétienne',
+                'faith.title': 'Ma Fondation Spirituelle',
+                'faith.description1': 'Ma foi chrétienne est le pilier central de ma vie. Elle guide mes décisions, nourrit mes valeurs et m\'inspire dans tous mes projets. C\'est dans cette relation avec Dieu que je puise ma force, ma créativité et ma passion pour aider les autres à travers la technologie.',
+                'faith.description2': 'Cette dimension spirituelle influence ma façon d\'aborder les défis, de collaborer en équipe et de concevoir des solutions qui ont un impact positif sur la communauté.',
+                'faith.verse': '"C\'est dans la tranquillité et le repos que sera votre salut, c\'est dans le calme et la confiance que sera votre force."',
+                'faith.reference': '- Ésaïe 30:15 ✝️',
+                'football.header': '⚽ Football Passion',
+                'football.title': 'Le Terrain, Mon Terrain d\'Expression',
+                'football.description1': 'Depuis 2016, le football est bien plus qu\'un loisir pour moi - c\'est une véritable école de vie. Chaque weekend, je foule les terrains avec ma passion intacte, que ce soit dans des matchs amicaux ou des compétitions plus sérieuses.',
+                'football.description2': 'Ce sport m\'a appris la discipline, l\'esprit d\'équipe et la persévérance - des qualités qui se reflètent directement dans mes projets technologiques. C\'est aussi ma meilleure façon de me détendre et de garder l\'équilibre entre mental et physique.',
+                'football.tag1': 'Matchs weekend',
+                'football.tag2': 'Compétitions',
+                'football.tag3': 'Esprit d\'équipe',
+                'football.tag4': 'Forme physique',
+                'cacao.header': '🌱 Travail dans le Cacao',
+                'cacao.title': 'Connexion avec la Terre et Tradition Familiale',
+                'cacao.description1': 'Je travaille également dans une cacaoyère familiale, une activité qui me connecte à mes racines et me fait découvrir l\'agriculture traditionnelle. Cette expérience me sensibilise aux cycles naturels et à l\'importance du travail de la terre.',
+                'cacao.description2': 'Au-delà de l\'aspect physique, cette activité développe ma patience, ma persévérance et mon respect pour le travail manuel - des valeurs qui enrichissent ma vision du développement durable et de la technologie au service de l\'agriculture.',
+                'cacao.tag1': 'Agriculture traditionnelle',
+                'cacao.tag2': 'Connexion nature',
+                'cacao.tag3': 'Travail familial',
+                'cacao.tag4': 'Développement durable',
+                'coding.header': '💻 Passion du Code',
+                'coding.title': 'Créer, Observer, Reproduire',
+                'coding.description1': 'Le développement n\'est pas seulement mon métier, c\'est un véritable loisir créatif ! J\'adore observer des applications existantes, analyser leur fonctionnement et me lancer le défi de les reproduire avec ma propre touche d\'innovation.',
+                'coding.description2': 'Cette approche d\'apprentissage par l\'observation et la reproduction me permet de découvrir constamment de nouvelles techniques, d\'améliorer mes compétences et de développer mon œil critique sur l\'UX/UI.',
+                'coding.tag1': 'Applications web',
+                'coding.tag2': 'Analyse UX/UI',
+                'coding.tag3': 'Projets personnels',
+                'coding.tag4': 'Innovation',
+                'balance.title': 'L\'Équilibre de Mes Activités',
+                'balance.subtitle': 'Chacune de mes activités nourrit les autres dans un cercle vertueux de croissance personnelle et professionnelle',
+                'balance.spirituality.title': 'Spiritualité',
+                'balance.spirituality.description': 'Ma foi guide mes valeurs et m\'inspire à créer des projets qui ont du sens et servent la communauté',
+                'balance.sport.title': 'Sport',
+                'balance.sport.description': 'Le football développe mon esprit d\'équipe, ma discipline et me maintient en forme physique et mentale',
+                'balance.agriculture.title': 'Agriculture',
+                'balance.agriculture.description': 'Le travail de la terre m\'enseigne la patience, la persévérance et le respect des cycles naturels',
+                'balance.creativity.title': 'Créativité',
+                'balance.creativity.description': 'Le développement stimule ma créativité et me permet d\'exprimer mes idées innovantes',
+                'footer.copyright': '© 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.',
+                'footer.developed': 'Développé avec passion ❤️'
+            },
+            en: {
+                'logo': 'PBM Portfolio',
+                'nav.home': 'Home',
+                'nav.electronics': 'Electronics',
+                'nav.license': 'License',
+                'nav.education': 'Education',
+                'nav.skills': 'Skills',
+                'nav.sports': 'Sports',
+                'nav.languages': 'Languages',
+                'nav.analytics': 'Analytics',
+                'nav.projects': 'Projects',
+                'nav.contact': 'Contact',
+                'nav.hobbies': 'Hobbies',
+                'nav.about': 'About',
+                'header.title': 'My Hobbies & Activities',
+                'header.subtitle': 'Between passion, work and discoveries, the activities that shape my daily life',
+                'faith.header': '✝️ Christian Faith',
+                'faith.title': 'My Spiritual Foundation',
+                'faith.description1': 'My Christian faith is the central pillar of my life. It guides my decisions, nurtures my values and inspires me in all my projects. It is in this relationship with God that I draw my strength, my creativity and my passion for helping others through technology.',
+                'faith.description2': 'This spiritual dimension influences how I approach challenges, collaborate in teams and design solutions that have a positive impact on the community.',
+                'faith.verse': '"In quietness and trust is your strength, in returning and rest you will be saved."',
+                'faith.reference': '- Isaiah 30:15 ✝️',
+                'football.header': '⚽ Football Passion',
+                'football.title': 'The Field, My Field of Expression',
+                'football.description1': 'Since 2016, football has been much more than a hobby for me - it\'s a real school of life. Every weekend, I tread the fields with my passion intact, whether in friendly matches or more serious competitions.',
+                'football.description2': 'This sport taught me discipline, team spirit and perseverance - qualities that are directly reflected in my technological projects. It\'s also my best way to relax and maintain balance between mind and body.',
+                'football.tag1': 'Weekend matches',
+                'football.tag2': 'Competitions',
+                'football.tag3': 'Team spirit',
+                'football.tag4': 'Physical fitness',
+                'cacao.header': '🌱 Cocoa Work',
+                'cacao.title': 'Connection with Earth and Family Tradition',
+                'cacao.description1': 'I also work in a family cocoa plantation, an activity that connects me to my roots and makes me discover traditional agriculture. This experience makes me aware of natural cycles and the importance of working the land.',
+                'cacao.description2': 'Beyond the physical aspect, this activity develops my patience, perseverance and respect for manual work - values that enrich my vision of sustainable development and technology in service of agriculture.',
+                'cacao.tag1': 'Traditional agriculture',
+                'cacao.tag2': 'Nature connection',
+                'cacao.tag3': 'Family work',
+                'cacao.tag4': 'Sustainable development',
+                'coding.header': '💻 Code Passion',
+                'coding.title': 'Create, Observe, Reproduce',
+                'coding.description1': 'Development is not just my job, it\'s a real creative hobby! I love observing existing applications, analyzing how they work and challenging myself to reproduce them with my own touch of innovation.',
+                'coding.description2': 'This learning approach through observation and reproduction allows me to constantly discover new techniques, improve my skills and develop my critical eye on UX/UI.',
+                'coding.tag1': 'Web applications',
+                'coding.tag2': 'UX/UI analysis',
+                'coding.tag3': 'Personal projects',
+                'coding.tag4': 'Innovation',
+                'balance.title': 'The Balance of My Activities',
+                'balance.subtitle': 'Each of my activities feeds the others in a virtuous circle of personal and professional growth',
+                'balance.spirituality.title': 'Spirituality',
+                'balance.spirituality.description': 'My faith guides my values and inspires me to create meaningful projects that serve the community',
+                'balance.sport.title': 'Sport',
+                'balance.sport.description': 'Football develops my team spirit, discipline and keeps me in physical and mental shape',
+                'balance.agriculture.title': 'Agriculture',
+                'balance.agriculture.description': 'Working the land teaches me patience, perseverance and respect for natural cycles',
+                'balance.creativity.title': 'Creativity',
+                'balance.creativity.description': 'Development stimulates my creativity and allows me to express my innovative ideas',
+                'footer.copyright': '© 2025 Paul Basthylle MASSE MASSE. All rights reserved.',
+                'footer.developed': 'Developed with passion ❤️'
+            },
+            ru: {
+                'logo': 'Портфолио PBM',
+                'nav.home': 'Главная',
+                'nav.electronics': 'Электроника',
+                'nav.license': 'Лицензия',
+                'nav.education': 'Образование',
+                'nav.skills': 'Навыки',
+                'nav.sports': 'Спорт',
+                'nav.languages': 'Языки',
+                'nav.analytics': 'Аналитика',
+                'nav.projects': 'Проекты',
+                'nav.contact': 'Контакты',
+                'nav.hobbies': 'Хобби',
+                'nav.about': 'Обо мне',
+                'header.title': 'Мои Хобби и Занятия',
+                'header.subtitle': 'Между страстью, работой и открытиями — занятия, которые формируют мой повседневный опыт',
+                'faith.header': '✝️ Христианская Вера',
+                'faith.title': 'Мой Духовный Фундамент',
+                'faith.description1': 'Моя христианская вера — центральный столп моей жизни. Она направляет мои решения, питает мои ценности и вдохновляет меня во всех моих проектах. Именно в отношениях с Богом я черпаю силу, креативность и страсть помогать другим через технологии.',
+                'faith.description2': 'Это духовное измерение влияет на то, как я подхожу к вызовам, сотрудничаю в команде и разрабатываю решения, которые положительно влияют на сообщество.',
+                'faith.verse': '"В возвращении и покое спасение ваше; в тишине и уповании сила ваша."',
+                'faith.reference': '- Исаия 30:15 ✝️',
+                'football.header': '⚽ Страсть к футболу',
+                'football.title': 'Поле — моё поле для самовыражения',
+                'football.description1': 'С 2016 года футбол для меня — это не просто хобби, а настоящая школа жизни. Каждые выходные я выхожу на поле с неизменной страстью, будь то дружеские матчи или более серьёзные соревнования.',
+                'football.description2': 'Этот спорт научил меня дисциплине, командному духу и настойчивости — качества, которые напрямую отражаются в моих технологических проектах. Это также мой лучший способ расслабиться и поддерживать баланс между умом и телом.',
+                'football.tag1': 'Матчи на выходных',
+                'football.tag2': 'Соревнования',
+                'football.tag3': 'Командный дух',
+                'football.tag4': 'Физическая форма',
+                'cacao.header': '🌱 Работа с какао',
+                'cacao.title': 'Связь с землёй и семейные традиции',
+                'cacao.description1': 'Я также работаю на семейной какао-плантации, что связывает меня с моими корнями и знакомит с традиционным сельским хозяйством. Этот опыт помогает мне понять природные циклы и важность работы на земле.',
+                'cacao.description2': 'Помимо физического аспекта, это занятие развивает моё терпение, настойчивость и уважение к ручному труду — ценности, которые обогащают моё видение устойчивого развития и технологий на службе сельского хозяйства.',
+                'cacao.tag1': 'Традиционное сельское хозяйство',
+                'cacao.tag2': 'Связь с природой',
+                'cacao.tag3': 'Семейный труд',
+                'cacao.tag4': 'Устойчивое развитие',
+                'coding.header': '💻 Страсть к коду',
+                'coding.title': 'Создавать, наблюдать, воспроизводить',
+                'coding.description1': 'Разработка для меня — не просто работа, это настоящее творческое хобби! Мне нравится наблюдать за существующими приложениями, анализировать их работу и бросать себе вызов — воспроизводить их с собственным инновационным подходом.',
+                'coding.description2': 'Такой подход к обучению через наблюдение и воспроизведение позволяет мне постоянно открывать новые техники, улучшать свои навыки и развивать критический взгляд на UX/UI.',
+                'coding.tag1': 'Веб-приложения',
+                'coding.tag2': 'Анализ UX/UI',
+                'coding.tag3': 'Личные проекты',
+                'coding.tag4': 'Инновации',
+                'balance.title': 'Баланс моих занятий',
+                'balance.subtitle': 'Каждое из моих занятий питает другие, создавая добродетельный круг личного и профессионального роста',
+                'balance.spirituality.title': 'Духовность',
+                'balance.spirituality.description': 'Моя вера направляет мои ценности и вдохновляет меня создавать осмысленные проекты, служащие обществу',
+                'balance.sport.title': 'Спорт',
+                'balance.sport.description': 'Футбол развивает мой командный дух, дисциплину и поддерживает мою физическую и умственную форму',
+                'balance.agriculture.title': 'Сельское хозяйство',
+                'balance.agriculture.description': 'Работа на земле учит меня терпению, настойчивости и уважению к природным циклам',
+                'balance.creativity.title': 'Креативность',
+                'balance.creativity.description': 'Разработка стимулирует мою креативность и позволяет выражать мои инновационные идеи',
+                'footer.copyright': '© 2025 Paul Basthylle MASSE MASSE. Все права защищены.',
+                'footer.developed': 'Разработано с любовью ❤️'
+            },
+            de: {
+                'logo': 'PBM Portfolio',
+                'nav.home': 'Startseite',
+                'nav.electronics': 'Elektronik',
+                'nav.license': 'Lizenz',
+                'nav.education': 'Bildung',
+                'nav.skills': 'Fähigkeiten',
+                'nav.sports': 'Sport',
+                'nav.languages': 'Sprachen',
+                'nav.analytics': 'Analytics',
+                'nav.projects': 'Projekte',
+                'nav.contact': 'Kontakt',
+                'nav.hobbies': 'Hobbys',
+                'nav.about': 'Über mich',
+                'header.title': 'Meine Hobbys & Aktivitäten',
+                'header.subtitle': 'Zwischen Leidenschaft, Arbeit und Entdeckungen, die Aktivitäten, die meinen Alltag prägen',
+                'faith.header': '✝️ Christlicher Glaube',
+                'faith.title': 'Mein spirituelles Fundament',
+                'faith.description1': 'Mein christlicher Glaube ist die zentrale Säule meines Lebens. Er leitet meine Entscheidungen, nährt meine Werte und inspiriert mich in all meinen Projekten. In dieser Beziehung zu Gott schöpfe ich meine Kraft, meine Kreativität und meine Leidenschaft, anderen durch Technologie zu helfen.',
+                'faith.description2': 'Diese spirituelle Dimension beeinflusst, wie ich Herausforderungen angehe, im Team zusammenarbeite und Lösungen entwerfe, die eine positive Wirkung auf die Gemeinschaft haben.',
+                'faith.verse': '"In Ruhe und Vertrauen liegt eure Kraft, in Umkehr und Ruhe werdet ihr gerettet."',
+                'faith.reference': '- Jesaja 30:15 ✝️',
+                'football.header': '⚽ Fußball-Leidenschaft',
+                'football.title': 'Das Feld, mein Ausdrucksfeld',
+                'football.description1': 'Seit 2016 ist Fußball viel mehr als ein Hobby für mich - es ist eine echte Lebensschule. Jedes Wochenende betrete ich die Felder mit ungebrochener Leidenschaft, sei es bei Freundschaftsspielen oder ernsteren Wettkämpfen.',
+                'football.description2': 'Dieser Sport lehrte mich Disziplin, Teamgeist und Ausdauer - Qualitäten, die sich direkt in meinen technologischen Projekten widerspiegeln. Es ist auch mein bester Weg, mich zu entspannen und das Gleichgewicht zwischen Geist und Körper zu halten.',
+                'football.tag1': 'Wochenendspiele',
+                'football.tag2': 'Wettkämpfe',
+                'football.tag3': 'Teamgeist',
+                'football.tag4': 'Körperliche Fitness',
+                'cacao.header': '🌱 Kakao-Arbeit',
+                'cacao.title': 'Verbindung zur Erde und Familientradition',
+                'cacao.description1': 'Ich arbeite auch auf einer Familien-Kakaoplantage, eine Aktivität, die mich mit meinen Wurzeln verbindet und mich die traditionelle Landwirtschaft entdecken lässt. Diese Erfahrung sensibilisiert mich für natürliche Zyklen und die Bedeutung der Bodenbearbeitung.',
+                'cacao.description2': 'Über den physischen Aspekt hinaus entwickelt diese Aktivität meine Geduld, Ausdauer und Respekt für Handarbeit - Werte, die meine Vision nachhaltiger Entwicklung und Technologie im Dienste der Landwirtschaft bereichern.',
+                'cacao.tag1': 'Traditionelle Landwirtschaft',
+                'cacao.tag2': 'Naturverbindung',
+                'cacao.tag3': 'Familienarbeit',
+                'cacao.tag4': 'Nachhaltige Entwicklung',
+                'coding.header': '💻 Code-Leidenschaft',
+                'coding.title': 'Erstellen, Beobachten, Reproduzieren',
+                'coding.description1': 'Entwicklung ist nicht nur mein Job, es ist ein echtes kreatives Hobby! Ich liebe es, bestehende Anwendungen zu beobachten, ihre Funktionsweise zu analysieren und mich herauszufordern, sie mit meiner eigenen innovativen Note zu reproduzieren.',
+                'coding.description2': 'Dieser Lernansatz durch Beobachtung und Reproduktion ermöglicht es mir, ständig neue Techniken zu entdecken, meine Fähigkeiten zu verbessern und meinen kritischen Blick für UX/UI zu entwickeln.',
+                'coding.tag1': 'Webanwendungen',
+                'coding.tag2': 'UX/UI-Analyse',
+                'coding.tag3': 'Persönliche Projekte',
+                'coding.tag4': 'Innovation',
+                'balance.title': 'Das Gleichgewicht meiner Aktivitäten',
+                'balance.subtitle': 'Jede meiner Aktivitäten nährt die anderen in einem tugendhaften Kreis persönlichen und beruflichen Wachstums',
+                'balance.spirituality.title': 'Spiritualität',
+                'balance.spirituality.description': 'Mein Glaube leitet meine Werte und inspiriert mich, sinnvolle Projekte zu schaffen, die der Gemeinschaft dienen',
+                'balance.sport.title': 'Sport',
+                'balance.sport.description': 'Fußball entwickelt meinen Teamgeist, meine Disziplin und hält mich körperlich und geistig fit',
+                'balance.agriculture.title': 'Landwirtschaft',
+                'balance.agriculture.description': 'Die Bodenbearbeitung lehrt mich Geduld, Ausdauer und Respekt für natürliche Zyklen',
+                'balance.creativity.title': 'Kreativität',
+                'balance.creativity.description': 'Entwicklung regt meine Kreativität an und ermöglicht es mir, meine innovativen Ideen auszudrücken',
+                'footer.copyright': '© 2025 Paul Basthylle MASSE MASSE. Alle Rechte vorbehalten.',
+                'footer.developed': 'Mit Leidenschaft entwickelt ❤️'
+            }
+        };
+        // Notification messages
+        const notificationMessages = {
+            fr: 'Traduction en cours...',
+            en: 'Translating...',
+            ru: 'Перевод...',
+            de: 'Übersetze...'
+        };
+        let currentLang = 'fr';
+        // Function to translate content
+        function translateContent(lang) {
+            const elements = document.querySelectorAll('[data-translate]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    element.classList.add('translating');
+                    setTimeout(() => {
+                        element.textContent = translations[lang][key];
+                        element.classList.remove('translating');
+                    }, 300);
+                }
+            });
+        }
+        // Function to show notification
+        function showNotification(lang) {
+            const notification = document.getElementById('translationNotification');
+            const notificationText = document.getElementById('notificationText');
+            notificationText.textContent = notificationMessages[lang] || notificationMessages['fr'];
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+        // Language button event listeners
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.getAttribute('data-lang');
+                if (lang !== currentLang) {
+                    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    showNotification(lang);
+                    setTimeout(() => {
+                        translateContent(lang);
+                        currentLang = lang;
+                    }, 300);
+                }
+            });
+        });
         // Animation au scroll
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -50px 0px'
         };
-
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -323,108 +481,48 @@
                 }
             });
         }, observerOptions);
-
-        // Observer tous les éléments avec la classe fade-in-up
         document.querySelectorAll('.fade-in-up').forEach(el => {
             observer.observe(el);
         });
-    </script>
-
-    <style>
-        /* Styles spécifiques pour les nouveaux blocs */
-        .block-header.work {
-            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
-            color: white;
+        // Mobile navigation toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.getElementById('nav-links');
+        mobileToggle.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+        // Simulate API call delay for more realistic experience
+        function simulateDeepLAPICall(lang) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    resolve(translations[lang]);
+                }, Math.random() * 1000 + 500);
+            });
         }
-        
-        .block-header.agriculture {
-            background: linear-gradient(135deg, #8B4513, #A0522D);
-            color: white;
-        }
-        
-        .block-header.fruits {
-            background: linear-gradient(135deg, #32CD32, #90EE90);
-            color: white;
-        }
-        
-        .feature-tag.work {
-            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
-            color: white;
-        }
-        
-        .feature-tag.agriculture {
-            background: linear-gradient(135deg, #8B4513, #A0522D);
-            color: white;
-        }
-        
-        .feature-tag.fruits {
-            background: linear-gradient(135deg, #32CD32, #90EE90);
-            color: white;
-        }
-
-        /* Styles pour la section philosophie */
-        .philosophy-section {
-            padding: 3rem 0;
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
-            border-radius: 20px;
-            margin: 4rem 0 !important;
-        }
-
-        .thoughts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            padding: 0 2rem;
-        }
-
-        .thought-card {
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        .thought-card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .thought-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .thought-icon {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 1rem;
-        }
-
-        .thought-card h4 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            text-align: center;
-            font-weight: 600;
-        }
-
-        .thought-card p {
-            font-size: 1rem;
-            text-align: center;
-        }
-
-        @media (max-width: 768px) {
-            .thoughts-grid {
-                grid-template-columns: 1fr;
-                padding: 0 1rem;
-            }
-            
-            .philosophy-section {
-                margin: 2rem 0 !important;
-                padding: 2rem 0;
+        // Enhanced translation with API simulation
+        async function enhancedTranslate(lang) {
+            if (lang === currentLang) return;
+            showNotification(lang);
+            try {
+                await simulateDeepLAPICall(lang);
+                translateContent(lang);
+                currentLang = lang;
+            } catch (error) {
+                console.error('Translation error:', error);
+                const notification = document.getElementById('translationNotification');
+                const notificationText = document.getElementById('notificationText');
+                notificationText.textContent = 'Erreur de traduction';
+                notification.style.background = 'linear-gradient(135deg, #ff6b6b, #ee5a52)';
+                notification.classList.add('show');
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    notification.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+                }, 3000);
             }
         }
-    </style>
+        console.log('🌐 Système de traduction initialisé !');
+        
+    </script> 
+    <script src="static/script.js"></script>
 </body>
 </html>
+
