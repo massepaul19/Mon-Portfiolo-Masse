@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Langues - Paul Bastille Massé Portfolio</title>
+    <title data-translate="title">Langues - Paul Basthylle Massé Portfolio</title>
     <link rel="stylesheet" href="static/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
     <script src="/cdn.conveythis.com/javascript/conveythis.js?api_key=pub.azc73a5e8e3a0659093a2eaefb0e3ff"></script>
     <style>
-        /* Styles pour la page langues */
+        /* Hero Section */
         .languages-hero {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -18,7 +17,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .languages-hero::before {
             content: '';
             position: absolute;
@@ -28,14 +26,12 @@
             bottom: 0;
             background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
         }
-
         .languages-hero h1 {
             font-size: 3rem;
             margin-bottom: 1rem;
             position: relative;
             z-index: 2;
         }
-
         .languages-hero p {
             font-size: 1.3rem;
             opacity: 0.9;
@@ -43,12 +39,14 @@
             z-index: 2;
         }
 
+        /* Main Container */
         .languages-container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 4rem 2rem;
         }
 
+        /* Language Cards */
         .language-card {
             background: white;
             border-radius: 20px;
@@ -59,12 +57,10 @@
             position: relative;
             overflow: hidden;
         }
-
         .language-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
         }
-
         .language-card::before {
             content: '';
             position: absolute;
@@ -74,30 +70,26 @@
             height: 100%;
             transition: width 0.3s ease;
         }
-
         .language-card:hover::before {
             width: 10px;
         }
-
         .language-card.native::before {
             background: linear-gradient(to bottom, #00b09b, #96c93d);
         }
-
         .language-card.intermediate::before {
             background: linear-gradient(to bottom, #ffd89b, #19547b);
         }
-
         .language-card.beginner::before {
             background: linear-gradient(to bottom, #fc466b, #3f5efb);
         }
 
+        /* Language Header */
         .language-header {
             display: flex;
             align-items: center;
             gap: 1.5rem;
             margin-bottom: 2rem;
         }
-
         .language-flag {
             width: 60px;
             height: 40px;
@@ -108,14 +100,12 @@
             font-size: 1.8rem;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
-
         .language-name {
             font-size: 1.8rem;
             font-weight: bold;
             color: #333;
             margin: 0;
         }
-
         .language-level {
             padding: 0.5rem 1rem;
             border-radius: 25px;
@@ -125,29 +115,26 @@
             letter-spacing: 0.5px;
             margin-left: auto;
         }
-
         .level-native {
             background: linear-gradient(135deg, #00b09b, #96c93d);
             color: white;
         }
-
         .level-intermediate {
             background: linear-gradient(135deg, #ffd89b, #19547b);
             color: white;
         }
-
         .level-beginner {
             background: linear-gradient(135deg, #fc466b, #3f5efb);
             color: white;
         }
 
+        /* Language Details */
         .language-details {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 2rem;
             margin-bottom: 2rem;
         }
-
         .skill-category h4 {
             color: #667eea;
             font-size: 1.1rem;
@@ -156,25 +143,21 @@
             align-items: center;
             gap: 0.5rem;
         }
-
         .skill-bars {
             display: flex;
             flex-direction: column;
             gap: 1rem;
         }
-
         .skill-bar {
             display: flex;
             align-items: center;
             gap: 1rem;
         }
-
         .skill-label {
             min-width: 100px;
             font-size: 0.9rem;
             color: #666;
         }
-
         .skill-progress {
             flex: 1;
             height: 8px;
@@ -183,14 +166,12 @@
             overflow: hidden;
             position: relative;
         }
-
         .skill-fill {
             height: 100%;
             border-radius: 4px;
             transition: width 1.5s ease;
             position: relative;
         }
-
         .skill-fill::after {
             content: '';
             position: absolute;
@@ -201,16 +182,13 @@
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
             animation: shimmer 2s infinite;
         }
-
         @keyframes shimmer {
             0% { transform: translateX(-100%); }
             100% { transform: translateX(100%); }
         }
-
         .native-fill { background: linear-gradient(90deg, #00b09b, #96c93d); }
         .intermediate-fill { background: linear-gradient(90deg, #ffd89b, #19547b); }
         .beginner-fill { background: linear-gradient(90deg, #fc466b, #3f5efb); }
-
         .skill-percentage {
             min-width: 40px;
             font-size: 0.9rem;
@@ -218,6 +196,7 @@
             color: #333;
         }
 
+        /* Language Description */
         .language-description {
             color: #666;
             line-height: 1.7;
@@ -225,13 +204,13 @@
             margin-bottom: 1.5rem;
         }
 
+        /* Achievements */
         .language-achievements {
             display: flex;
             flex-wrap: wrap;
             gap: 0.8rem;
             margin-top: 1.5rem;
         }
-
         .achievement-tag {
             padding: 0.5rem 1rem;
             background: linear-gradient(135deg, #667eea, #764ba2);
@@ -243,6 +222,7 @@
             gap: 0.5rem;
         }
 
+        /* Learning Goals */
         .learning-goals {
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
@@ -251,117 +231,165 @@
             margin: 3rem 0;
             text-align: center;
         }
-
         .learning-goals h2 {
             font-size: 2.2rem;
             margin-bottom: 1.5rem;
         }
-
         .learning-goals p {
             font-size: 1.2rem;
             opacity: 0.95;
             line-height: 1.7;
         }
 
-        .future-languages {
+        /* Russian Language Focus */
+        .russian-focus {
+            background: linear-gradient(135deg, #d53369 0%, #daae51 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .russian-focus::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="60" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+        .russian-focus h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .russian-flag {
+            font-size: 2.5rem;
+        }
+        .russian-focus p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        .russian-benefits {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
+            gap: 1.5rem;
+            margin-top: 2rem;
         }
-
-        .future-lang-card {
-            background: white;
-            border: 2px dashed #ddd;
+        .russian-benefit {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
             border-radius: 15px;
-            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+        .russian-benefit h4 {
+            color: white;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
             text-align: center;
-            transition: all 0.3s ease;
+            margin: 4rem 0;
+        }
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
         }
 
-        .future-lang-card:hover {
-            border-color: #667eea;
-            transform: translateY(-5px);
-        }
-
-        .future-lang-card .flag {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .future-lang-card h3 {
-            color: #333;
-            margin-bottom: 0.5rem;
-        }
-
-        .future-lang-card p {
-            color: #666;
-            font-size: 0.9rem;
-        }
-
+        /* Responsive */
         @media (max-width: 768px) {
             .languages-hero h1 {
                 font-size: 2.2rem;
             }
-            
             .language-details {
                 grid-template-columns: 1fr;
             }
-            
             .languages-container {
                 padding: 2rem 1rem;
             }
-            
-            .future-languages {
+            .russian-benefits {
                 grid-template-columns: 1fr;
             }
         }
 
-        /* Animation d'entrée */
-        .language-card {
+        /* Animations */
+        .language-card, .russian-focus, .learning-goals {
             opacity: 0;
             transform: translateY(30px);
-            animation: fadeInUp 0.8s ease forwards;
+            transition: opacity 0.6s ease, transform 0.6s ease;
         }
-
-        .language-card:nth-child(1) { animation-delay: 0.1s; }
-        .language-card:nth-child(2) { animation-delay: 0.2s; }
-        .language-card:nth-child(3) { animation-delay: 0.3s; }
-
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .language-card.visible, .russian-focus.visible, .learning-goals.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
 <body>
-    
-    <!-- Navigation -->
+    <!-- Navigation avec contrôles de traduction -->
     <nav>
         <div class="nav-container">
-            <div class="logo">
-                <a href="index.html">PBM Portfolio</a>
+            <div class="nav-left">
+                <div class="logo">
+                    <a href="index.html" data-translate="logo">PBM Portfolio</a>
+                </div>
+                <div class="translation-controls">
+                    <button class="lang-btn active" data-lang="fr">
+                        <span class="flag-icon">🇫🇷</span>
+                        <span>FR</span>
+                    </button>
+                    <button class="lang-btn" data-lang="en">
+                        <span class="flag-icon">🇬🇧</span>
+                        <span>EN</span>
+                    </button>
+                    <button class="lang-btn" data-lang="ru">
+                        <span class="flag-icon">🇷🇺</span>
+                        <span>RU</span>
+                    </button>
+                    <button class="lang-btn" data-lang="de">
+                        <span class="flag-icon">🇩🇪</span>
+                        <span>DE</span>
+                    </button>
+                </div>
             </div>
-            
             <button class="mobile-toggle" id="mobile-toggle">
                 <i class="fas fa-bars"></i>
             </button>
-            
             <ul class="nav-links" id="nav-links">
-                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
-                <li><a href="electronique.html"><i class="fas fa-microchip"></i> Électronique</a></li>
-                <li><a href="permis.html"><i class="fas fa-car"></i> Permis</a></li>
-                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> Cursus</a></li>
-                <li><a href="competences.html"><i class="fas fa-tools"></i> Compétences</a></li>
-                <li><a href="sport.html"><i class="fas fa-running"></i> Sport</a></li>
-                <li><a href="langues.html" class="active"><i class="fas fa-language"></i> Langues</a></li>
-                <li><a href="analyse.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
-                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> Projets</a></li>
-                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
-                <li><a href="loisirs.html"><i class="fas fa-heart"></i> Loisirs</a></li>
-                <li><a href="propos.html"><i class="fas fa-heart"></i> A Propos</a></li>
+                <li><a href="index.html"><i class="fas fa-home"></i> <span data-translate="nav.home">Accueil</span></a></li>
+                <li><a href="electronique.html"><i class="fas fa-microchip"></i> <span data-translate="nav.electronics">Électronique</span></a></li>
+                <li><a href="permis.html"><i class="fas fa-car"></i> <span data-translate="nav.license">Permis</span></a></li>
+                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> <span data-translate="nav.education">Cursus</span></a></li>
+                <li><a href="competences.html"><i class="fas fa-tools"></i> <span data-translate="nav.skills">Compétences</span></a></li>
+                <li><a href="sport.html"><i class="fas fa-running"></i> <span data-translate="nav.sports">Sport</span></a></li>
+                <li><a href="langues.html" class="active"><i class="fas fa-language"></i> <span data-translate="nav.languages">Langues</span></a></li>
+                <li><a href="analyse.html"><i class="fas fa-chart-line"></i> <span data-translate="nav.analytics">Analytics</span></a></li>
+                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> <span data-translate="nav.projects">Projets</span></a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-translate="nav.contact">Contact</span></a></li>
+                <li><a href="loisirs.html"><i class="fas fa-heart"></i> <span data-translate="nav.hobbies">Loisirs</span></a></li>
+                <li><a href="propos.html"><i class="fas fa-info-circle"></i> <span data-translate="nav.about">À Propos</span></a></li>
             </ul>
         </div>
     </nav>
@@ -369,8 +397,8 @@
     <!-- Hero Section -->
     <section class="languages-hero">
         <div class="container">
-            <h1><i class="fas fa-globe"></i> Mes Compétences Linguistiques</h1>
-            <p>Communication multilingue et ouverture culturelle</p>
+            <h1><i class="fas fa-globe"></i> <span data-translate="hero.title">Mes Compétences Linguistiques</span></h1>
+            <p data-translate="hero.subtitle">Communication multilingue et ouverture culturelle</p>
         </div>
     </section>
 
@@ -379,59 +407,58 @@
         <div class="language-card native">
             <div class="language-header">
                 <div class="language-flag">🇫🇷</div>
-                <h2 class="language-name">Français</h2>
-                <span class="language-level level-native">Natif</span>
+                <h2 class="language-name" data-translate="french.title">Français</h2>
+                <span class="language-level level-native" data-translate="french.level">Natif</span>
             </div>
-            
+
             <div class="language-details">
                 <div class="skill-category">
-                    <h4><i class="fas fa-comments"></i> Expression Orale</h4>
+                    <h4><i class="fas fa-comments"></i> <span data-translate="french.oral.title">Expression Orale</span></h4>
                     <div class="skill-bars">
                         <div class="skill-bar">
-                            <span class="skill-label">Fluidité</span>
+                            <span class="skill-label" data-translate="french.oral.fluency">Fluidité</span>
                             <div class="skill-progress">
-                                <div class="skill-fill native-fill" style="width: 95%"></div>
+                                <div class="skill-fill native-fill" data-width="95%"></div>
                             </div>
                             <span class="skill-percentage">95%</span>
                         </div>
                         <div class="skill-bar">
-                            <span class="skill-label">Précision</span>
+                            <span class="skill-label" data-translate="french.oral.precision">Précision</span>
                             <div class="skill-progress">
-                                <div class="skill-fill native-fill" style="width: 90%"></div>
+                                <div class="skill-fill native-fill" data-width="90%"></div>
                             </div>
                             <span class="skill-percentage">90%</span>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="skill-category">
-                    <h4><i class="fas fa-book"></i> Expression Écrite</h4>
+                    <h4><i class="fas fa-book"></i> <span data-translate="french.written.title">Expression Écrite</span></h4>
                     <div class="skill-bars">
                         <div class="skill-bar">
-                            <span class="skill-label">Rédaction</span>
+                            <span class="skill-label" data-translate="french.written.redaction">Rédaction</span>
                             <div class="skill-progress">
-                                <div class="skill-fill native-fill" style="width: 95%"></div>
+                                <div class="skill-fill native-fill" data-width="95%"></div>
                             </div>
                             <span class="skill-percentage">95%</span>
                         </div>
                         <div class="skill-bar">
-                            <span class="skill-label">Orthographe</span>
+                            <span class="skill-label" data-translate="french.written.spelling">Orthographe</span>
                             <div class="skill-progress">
-                                <div class="skill-fill native-fill" style="width: 90%"></div>
+                                <div class="skill-fill native-fill" data-width="90%"></div>
                             </div>
                             <span class="skill-percentage">90%</span>
                         </div>
                     </div>
                 </div>
             </div>
-          
+
             <div class="language-achievements">
                 <span class="achievement-tag">
-                    <i class="fas fa-graduation-cap"></i> Formation académique
+                    <i class="fas fa-graduation-cap"></i> <span data-translate="french.achievement1">Formation académique</span>
                 </span>
-                
                 <span class="achievement-tag">
-                    <i class="fas fa-code"></i> Documentation technique
+                    <i class="fas fa-code"></i> <span data-translate="french.achievement2">Documentation technique</span>
                 </span>
             </div>
         </div>
@@ -440,70 +467,70 @@
         <div class="language-card intermediate">
             <div class="language-header">
                 <div class="language-flag">🇺🇸</div>
-                <h2 class="language-name">Anglais</h2>
-                <span class="language-level level-intermediate">Intermédiaire</span>
+                <h2 class="language-name" data-translate="english.title">Anglais</h2>
+                <span class="language-level level-intermediate" data-translate="english.level">Intermédiaire</span>
             </div>
-            
+
             <div class="language-details">
                 <div class="skill-category">
-                    <h4><i class="fas fa-ear"></i> Compréhension</h4>
+                    <h4><i class="fas fa-ear"></i> <span data-translate="english.comprehension.title">Compréhension</span></h4>
                     <div class="skill-bars">
                         <div class="skill-bar">
-                            <span class="skill-label">Écoute</span>
+                            <span class="skill-label" data-translate="english.comprehension.listening">Écoute</span>
                             <div class="skill-progress">
-                                <div class="skill-fill intermediate-fill" style="width: 70%"></div>
+                                <div class="skill-fill intermediate-fill" data-width="70%"></div>
                             </div>
                             <span class="skill-percentage">70%</span>
                         </div>
                         <div class="skill-bar">
-                            <span class="skill-label">Lecture</span>
+                            <span class="skill-label" data-translate="english.comprehension.reading">Lecture</span>
                             <div class="skill-progress">
-                                <div class="skill-fill intermediate-fill" style="width: 75%"></div>
+                                <div class="skill-fill intermediate-fill" data-width="75%"></div>
                             </div>
                             <span class="skill-percentage">75%</span>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="skill-category">
-                    <h4><i class="fas fa-microphone"></i> Expression</h4>
+                    <h4><i class="fas fa-microphone"></i> <span data-translate="english.expression.title">Expression</span></h4>
                     <div class="skill-bars">
                         <div class="skill-bar">
-                            <span class="skill-label">Oral</span>
+                            <span class="skill-label" data-translate="english.expression.speaking">Oral</span>
                             <div class="skill-progress">
-                                <div class="skill-fill intermediate-fill" style="width: 60%"></div>
+                                <div class="skill-fill intermediate-fill" data-width="60%"></div>
                             </div>
                             <span class="skill-percentage">60%</span>
                         </div>
                         <div class="skill-bar">
-                            <span class="skill-label">Écrit</span>
+                            <span class="skill-label" data-translate="english.expression.writing">Écrit</span>
                             <div class="skill-progress">
-                                <div class="skill-fill intermediate-fill" style="width: 65%"></div>
+                                <div class="skill-fill intermediate-fill" data-width="65%"></div>
                             </div>
                             <span class="skill-percentage">65%</span>
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <p class="language-description">
-                <strong>Bonne compréhension</strong> de l'anglais, particulièrement dans le domaine technique et informatique. 
-                Capable de lire la documentation technique, suivre des tutoriels et comprendre les discussions sur les forums 
+
+            <p class="language-description" data-translate="english.description">
+                <strong>Bonne compréhension</strong> de l'anglais, particulièrement dans le domaine technique et informatique.
+                Capable de lire la documentation technique, suivre des tutoriels et comprendre les discussions sur les forums
                 spécialisés (Arduino, GitHub, etc.). Expression orale en cours d'amélioration.
             </p>
-            
+
             <div class="language-achievements">
                 <span class="achievement-tag">
-                    <i class="fas fa-code"></i> Documentation technique
+                    <i class="fas fa-code"></i> <span data-translate="english.achievement1">Documentation technique</span>
                 </span>
                 <span class="achievement-tag">
-                    <i class="fab fa-github"></i> Projets GitHub
+                    <i class="fab fa-github"></i> <span data-translate="english.achievement2">Projets GitHub</span>
                 </span>
                 <span class="achievement-tag">
-                    <i class="fas fa-microchip"></i> Forums Arduino
+                    <i class="fas fa-microchip"></i> <span data-translate="english.achievement3">Forums Arduino</span>
                 </span>
                 <span class="achievement-tag">
-                    <i class="fas fa-graduation-cap"></i> Formation continue
+                    <i class="fas fa-graduation-cap"></i> <span data-translate="english.achievement4">Formation continue</span>
                 </span>
             </div>
         </div>
@@ -512,132 +539,399 @@
         <div class="language-card beginner">
             <div class="language-header">
                 <div class="language-flag">🇩🇪</div>
-                <h2 class="language-name">Allemand</h2>
-                <span class="language-level level-beginner">Débutant</span>
+                <h2 class="language-name" data-translate="german.title">Allemand</h2>
+                <span class="language-level level-beginner" data-translate="german.level">Débutant</span>
             </div>
-            
+
             <div class="language-details">
                 <div class="skill-category">
-                    <h4><i class="fas fa-seedling"></i> Bases Acquises</h4>
+                    <h4><i class="fas fa-seedling"></i> <span data-translate="german.basics.title">Bases Acquises</span></h4>
                     <div class="skill-bars">
                         <div class="skill-bar">
-                            <span class="skill-label">Vocabulaire</span>
+                            <span class="skill-label" data-translate="german.basics.vocabulary">Vocabulaire</span>
                             <div class="skill-progress">
-                                <div class="skill-fill beginner-fill" style="width: 30%"></div>
+                                <div class="skill-fill beginner-fill" data-width="30%"></div>
                             </div>
                             <span class="skill-percentage">30%</span>
                         </div>
                         <div class="skill-bar">
-                            <span class="skill-label">Grammaire</span>
+                            <span class="skill-label" data-translate="german.basics.grammar">Grammaire</span>
                             <div class="skill-progress">
-                                <div class="skill-fill beginner-fill" style="width: 25%"></div>
+                                <div class="skill-fill beginner-fill" data-width="25%"></div>
                             </div>
                             <span class="skill-percentage">25%</span>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="skill-category">
-                    <h4><i class="fas fa-chart-line"></i> Progression</h4>
+                    <h4><i class="fas fa-chart-line"></i> <span data-translate="german.progress.title">Progression</span></h4>
                     <div class="skill-bars">
                         <div class="skill-bar">
-                            <span class="skill-label">Motivation</span>
+                            <span class="skill-label" data-translate="german.progress.motivation">Motivation</span>
                             <div class="skill-progress">
-                                <div class="skill-fill beginner-fill" style="width: 85%"></div>
+                                <div class="skill-fill beginner-fill" data-width="85%"></div>
                             </div>
                             <span class="skill-percentage">85%</span>
                         </div>
                         <div class="skill-bar">
-                            <span class="skill-label">Potentiel</span>
+                            <span class="skill-label" data-translate="german.progress.potential">Potentiel</span>
                             <div class="skill-progress">
-                                <div class="skill-fill beginner-fill" style="width: 90%"></div>
+                                <div class="skill-fill beginner-fill" data-width="90%"></div>
                             </div>
                             <span class="skill-percentage">90%</span>
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <p class="language-description">
-                <strong>Niveau débutant</strong> avec des bases solides en cours d'acquisition. Connaissance des expressions 
-                courantes, salutations et vocabulaire technique de base. Apprentissage en autodidacte avec des ressources 
+
+            <p class="language-description" data-translate="german.description">
+                <strong>Niveau débutant</strong> avec des bases solides en cours d'acquisition. Connaissance des expressions
+                courantes, salutations et vocabulaire technique de base. Apprentissage en autodidacte avec des ressources
                 en ligne et applications mobiles.
             </p>
-            
+
             <div class="language-achievements">
                 <span class="achievement-tag">
-                    <i class="fas fa-mobile-alt"></i> Apps d'apprentissage
+                    <i class="fas fa-mobile-alt"></i> <span data-translate="german.achievement1">Apps d'apprentissage</span>
                 </span>
                 <span class="achievement-tag">
-                    <i class="fas fa-book-open"></i> Autoformation
+                    <i class="fas fa-book-open"></i> <span data-translate="german.achievement2">Autoformation</span>
                 </span>
                 <span class="achievement-tag">
-                    <i class="fas fa-target"></i> Objectif B1
+                    <i class="fas fa-target"></i> <span data-translate="german.achievement3">Objectif B1</span>
                 </span>
+            </div>
+        </div>
+
+        <!-- Section Focus Russe -->
+        <div class="russian-focus">
+            <h2>
+                <span class="russian-flag">🇷🇺</span>
+                <span data-translate="russian.title">Ouvert à l'apprentissage du Russe</span>
+            </h2>
+            <p data-translate="russian.description">
+                Conscient de l'importance croissante de la langue russe dans les domaines de la technologie et de la robotique,
+                je suis particulièrement motivé pour apprendre cette langue. La Russie étant un leader dans ces secteurs,
+                la maîtrise du russe pourrait ouvrir des opportunités significatives pour des collaborations internationales
+                et l'accès à des ressources techniques avancées.
+            </p>
+
+            <div class="russian-benefits">
+                <div class="russian-benefit">
+                    <h4>
+                        <i class="fas fa-robot"></i>
+                        <span data-translate="russian.benefit1.title">Technologie Avancée</span>
+                    </h4>
+                    <p data-translate="russian.benefit1.text">
+                        Accès à la documentation technique russe dans les domaines de la robotique et de l'intelligence artificielle
+                    </p>
+                </div>
+
+                <div class="russian-benefit">
+                    <h4>
+                        <i class="fas fa-globe"></i>
+                        <span data-translate="russian.benefit2.title">Collaborations Internationales</span>
+                    </h4>
+                    <p data-translate="russian.benefit2.text">
+                        Possibilité de travailler avec des équipes russes sur des projets technologiques innovants
+                    </p>
+                </div>
+
+                <div class="russian-benefit">
+                    <h4>
+                        <i class="fas fa-book"></i>
+                        <span data-translate="russian.benefit3.title">Ressources Éducatives</span>
+                    </h4>
+                    <p data-translate="russian.benefit3.text">
+                        Accès à des publications scientifiques et techniques en langue originale
+                    </p>
+                </div>
+
+                <div class="russian-benefit">
+                    <h4>
+                        <i class="fas fa-industry"></i>
+                        <span data-translate="russian.benefit4.title">Secteur Industriel</span>
+                    </h4>
+                    <p data-translate="russian.benefit4.text">
+                        Meilleure compréhension des standards et pratiques industrielles russes
+                    </p>
+                </div>
             </div>
         </div>
 
         <!-- Section Objectifs d'apprentissage -->
         <div class="learning-goals">
-            <h2><i class="fas fa-rocket"></i> Ouvert à de Nouveaux Défis Linguistiques</h2>
-            <p>
-                Conscient de l'importance de la communication multilingue dans le monde professionnel moderne, 
-                je suis ouvert à l'apprentissage de nouvelles langues selon les besoins des projets et collaborations. 
-                Ma capacité d'adaptation et ma motivation d'apprendre me permettent d'acquérir rapidement les bases 
-                nécessaires pour communiquer efficacement.
+            <h2><i class="fas fa-rocket"></i> <span data-translate="goals.title">Ouvert à de Nouveaux Défis Linguistiques</span></h2>
+            <p data-translate="goals.description">
+                Ma passion pour la technologie et mon désir de collaborer à l'international me motivent à apprendre
+                de nouvelles langues. Le russe est actuellement ma priorité en raison de son importance dans les domaines
+                technologiques qui m'intéressent particulièrement.
             </p>
         </div>
 
-        <!-- Langues futures potentielles -->
-        <h2 style="text-align: center; color: #333; margin: 3rem 0 2rem 0;">
-            <i class="fas fa-globe-americas"></i> Langues Envisagées selon les Opportunités
-        </h2>
-
-<!--      
-        <div class="future-languages">
-            <div class="future-lang-card">
-                <div class="flag">🇪🇸</div>
-                <h3>Espagnol</h3>
-                <p>Langue internationale, utile pour l'expansion en Amérique Latine</p>
-            </div>
-            
-            <div class="future-lang-card">
-                <div class="flag">🇨🇳</div>
-                <h3>Chinois (Mandarin)</h3>
-                <p>Opportunités technologiques et commerciales en Asie</p>
-            </div>
-            
-            <div class="future-lang-card">
-                <div class="flag">🇯🇵</div>
-                <h3>Japonais</h3>
-                <p>Innovation technologique et culture d'entreprise</p>
-            </div>
-            
-            <div class="future-lang-card">
-                <div class="flag">🇵🇹</div>
-                <h3>Portugais</h3>
-                <p>Marchés émergents africains et brésiliens</p>
-            </div>
-        </div>
--->
         <!-- Call to action -->
-        <div style="text-align: center; margin: 4rem 0;">
-            <p style="font-size: 1.2rem; color: #666; margin-bottom: 2rem;">
-                Besoin d'une collaboration multilingue ? Contactons-nous pour discuter des solutions !
+        <div class="cta-section">
+            <p style="font-size: 1.2rem; color: #666; margin-bottom: 2rem;" data-translate="cta.text">
+                Vous avez un projet nécessitant des compétences multilingues ou des collaborations internationales ?
+                N'hésitez pas à me contacter pour en discuter !
             </p>
-            <a href="contact.html" style="display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 1rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; transition: transform 0.3s ease;">
-                <i class="fas fa-envelope"></i>
-                Me Contacter
+            <a href="contact.html" class="cta-button">
+                <i class="fas fa-envelope"></i> <span data-translate="cta.button">Me Contacter</span>
             </a>
         </div>
     </main>
 
     <footer>
         <div class="footer-content">
-            <p>&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
+            <p data-translate="footer.copyright">&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
         </div>
     </footer>
 
+    <!-- Scripts -->
+    <script src="static/translator.js"></script>
+    <script>
+        // Traductions spécifiques à la page
+        const languagesTranslations = {
+            fr: {
+                "title": "Langues - Paul Basthylle Massé Portfolio",
+                "logo": "PBM Portfolio",
+                "nav.home": "Accueil", "nav.electronics": "Électronique", "nav.license": "Permis", "nav.education": "Cursus",
+                "nav.skills": "Compétences", "nav.sports": "Sport", "nav.languages": "Langues", "nav.analytics": "Analytics",
+                "nav.projects": "Projets", "nav.contact": "Contact", "nav.hobbies": "Loisirs", "nav.about": "À Propos",
+                "hero.title": "Mes Compétences Linguistiques",
+                "hero.subtitle": "Communication multilingue et ouverture culturelle",
+                "french.title": "Français",
+                "french.level": "Natif",
+                "french.oral.title": "Expression Orale",
+                "french.oral.fluency": "Fluidité",
+                "french.oral.precision": "Précision",
+                "french.written.title": "Expression Écrite",
+                "french.written.redaction": "Rédaction",
+                "french.written.spelling": "Orthographe",
+                "french.achievement1": "Formation académique",
+                "french.achievement2": "Documentation technique",
+                "english.title": "Anglais",
+                "english.level": "Intermédiaire",
+                "english.comprehension.title": "Compréhension",
+                "english.comprehension.listening": "Écoute",
+                "english.comprehension.reading": "Lecture",
+                "english.expression.title": "Expression",
+                "english.expression.speaking": "Oral",
+                "english.expression.writing": "Écrit",
+                "english.description": "Bonne compréhension de l'anglais, particulièrement dans le domaine technique et informatique. Capable de lire la documentation technique, suivre des tutoriels et comprendre les discussions sur les forums spécialisés (Arduino, GitHub, etc.). Expression orale en cours d'amélioration.",
+                "english.achievement1": "Documentation technique",
+                "english.achievement2": "Projets GitHub",
+                "english.achievement3": "Forums Arduino",
+                "english.achievement4": "Formation continue",
+                "german.title": "Allemand",
+                "german.level": "Débutant",
+                "german.basics.title": "Bases Acquises",
+                "german.basics.vocabulary": "Vocabulaire",
+                "german.basics.grammar": "Grammaire",
+                "german.progress.title": "Progression",
+                "german.progress.motivation": "Motivation",
+                "german.progress.potential": "Potentiel",
+                "german.description": "Niveau débutant avec des bases solides en cours d'acquisition. Connaissance des expressions courantes, salutations et vocabulaire technique de base. Apprentissage en autodidacte avec des ressources en ligne et applications mobiles.",
+                "german.achievement1": "Apps d'apprentissage",
+                "german.achievement2": "Autoformation",
+                "german.achievement3": "Objectif B1",
+                "russian.title": "Ouvert à l'apprentissage du Russe",
+                "russian.description": "Conscient de l'importance croissante de la langue russe dans les domaines de la technologie et de la robotique, je suis particulièrement motivé pour apprendre cette langue. La Russie étant un leader dans ces secteurs, la maîtrise du russe pourrait ouvrir des opportunités significatives pour des collaborations internationales et l'accès à des ressources techniques avancées.",
+                "russian.benefit1.title": "Technologie Avancée",
+                "russian.benefit1.text": "Accès à la documentation technique russe dans les domaines de la robotique et de l'intelligence artificielle",
+                "russian.benefit2.title": "Collaborations Internationales",
+                "russian.benefit2.text": "Possibilité de travailler avec des équipes russes sur des projets technologiques innovants",
+                "russian.benefit3.title": "Ressources Éducatives",
+                "russian.benefit3.text": "Accès à des publications scientifiques et techniques en langue originale",
+                "russian.benefit4.title": "Secteur Industriel",
+                "russian.benefit4.text": "Meilleure compréhension des standards et pratiques industrielles russes",
+                "goals.title": "Ouvert à de Nouveaux Défis Linguistiques",
+                "goals.description": "Ma passion pour la technologie et mon désir de collaborer à l'international me motivent à apprendre de nouvelles langues. Le russe est actuellement ma priorité en raison de son importance dans les domaines technologiques qui m'intéressent particulièrement.",
+                "cta.text": "Vous avez un projet nécessitant des compétences multilingues ou des collaborations internationales ? N'hésitez pas à me contacter pour en discuter !",
+                "cta.button": "Me Contacter",
+                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Tous droits réservés."
+            },
+            en: {
+                "title": "Languages - Paul Basthylle Massé Portfolio",
+                "logo": "PBM Portfolio",
+                "nav.home": "Home", "nav.electronics": "Electronics", "nav.license": "License", "nav.education": "Education",
+                "nav.skills": "Skills", "nav.sports": "Sports", "nav.languages": "Languages", "nav.analytics": "Analytics",
+                "nav.projects": "Projects", "nav.contact": "Contact", "nav.hobbies": "Hobbies", "nav.about": "About",
+                "hero.title": "My Language Skills",
+                "hero.subtitle": "Multilingual communication and cultural openness",
+                "french.title": "French",
+                "french.level": "Native",
+                "french.oral.title": "Oral Expression",
+                "french.oral.fluency": "Fluency",
+                "french.oral.precision": "Precision",
+                "french.written.title": "Written Expression",
+                "french.written.redaction": "Writing",
+                "french.written.spelling": "Spelling",
+                "french.achievement1": "Academic training",
+                "french.achievement2": "Technical documentation",
+                "english.title": "English",
+                "english.level": "Intermediate",
+                "english.comprehension.title": "Comprehension",
+                "english.comprehension.listening": "Listening",
+                "english.comprehension.reading": "Reading",
+                "english.expression.title": "Expression",
+                "english.expression.speaking": "Speaking",
+                "english.expression.writing": "Writing",
+                "english.description": "Good understanding of English, particularly in technical and IT fields. Able to read technical documentation, follow tutorials and understand discussions on specialized forums (Arduino, GitHub, etc.). Oral expression is currently improving.",
+                "english.achievement1": "Technical documentation",
+                "english.achievement2": "GitHub projects",
+                "english.achievement3": "Arduino forums",
+                "english.achievement4": "Continuous training",
+                "german.title": "German",
+                "german.level": "Beginner",
+                "german.basics.title": "Acquired Basics",
+                "german.basics.vocabulary": "Vocabulary",
+                "german.basics.grammar": "Grammar",
+                "german.progress.title": "Progress",
+                "german.progress.motivation": "Motivation",
+                "german.progress.potential": "Potential",
+                "german.description": "Beginner level with solid basics being acquired. Knowledge of common expressions, greetings and basic technical vocabulary. Self-taught learning with online resources and mobile applications.",
+                "german.achievement1": "Learning apps",
+                "german.achievement2": "Self-training",
+                "german.achievement3": "B1 goal",
+                "russian.title": "Open to Learning Russian",
+                "russian.description": "Aware of the growing importance of the Russian language in the fields of technology and robotics, I am particularly motivated to learn this language. Russia being a leader in these sectors, mastery of Russian could open up significant opportunities for international collaborations and access to advanced technical resources.",
+                "russian.benefit1.title": "Advanced Technology",
+                "russian.benefit1.text": "Access to Russian technical documentation in the fields of robotics and artificial intelligence",
+                "russian.benefit2.title": "International Collaborations",
+                "russian.benefit2.text": "Possibility to work with Russian teams on innovative technological projects",
+                "russian.benefit3.title": "Educational Resources",
+                "russian.benefit3.text": "Access to scientific and technical publications in the original language",
+                "russian.benefit4.title": "Industrial Sector",
+                "russian.benefit4.text": "Better understanding of Russian industrial standards and practices",
+                "goals.title": "Open to New Language Challenges",
+                "goals.description": "My passion for technology and my desire to collaborate internationally motivate me to learn new languages. Russian is currently my priority due to its importance in the technological fields that particularly interest me.",
+                "cta.text": "Do you have a project requiring multilingual skills or international collaborations? Feel free to contact me to discuss it!",
+                "cta.button": "Contact Me",
+                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. All rights reserved."
+            },
+            ru: {
+                "title": "Языки - Портфолио Поля Бастиля Массе",
+                "logo": "PBM Портфолио",
+                "nav.home": "Главная", "nav.electronics": "Электроника", "nav.license": "Лицензия", "nav.education": "Образование",
+                "nav.skills": "Навыки", "nav.sports": "Спорт", "nav.languages": "Языки", "nav.analytics": "Аналитика",
+                "nav.projects": "Проекты", "nav.contact": "Контакты", "nav.hobbies": "Хобби", "nav.about": "Обо мне",
+                "hero.title": "Мои языковые навыки",
+                "hero.subtitle": "Многоязычное общение и культурная открытость",
+                "french.title": "Французский",
+                "french.level": "Родной",
+                "french.oral.title": "Устная речь",
+                "french.oral.fluency": "Беглость",
+                "french.oral.precision": "Точность",
+                "french.written.title": "Письменная речь",
+                "french.written.redaction": "Написание",
+                "french.written.spelling": "Орфография",
+                "french.achievement1": "Академическое обучение",
+                "french.achievement2": "Техническая документация",
+                "english.title": "Английский",
+                "english.level": "Средний",
+                "english.comprehension.title": "Понимание",
+                "english.comprehension.listening": "Аудирование",
+                "english.comprehension.reading": "Чтение",
+                "english.expression.title": "Выражение",
+                "english.expression.speaking": "Устная речь",
+                "english.expression.writing": "Письмо",
+                "english.description": "Хорошее понимание английского, особенно в технических и IT-областях. Способен читать техническую документацию, следовать руководствам и понимать обсуждения на специализированных форумах (Arduino, GitHub и др.). Устная речь в процессе улучшения.",
+                "english.achievement1": "Техническая документация",
+                "english.achievement2": "Проекты GitHub",
+                "english.achievement3": "Форумы Arduino",
+                "english.achievement4": "Непрерывное обучение",
+                "german.title": "Немецкий",
+                "german.level": "Начальный",
+                "german.basics.title": "Приобретенные основы",
+                "german.basics.vocabulary": "Словарный запас",
+                "german.basics.grammar": "Грамматика",
+                "german.progress.title": "Прогресс",
+                "german.progress.motivation": "Мотивация",
+                "german.progress.potential": "Потенциал",
+                "german.description": "Начальный уровень с прочными основами в процессе приобретения. Знание распространенных выражений, приветствий и базовой технической лексики. Самостоятельное обучение с помощью онлайн-ресурсов и мобильных приложений.",
+                "german.achievement1": "Приложения для обучения",
+                "german.achievement2": "Самообучение",
+                "german.achievement3": "Цель B1",
+                "russian.title": "Открыт для изучения русского языка",
+                "russian.description": "Осознавая возрастающую важность русского языка в области технологий и робототехники, я особенно мотивирован изучать этот язык. Россия, будучи лидером в этих секторах, владение русским языком может открыть значительные возможности для международного сотрудничества и доступа к передовым техническим ресурсам.",
+                "russian.benefit1.title": "Передовые технологии",
+                "russian.benefit1.text": "Доступ к русской технической документации в области робототехники и искусственного интеллекта",
+                "russian.benefit2.title": "Международное сотрудничество",
+                "russian.benefit2.text": "Возможность работать с российскими командами над инновационными технологическими проектами",
+                "russian.benefit3.title": "Образовательные ресурсы",
+                "russian.benefit3.text": "Доступ к научным и техническим публикациям на оригинальном языке",
+                "russian.benefit4.title": "Промышленный сектор",
+                "russian.benefit4.text": "Лучшее понимание российских промышленных стандартов и практик",
+                "goals.title": "Открыт для новых языковых вызовов",
+                "goals.description": "Моя страсть к технологиям и желание сотрудничать на международном уровне мотивируют меня изучать новые языки. Русский язык является сейчас моим приоритетом из-за его важности в технологических областях, которые меня особенно интересуют.",
+                "cta.text": "У вас есть проект, требующий многоязычных навыков или международного сотрудничества? Не стесняйтесь связаться со мной, чтобы обсудить это!",
+                "cta.button": "Связаться со мной",
+                "footer.copyright": "© 2025 Поль Бастиль МАССЕ. Все права защищены."
+            },
+            de: {
+                "title": "Sprachen - Paul Basthylle Massé Portfolio",
+                "logo": "PBM Portfolio",
+                "nav.home": "Startseite", "nav.electronics": "Elektronik", "nav.license": "Führerschein", "nav.education": "Werdegänge",
+                "nav.skills": "Fähigkeiten", "nav.sports": "Sport", "nav.languages": "Sprachen", "nav.analytics": "Analysen",
+                "nav.projects": "Projekte", "nav.contact": "Kontakt", "nav.hobbies": "Hobbys", "nav.about": "Über mich",
+                "hero.title": "Meine Sprachkenntnisse",
+                "hero.subtitle": "Mehrsprachige Kommunikation und kulturelle Offenheit",
+                "french.title": "Französisch",
+                "french.level": "Muttersprache",
+                "french.oral.title": "Mündlicher Ausdruck",
+                "french.oral.fluency": "Fließend",
+                "french.oral.precision": "Präzision",
+                "french.written.title": "Schriftlicher Ausdruck",
+                "french.written.redaction": "Schreiben",
+                "french.written.spelling": "Rechtschreibung",
+                "french.achievement1": "Akademische Ausbildung",
+                "french.achievement2": "Technische Dokumentation",
+                "english.title": "Englisch",
+                "english.level": "Mittelstufe",
+                "english.comprehension.title": "Verständnis",
+                "english.comprehension.listening": "Hörverstehen",
+                "english.comprehension.reading": "Leseverstehen",
+                "english.expression.title": "Ausdruck",
+                "english.expression.speaking": "Sprechen",
+                "english.expression.writing": "Schreiben",
+                "english.description": "Gutes Verständnis von Englisch, insbesondere in technischen und IT-Bereichen. Fähig, technische Dokumentation zu lesen, Tutorials zu folgen und Diskussionen auf spezialisierten Foren (Arduino, GitHub usw.) zu verstehen. Mündlicher Ausdruck wird derzeit verbessert.",
+                "english.achievement1": "Technische Dokumentation",
+                "english.achievement2": "GitHub-Projekte",
+                "english.achievement3": "Arduino-Foren",
+                "english.achievement4": "Weiterbildung",
+                "german.title": "Deutsch",
+                "german.level": "Anfänger",
+                "german.basics.title": "Erlernte Grundlagen",
+                "german.basics.vocabulary": "Wortschatz",
+                "german.basics.grammar": "Grammatik",
+                "german.progress.title": "Fortschritt",
+                "german.progress.motivation": "Motivation",
+                "german.progress.potential": "Potenzial",
+                "german.description": "Anfängerniveau mit soliden Grundlagen im Erwerb. Kenntnis gängiger Ausdrücke, Begrüßungen und grundlegender technischer Vokabeln. Selbststudium mit Online-Ressourcen und mobilen Anwendungen.",
+                "german.achievement1": "Lern-Apps",
+                "german.achievement2": "Selbststudium",
+                "german.achievement3": "Ziel B1",
+                "russian.title": "Offen für das Erlernen von Russisch",
+                "russian.description": "In der Erkenntnis der wachsenden Bedeutung der russischen Sprache in den Bereichen Technologie und Robotik bin ich besonders motiviert, diese Sprache zu erlernen. Da Russland in diesen Sektoren führend ist, könnte die Beherrschung des Russischen bedeutende Möglichkeiten für internationale Zusammenarbeit und den Zugang zu fortgeschrittenen technischen Ressourcen eröffnen.",
+                "russian.benefit1.title": "Fortgeschrittene Technologie",
+                "russian.benefit1.text": "Zugang zu russischer technischer Dokumentation in den Bereichen Robotik und künstliche Intelligenz",
+                "russian.benefit2.title": "Internationale Zusammenarbeit",
+                "russian.benefit2.text": "Möglichkeit, mit russischen Teams an innovativen technologischen Projekten zu arbeiten",
+                "russian.benefit3.title": "Bildungsressourcen",
+                "russian.benefit3.text": "Zugang zu wissenschaftlichen und technischen Veröffentlichungen in der Originalsprache",
+                "russian.benefit4.title": "Industrieller Sektor",
+                "russian.benefit4.text": "Besseres Verständnis der russischen Industriestandards und -praktiken",
+                "goals.title": "Offen für neue sprachliche Herausforderungen",
+                "goals.description": "Meine Leidenschaft für Technologie und mein Wunsch nach internationaler Zusammenarbeit motivieren mich, neue Sprachen zu lernen. Russisch ist derzeit meine Priorität aufgrund seiner Bedeutung in den technologischen Bereichen, die mich besonders interessieren.",
+                "cta.text": "Haben Sie ein Projekt, das mehrsprachige Fähigkeiten oder internationale Zusammenarbeit erfordert? Zögern Sie nicht, mich zu kontaktieren, um darüber zu sprechen!",
+                "cta.button": "Kontaktieren Sie mich",
+                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Alle Rechte vorbehalten."
+            }
+        };
+        window.translator.registerPageTranslations(languagesTranslations);
+    </script>
     <script src="static/script.js"></script>
     <script>
         // Animation des barres de progression au scroll
@@ -645,10 +939,10 @@
             threshold: 0.5,
             rootMargin: '0px 0px -50px 0px'
         };
-
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
                     const skillFills = entry.target.querySelectorAll('.skill-fill');
                     skillFills.forEach((fill, index) => {
                         setTimeout(() => {
@@ -658,10 +952,10 @@
                 }
             });
         }, observerOptions);
-
-        document.querySelectorAll('.language-card').forEach(card => {
+        document.querySelectorAll('.language-card, .russian-focus, .learning-goals').forEach(card => {
             observer.observe(card);
         });
     </script>
 </body>
 </html>
+

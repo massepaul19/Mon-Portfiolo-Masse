@@ -1,202 +1,352 @@
-// ================================================================
-// NOUVEAU FICHIER : static/auto-translator.js
-// ================================================================
-// Ce script traduit AUTOMATIQUEMENT toute la page sans data-translate
+// translator.js - Système de traduction centralisé
 
-class AutoTranslator {
+class TranslationManager {
     constructor() {
-        this.currentLang = localStorage.getItem('preferredLanguage') || 'fr';
-        this.translations = {};
-        this.originalTexts = new Map(); // Stocker les textes originaux
+        this.currentLang = this.getStoredLanguage() || 'fr';
+        this.notificationTimeout = null;
+        this.isTranslating = false;
+        
+        // Messages de notification
+        this.notificationMessages = {
+            fr: 'Traduction en cours...',
+            en: 'Translating...',
+            ru: 'Перевод...',
+            de: 'Übersetze...'
+        };
+
+        // Traductions communes (navigation, footer, etc.)
+        this.commonTranslations = {
+            fr: {
+                // Navigation
+                'logo': 'PBM Portfolio',
+                'nav.home': 'Accueil',
+                'nav.electronics': 'Électronique',
+                'nav.license': 'Permis',
+                'nav.education': 'Cursus',
+                'nav.skills': 'Compétences',
+                'nav.sports': 'Sport',
+                'nav.languages': 'Langues',
+                'nav.analytics': 'Analytics',
+                'nav.projects': 'Projets',
+                'nav.contact': 'Contact',
+                'nav.hobbies': 'Loisirs',
+                'nav.about': 'À Propos',
+                
+                // Footer commun
+                'footer.copyright': '© 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.',
+                'footer.developed': 'Développé avec passion ❤️',
+                
+                // Messages communs
+                'loading': 'Chargement...',
+                'error': 'Une erreur est survenue',
+                'success': 'Opération réussie'
+            },
+            en: {
+                // Navigation
+                'logo': 'PBM Portfolio',
+                'nav.home': 'Home',
+                'nav.electronics': 'Electronics',
+                'nav.license': 'License',
+                'nav.education': 'Education',
+                'nav.skills': 'Skills',
+                'nav.sports': 'Sports',
+                'nav.languages': 'Languages',
+                'nav.analytics': 'Analytics',
+                'nav.projects': 'Projects',
+                'nav.contact': 'Contact',
+                'nav.hobbies': 'Hobbies',
+                'nav.about': 'About',
+                
+                // Footer commun
+                'footer.copyright': '© 2025 Paul Basthylle MASSE MASSE. All rights reserved.',
+                'footer.developed': 'Developed with passion ❤️',
+                
+                // Messages communs
+                'loading': 'Loading...',
+                'error': 'An error occurred',
+                'success': 'Operation successful'
+            },
+            ru: {
+                // Navigation
+                'logo': 'Портфолио PBM',
+                'nav.home': 'Главная',
+                'nav.electronics': 'Электроника',
+                'nav.license': 'Лицензия',
+                'nav.education': 'Образование',
+                'nav.skills': 'Навыки',
+                'nav.sports': 'Спорт',
+                'nav.languages': 'Языки',
+                'nav.analytics': 'Аналитика',
+                'nav.projects': 'Проекты',
+                'nav.contact': 'Контакты',
+                'nav.hobbies': 'Хобби',
+                'nav.about': 'Обо мне',
+                
+                // Footer commun
+                'footer.copyright': '© 2025 Paul Basthylle MASSE MASSE. Все права защищены.',
+                'footer.developed': 'Разработано с любовью ❤️',
+                
+                // Messages communs
+                'loading': 'Загрузка...',
+                'error': 'Произошла ошибка',
+                'success': 'Операция выполнена успешно'
+            },
+            de: {
+                // Navigation
+                'logo': 'PBM Portfolio',
+                'nav.home': 'Startseite',
+                'nav.electronics': 'Elektronik',
+                'nav.license': 'Lizenz',
+                'nav.education': 'Bildung',
+                'nav.skills': 'Fähigkeiten',
+                'nav.sports': 'Sport',
+                'nav.languages': 'Sprachen',
+                'nav.analytics': 'Analytics',
+                'nav.projects': 'Projekte',
+                'nav.contact': 'Kontakt',
+                'nav.hobbies': 'Hobbys',
+                'nav.about': 'Über mich',
+                
+                // Footer commun
+                'footer.copyright': '© 2025 Paul Basthylle MASSE MASSE. Alle Rechte vorbehalten.',
+                'footer.developed': 'Mit Leidenschaft entwickelt ❤️',
+                
+                // Messages communs
+                'loading': 'Laden...',
+                'error': 'Ein Fehler ist aufgetreten',
+                'success': 'Vorgang erfolgreich'
+            }
+        };
+        
         this.init();
     }
 
-    async init() {
-        try {
-            await this.loadTranslations();
-            this.createLanguageSwitcher();
-            this.scanAndStoreOriginalTexts();
-            this.applyAutoTranslation();
-            document.documentElement.lang = this.currentLang;
-        } catch (error) {
-            console.error('Erreur AutoTranslator:', error);
+    // Initialisation du système
+    init() {
+        this.createNotificationElement();
+        this.setupLanguageButtons();
+        this.updateLanguageButtons();
+        this.translateCommonElements();
+        console.log(`🌐 Système de traduction initialisé ! Langue actuelle: ${this.currentLang}`);
+    }
+
+    // Créer l'élément de notification s'il n'existe pas
+    createNotificationElement() {
+        if (!document.getElementById('translationNotification')) {
+            const notification = document.createElement('div');
+            notification.className = 'translation-notification';
+            notification.id = 'translationNotification';
+            notification.innerHTML = `
+                <i class="fas fa-language"></i>
+                <span id="notificationText">Traduction en cours...</span>
+            `;
+            document.body.appendChild(notification);
         }
     }
 
-    async loadTranslations() {
+    // Configuration des boutons de langue
+    setupLanguageButtons() {
+        const langButtons = document.querySelectorAll('.lang-btn');
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const lang = btn.getAttribute('data-lang');
+                this.switchLanguage(lang);
+            });
+        });
+    }
+
+    // Mise à jour visuelle des boutons de langue
+    updateLanguageButtons() {
+        const langButtons = document.querySelectorAll('.lang-btn');
+        langButtons.forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('data-lang') === this.currentLang) {
+                btn.classList.add('active');
+            }
+        });
+    }
+
+    // Obtenir la langue stockée
+    getStoredLanguage() {
         try {
-            const [frResponse, enResponse] = await Promise.all([
-                fetch('./translations/fr.json'),
-                fetch('./translations/en.json')
-            ]);
+            return sessionStorage.getItem('selectedLanguage') || 'fr';
+        } catch (error) {
+            console.warn('SessionStorage non disponible, utilisation de la langue par défaut');
+            return 'fr';
+        }
+    }
+
+    // Stocker la langue sélectionnée
+    storeLanguage(lang) {
+        try {
+            sessionStorage.setItem('selectedLanguage', lang);
+        } catch (error) {
+            console.warn('Impossible de stocker la langue dans sessionStorage');
+        }
+    }
+
+    // Afficher la notification
+    showNotification(lang) {
+        const notification = document.getElementById('translationNotification');
+        const notificationText = document.getElementById('notificationText');
+        
+        if (!notification || !notificationText) return;
+
+        // Annuler le timeout précédent
+        if (this.notificationTimeout) {
+            clearTimeout(this.notificationTimeout);
+        }
+
+        notificationText.textContent = this.notificationMessages[lang] || this.notificationMessages['fr'];
+        notification.classList.add('show');
+        
+        this.notificationTimeout = setTimeout(() => {
+            notification.classList.remove('show');
+        }, 2000);
+    }
+
+    // Simuler un appel API pour une expérience plus réaliste
+    simulateTranslationAPI(lang) {
+        return new Promise(resolve => {
+            setTimeout(() => {
+                resolve();
+            }, Math.random() * 800 + 200);
+        });
+    }
+
+    // Traduire les éléments communs
+    translateCommonElements(lang = this.currentLang) {
+        const elements = document.querySelectorAll('[data-translate]');
+        elements.forEach(element => {
+            const key = element.getAttribute('data-translate');
             
-            this.translations = {
-                fr: await frResponse.json(),
-                en: await enResponse.json()
-            };
+            // Chercher d'abord dans les traductions communes
+            if (this.commonTranslations[lang] && this.commonTranslations[lang][key]) {
+                this.animateTranslation(element, this.commonTranslations[lang][key]);
+            }
+        });
+    }
+
+    // Traduire avec les traductions spécifiques à la page
+    translateWithPageTranslations(pageTranslations, lang = this.currentLang) {
+        const elements = document.querySelectorAll('[data-translate]');
+        elements.forEach(element => {
+            const key = element.getAttribute('data-translate');
+            let translation = null;
+
+            // Chercher d'abord dans les traductions spécifiques à la page
+            if (pageTranslations[lang] && pageTranslations[lang][key]) {
+                translation = pageTranslations[lang][key];
+            }
+            // Puis dans les traductions communes
+            else if (this.commonTranslations[lang] && this.commonTranslations[lang][key]) {
+                translation = this.commonTranslations[lang][key];
+            }
+
+            if (translation) {
+                this.animateTranslation(element, translation);
+            }
+        });
+    }
+
+    // Animation de traduction
+    animateTranslation(element, text) {
+        element.classList.add('translating');
+        setTimeout(() => {
+            element.textContent = text;
+            element.classList.remove('translating');
+        }, 150);
+    }
+
+    // Changer de langue
+    async switchLanguage(lang) {
+        if (lang === this.currentLang || this.isTranslating) return;
+
+        this.isTranslating = true;
+        this.showNotification(lang);
+        
+        try {
+            // Simuler un appel API
+            await this.simulateTranslationAPI(lang);
+            
+            // Mettre à jour la langue actuelle
+            this.currentLang = lang;
+            this.storeLanguage(lang);
+            this.updateLanguageButtons();
+            
+            // Déclencher l'événement personnalisé pour que les pages puissent réagir
+            const event = new CustomEvent('languageChanged', {
+                detail: { language: lang }
+            });
+            document.dispatchEvent(event);
+            
+            // Traduire les éléments communs
+            this.translateCommonElements();
+
         } catch (error) {
-            console.error('Erreur chargement:', error);
+            console.error('Erreur de traduction:', error);
+            this.showErrorNotification();
+        } finally {
+            this.isTranslating = false;
         }
     }
 
-    createLanguageSwitcher() {
-        if (document.querySelector('.language-switcher')) return;
+    // Afficher une notification d'erreur
+    showErrorNotification() {
+        const notification = document.getElementById('translationNotification');
+        const notificationText = document.getElementById('notificationText');
         
-        const switcher = document.createElement('div');
-        switcher.className = 'language-switcher';
-        switcher.innerHTML = `
-            <button class="lang-btn ${this.currentLang === 'fr' ? 'active' : ''}" 
-                    onclick="autoTranslator.switchLanguage('fr')" data-lang="fr">
-                🇫🇷 FR
-            </button>
-            <button class="lang-btn ${this.currentLang === 'en' ? 'active' : ''}" 
-                    onclick="autoTranslator.switchLanguage('en')" data-lang="en">
-                🇬🇧 EN
-            </button>
-        `;
+        if (!notification || !notificationText) return;
+
+        notificationText.textContent = this.commonTranslations[this.currentLang]?.error || 'Erreur de traduction';
+        notification.style.background = 'linear-gradient(135deg, #ff6b6b, #ee5a52)';
+        notification.classList.add('show');
         
-        document.body.appendChild(switcher);
+        setTimeout(() => {
+            notification.classList.remove('show');
+            notification.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+        }, 3000);
     }
 
-    // Scanner tous les textes de la page et les stocker
-    scanAndStoreOriginalTexts() {
-        const textElements = this.getAllTextElements();
-        
-        textElements.forEach((element, index) => {
-            const originalText = element.textContent.trim();
-            if (originalText && originalText.length > 0) {
-                // Créer un ID unique pour cet élément
-                const elementId = `auto-translate-${index}`;
-                element.setAttribute('data-auto-translate-id', elementId);
-                
-                // Stocker le texte original
-                this.originalTexts.set(elementId, originalText);
-            }
-        });
-    }
-
-    // Obtenir tous les éléments contenant du texte
-    getAllTextElements() {
-        const elements = [];
-        const walker = document.createTreeWalker(
-            document.body,
-            NodeFilter.SHOW_ELEMENT,
-            {
-                acceptNode: (node) => {
-                    // Ignorer les scripts, styles et le sélecteur de langue
-                    if (node.tagName === 'SCRIPT' || 
-                        node.tagName === 'STYLE' || 
-                        node.classList.contains('language-switcher')) {
-                        return NodeFilter.FILTER_REJECT;
-                    }
-                    
-                    // Prendre seulement les éléments avec du texte direct (pas d'enfants)
-                    if (node.children.length === 0 && node.textContent.trim()) {
-                        return NodeFilter.FILTER_ACCEPT;
-                    }
-                    
-                    return NodeFilter.FILTER_SKIP;
-                }
-            }
-        );
-
-        let node;
-        while (node = walker.nextNode()) {
-            elements.push(node);
-        }
-        
-        return elements;
-    }
-
-    switchLanguage(lang) {
-        this.currentLang = lang;
-        localStorage.setItem('preferredLanguage', lang);
-        document.documentElement.lang = lang;
-        
-        // Mettre à jour les boutons
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.lang === lang);
-        });
-        
-        this.applyAutoTranslation();
-    }
-
-    applyAutoTranslation() {
-        // Parcourir tous les éléments stockés
-        this.originalTexts.forEach((originalText, elementId) => {
-            const element = document.querySelector(`[data-auto-translate-id="${elementId}"]`);
-            if (!element) return;
-
-            if (this.currentLang === 'fr') {
-                // Revenir au texte original français
-                element.textContent = originalText;
-            } else {
-                // Traduire en anglais
-                const translation = this.findTranslation(originalText);
-                if (translation) {
-                    element.textContent = translation;
-                }
-            }
+    // Méthode pour que les pages enregistrent leurs traductions spécifiques
+    registerPageTranslations(pageTranslations) {
+        // Écouter les changements de langue
+        document.addEventListener('languageChanged', (event) => {
+            this.translateWithPageTranslations(pageTranslations, event.detail.language);
         });
 
-        // Mettre à jour le titre de la page
-        if (document.title && this.currentLang === 'en') {
-            const titleTranslation = this.findTranslation(document.title);
-            if (titleTranslation) {
-                document.title = titleTranslation;
-            }
-        } else if (this.currentLang === 'fr') {
-            // Remettre le titre original (vous devrez l'adapter)
-            document.title = this.getOriginalPageTitle();
-        }
+        // Traduire immédiatement avec la langue actuelle
+        this.translateWithPageTranslations(pageTranslations, this.currentLang);
     }
 
-    // Chercher la traduction dans les fichiers JSON
-    findTranslation(originalText) {
-        const cleanText = originalText.trim();
-        
-        // Chercher dans toutes les sections des traductions
-        for (const section in this.translations.fr) {
-            for (const key in this.translations.fr[section]) {
-                if (typeof this.translations.fr[section][key] === 'string') {
-                    if (this.translations.fr[section][key] === cleanText) {
-                        return this.translations.en[section][key];
-                    }
-                } else if (typeof this.translations.fr[section][key] === 'object') {
-                    // Pour les sous-sections
-                    for (const subKey in this.translations.fr[section][key]) {
-                        if (this.translations.fr[section][key][subKey] === cleanText) {
-                            return this.translations.en[section][key][subKey];
-                        }
-                    }
-                }
-            }
-        }
-        
-        return null; // Pas de traduction trouvée
+    // Obtenir la langue actuelle
+    getCurrentLanguage() {
+        return this.currentLang;
     }
 
-    // Obtenir le titre original de la page (à adapter selon vos pages)
-    getOriginalPageTitle() {
-        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-        
-        const pageTitles = {
-            'index.html': 'Bastille - Développeur Web & Sécurité',
-            'competences.html': 'Mes Compétences',
-            'contact.html': 'Me Contacter',
-            'cursus.html': 'Mon Parcours',
-            'electronique.html': 'Projets Électronique',
-            'sport.html': 'Sports',
-            'langues.html': 'Langues'
-        };
-        
-        return pageTitles[currentPage] || document.title;
+    // Obtenir les traductions communes
+    getCommonTranslations() {
+        return this.commonTranslations;
     }
 }
 
-// Initialiser le traducteur automatique
-let autoTranslator;
+// Créer l'instance globale du gestionnaire de traductions
+window.translator = new TranslationManager();
+
+// Initialisation automatique pour la navigation mobile (commune à toutes les pages)
 document.addEventListener('DOMContentLoaded', () => {
-    autoTranslator = new AutoTranslator();
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const navLinks = document.getElementById('nav-links');
+    
+    if (mobileToggle && navLinks) {
+        mobileToggle.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+    }
 });
 
+// Export pour les modules si nécessaire
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = TranslationManager;
+}

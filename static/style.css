@@ -376,7 +376,7 @@ nav {
     }
 
     .translation-controls {
-        padding: 5px;
+        padding: 4px;
         gap: 3px;
     }
 
@@ -385,9 +385,6 @@ nav {
         font-size: 0.65rem;
     }
     
-    .flag-icon {
-        display: none; /* Cacher les drapeaux sur très petits écrans */
-    }
 }
 
 /* ==================== ANIMATIONS ==================== */

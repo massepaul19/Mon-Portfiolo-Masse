@@ -3,241 +3,678 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sport - Paul Bastille Massé</title>
+    <title data-translate="title">Sport - Paul Basthylle Massé Portfolio</title>
     <link rel="stylesheet" href="static/style.css">
-    <link rel="stylesheet" href="static/style_sport.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
     <script src="/cdn.conveythis.com/javascript/conveythis.js?api_key=pub.azc73a5e8e3a0659093a2eaefb0e3ff"></script>
-</head>
+    <style>
+        /* Hero Section */
+        .sport-hero {
+            background: linear-gradient(135deg, #2E7D32 0%, #3CAF50 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .hero-image-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            aspect-ratio: 16/9;
+        }
+        .hero-image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .hero-image-card:hover img {
+            transform: scale(1.05);
+        }
+        .hero-image-card p {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        .sport-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .sport-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        .position-badge {
+            display: inline-block;
+            background: rgba(0,0,0,0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-top: 20px;
+            backdrop-filter: blur(5px);
+        }
 
+        /* Timeline */
+        .football-timeline {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .timeline-header h2 {
+            font-size: 2rem;
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        .football-path {
+            position: relative;
+            margin: 40px 0;
+        }
+        .path-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #4CAF50, #2E7D32);
+            border-radius: 2px;
+        }
+        .period-block {
+            display: flex;
+            align-items: flex-start;
+            margin: 40px 0;
+            position: relative;
+        }
+        .period-block:nth-child(odd) {
+            flex-direction: row;
+        }
+        .period-block:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .period-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .period-content {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 0 30px;
+            border-left: 5px solid #4CAF50;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .period-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .period-year {
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        .period-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .period-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .achievements-list {
+            margin-top: 20px;
+        }
+        .achievements-list h4 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        .achievements-list ul {
+            padding-left: 20px;
+        }
+        .achievements-list li {
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .competition-gallery, .university-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .gallery-item {
+            text-align: center;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .gallery-item p {
+            font-size: 0.8rem;
+            color: #2E7D32;
+            margin-top: 5px;
+        }
+
+        /* Current Status */
+        .current-status {
+            background: #f8f9fa;
+            padding: 60px 20px;
+        }
+        .status-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .current-position {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .position-icon {
+            font-size: 2rem;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+        .position-title {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        .position-subtitle {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .current-position-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .position-image img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .social-impact {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .social-impact h3 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        .impact-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .impact-point {
+            padding: 15px;
+            border-left: 4px solid #4CAF50;
+        }
+        .impact-point h4 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+
+        /* Business Section */
+        .business-section {
+            padding: 60px 20px;
+            background: #f0f4f0;
+        }
+        .business-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .business-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .business-header h2 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-icon {
+            font-size: 2rem;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+        .service-title {
+            color: #2E7D32;
+            margin-bottom: 15px;
+        }
+        .service-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .service-gallery img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* App Showcase */
+        .app-showcase {
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            color: white;
+            padding: 60px 20px;
+        }
+        .app-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .app-title {
+            color: white;
+            margin-bottom: 20px;
+        }
+        .app-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .app-screenshots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .screenshot-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .screenshot-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .app-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .app-feature {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .app-feature h4 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: #f8f9fa;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .contact-button {
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        .contact-button.whatsapp {
+            background: #25D366;
+        }
+        .contact-button.email {
+            background: #4285F4;
+        }
+        .contact-button.form {
+            background: #2E7D32;
+        }
+        .contact-button:hover {
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-images-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .period-block {
+                flex-direction: column !important;
+                align-items: flex-start;
+            }
+            .period-marker {
+                left: 20px !important;
+                transform: translateX(-50%);
+            }
+            .period-content {
+                margin-left: 60px;
+                margin-right: 0;
+            }
+            .status-content {
+                grid-template-columns: 1fr;
+            }
+            .sport-hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
 <body>
-    <!-- Navigation -->
+    <!-- Navigation avec contrôles de traduction -->
     <nav>
         <div class="nav-container">
-            <div class="logo">
-                <a href="index.html">PBM Portfolio</a>
+            <div class="nav-left">
+                <div class="logo">
+                    <a href="index.html" data-translate="logo">PBM Portfolio</a>
+                </div>
+                <div class="translation-controls">
+                    <button class="lang-btn active" data-lang="fr">
+                        <span class="flag-icon">🇫🇷</span>
+                        <span>FR</span>
+                    </button>
+                    <button class="lang-btn" data-lang="en">
+                        <span class="flag-icon">🇬🇧</span>
+                        <span>EN</span>
+                    </button>
+                    <button class="lang-btn" data-lang="ru">
+                        <span class="flag-icon">🇷🇺</span>
+                        <span>RU</span>
+                    </button>
+                    <button class="lang-btn" data-lang="de">
+                        <span class="flag-icon">🇩🇪</span>
+                        <span>DE</span>
+                    </button>
+                </div>
             </div>
-            
             <button class="mobile-toggle" id="mobile-toggle">
                 <i class="fas fa-bars"></i>
             </button>
-            
             <ul class="nav-links" id="nav-links">
-                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
-                <li><a href="electronique.html"><i class="fas fa-microchip"></i> Électronique</a></li>
-                <li><a href="permis.html"><i class="fas fa-car"></i> Permis</a></li>
-                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> Cursus</a></li>
-                <li><a href="competences.html"><i class="fas fa-tools"></i> Compétences</a></li>
-                <li><a href="sport.html" class="active"><i class="fas fa-running"></i> Sport</a></li>
-                <li><a href="langues.html"><i class="fas fa-language"></i> Langues</a></li>
-                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> Projets</a></li>
-                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
-                <li><a href="loisirs.html"><i class="fas fa-heart"></i> Loisirs</a></li>
+                <li><a href="index.html"><i class="fas fa-home"></i> <span data-translate="nav.home">Accueil</span></a></li>
+                <li><a href="electronique.html"><i class="fas fa-microchip"></i> <span data-translate="nav.electronics">Électronique</span></a></li>
+                <li><a href="permis.html"><i class="fas fa-car"></i> <span data-translate="nav.license">Permis</span></a></li>
+                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> <span data-translate="nav.education">Cursus</span></a></li>
+                <li><a href="competences.html"><i class="fas fa-tools"></i> <span data-translate="nav.skills">Compétences</span></a></li>
+                <li><a href="sport.html" class="active"><i class="fas fa-running"></i> <span data-translate="nav.sports">Sport</span></a></li>
+                <li><a href="langues.html"><i class="fas fa-language"></i> <span data-translate="nav.languages">Langues</span></a></li>
+                <li><a href="analyse.html"><i class="fas fa-chart-line"></i> <span data-translate="nav.analytics">Analytics</span></a></li>
+                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> <span data-translate="nav.projects">Projets</span></a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-translate="nav.contact">Contact</span></a></li>
+                <li><a href="loisirs.html"><i class="fas fa-heart"></i> <span data-translate="nav.hobbies">Loisirs</span></a></li>
+                <li><a href="propos.html"><i class="fas fa-user"></i> <span data-translate="nav.about">À Propos</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="sport-hero">
+    <section class="sport-hero fade-in-up">
         <div class="hero-images-grid">
             <div class="hero-image-card">
                 <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-4.0.3&auto=format&fit=crop&w=1024&q=80" alt="Paul en action sur le terrain">
-                <p><i class="fas fa-running"></i> En action sur le terrain</p>
+                <p><i class="fas fa-running"></i> <span data-translate="hero.image1">En action sur le terrain</span></p>
             </div>
             <div class="hero-image-card">
-                <img src="static/images/etoo.jpeg"  alt="reference">
-                <p><i class="fas fa-trophy"></i> Ma reférence</p>
+                <img src="static/images/etoo.jpeg" alt="Samuel Eto'o">
+                <p><i class="fas fa-trophy"></i> <span data-translate="hero.image2">Ma référence</span></p>
             </div>
             <div class="hero-image-card">
                 <img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1024&q=80" alt="Paul avec son équipe">
-                <p><i class="fas fa-users"></i> Avec l'équipe</p>
+                <p><i class="fas fa-users"></i> <span data-translate="hero.image3">Avec l'équipe</span></p>
             </div>
             <div class="hero-image-card">
-                <img src="static/foot1.jpeg"  alt="Compétition FENASCO">
-                <p><i class="fas fa-trophy"></i> Compétition FENASCO</p>
+                <img src="static/foot1.jpeg" alt="Compétition FENASCO">
+                <p><i class="fas fa-trophy"></i> <span data-translate="hero.image4">Compétition FENASCO</span></p>
             </div>
         </div>
-        <h1><i class="fas fa-futbol"></i> Ma Passion Football</h1>
-        <p class="sport-subtitle">8 années d'expérience • Milieu récupérateur droit • Entrepreneur sportif</p>
+        <h1><i class="fas fa-futbol"></i> <span data-translate="hero.title">Ma Passion Football</span></h1>
+        <p class="sport-subtitle" data-translate="hero.subtitle">8 années d'expérience • Milieu récupérateur droit • Entrepreneur sportif</p>
         <div class="position-badge">
-            <i class="fas fa-tactics"></i> Milieu de terrain récupérateur droit
+            <i class="fas fa-tactics"></i> <span data-translate="hero.position">Milieu de terrain récupérateur droit</span>
         </div>
     </section>
-
 
     <!-- Timeline du parcours football -->
     <section class="football-timeline">
         <div class="timeline-header">
-            <h2>Mon Parcours Footballistique</h2>
-            <p>De mes premiers pas sur le terrain aux compétitions universitaires</p>
+            <h2 data-translate="timeline.title">Mon Parcours Footballistique</h2>
+            <p data-translate="timeline.subtitle">De mes premiers pas sur le terrain aux compétitions universitaires</p>
         </div>
-
         <div class="football-path">
             <div class="path-line"></div>
-
             <!-- Débuts en 4ème -->
-            <div class="period-block">
+            <div class="period-block fade-in-up">
                 <div class="period-marker">
                     <i class="fas fa-seedling"></i>
                 </div>
                 <div class="period-content">
-                    <div class="period-year">2016 - 4ème</div>
-                    <h3 class="period-title">Premiers Pas</h3>
-                    <p class="period-description">
-                        Découverte du football en classe de 4ème. Premières expériences sur le terrain, 
+                    <div class="period-year" data-translate="timeline.start.year">2016 - 4ème</div>
+                    <h3 class="period-title" data-translate="timeline.start.title">Premiers Pas</h3>
+                    <p class="period-description" data-translate="timeline.start.description">
+                        Découverte du football en classe de 4ème. Premières expériences sur le terrain,
                         apprentissage des bases et développement de la passion pour ce sport.
                     </p>
                     <div class="achievements-list">
-                        <h4>Apprentissages clés :</h4>
+                        <h4 data-translate="timeline.start.achievements">Apprentissages clés :</h4>
                         <ul>
-                            <li>Initiation aux techniques de base</li>
-                            <li>Découverte de l'esprit d'équipe</li>
-                            <li>Premières tactiques de jeu</li>
+                            <li data-translate="timeline.start.achievement1">Initiation aux techniques de base</li>
+                            <li data-translate="timeline.start.achievement2">Découverte de l'esprit d'équipe</li>
+                            <li data-translate="timeline.start.achievement3">Premières tactiques de jeu</li>
                         </ul>
                     </div>
                 </div>
             </div>
-
             <!-- Continuation et Académie -->
-            <div class="period-block">
+            <div class="period-block fade-in-up">
                 <div class="period-marker">
                     <i class="fas fa-school"></i>
                 </div>
                 <div class="period-content">
-                    <div class="period-year">2017 - 3ème & Seconde</div>
-                    <h3 class="period-title">Formation en Académie</h3>
-                    <p class="period-description">
-                        Poursuite du football en 3ème puis intégration dans une académie de football 
+                    <div class="period-year" data-translate="timeline.academy.year">2017 - 3ème & Seconde</div>
+                    <h3 class="period-title" data-translate="timeline.academy.title">Formation en Académie</h3>
+                    <p class="period-description" data-translate="timeline.academy.description">
+                        Poursuite du football en 3ème puis intégration dans une académie de football
                         durant la classe de seconde pour une formation plus structurée.
                     </p>
                     <div class="achievements-list">
-                        <h4>Développements :</h4>
+                        <h4 data-translate="timeline.academy.achievements">Développements :</h4>
                         <ul>
-                            <li>Formation technique approfondie</li>
-                            <li>Entraînements réguliers en académie</li>
-                            <li>Amélioration des performances physiques</li>
+                            <li data-translate="timeline.academy.achievement1">Formation technique approfondie</li>
+                            <li data-translate="timeline.academy.achievement2">Entraînements réguliers en académie</li>
+                            <li data-translate="timeline.academy.achievement3">Amélioration des performances physiques</li>
                         </ul>
                     </div>
                 </div>
             </div>
-
             <!-- Compétitions Lycée -->
-            <div class="period-block">
+            <div class="period-block fade-in-up">
                 <div class="period-marker">
                     <i class="fas fa-trophy"></i>
                 </div>
                 <div class="period-content">
-                    <div class="period-year">2017-2020 - Lycée</div>
-                    <h3 class="period-title">Compétitions FENASCO</h3>
-                    <p class="period-description">
-                        Participation aux prestigieux jeux FENASCO (Fédération Nationale du Sport Scolaire du Cameroun) 
+                    <div class="period-year" data-translate="timeline.fenasco.year">2017-2020 - Lycée</div>
+                    <h3 class="period-title" data-translate="timeline.fenasco.title">Compétitions FENASCO</h3>
+                    <p class="period-description" data-translate="timeline.fenasco.description">
+                        Participation aux prestigieux jeux FENASCO (Fédération Nationale du Sport Scolaire du Cameroun)
                         catégorie A à Eséka, représentant mon lycée en première et terminale.
                     </p>
                     <div class="achievements-list">
-                        <h4>Compétitions :</h4>
+                        <h4 data-translate="timeline.fenasco.achievements">Compétitions :</h4>
                         <ul>
-                            <li>FENASCO catégorie A - Eséka (1ère année)</li>
-                            <li>FENASCO catégorie A - Eséka (Terminale)</li>
-                            <li>Championnats inter-villages</li>
-                            <li>Compétitions inter-lycées locales</li>
+                            <li data-translate="timeline.fenasco.achievement1">FENASCO catégorie A - Eséka (1ère année)</li>
+                            <li data-translate="timeline.fenasco.achievement2">FENASCO catégorie A - Eséka (Terminale)</li>
+                            <li data-translate="timeline.fenasco.achievement3">Championnats inter-villages</li>
+                            <li data-translate="timeline.fenasco.achievement4">Compétitions inter-lycées locales</li>
                         </ul>
-                        <!-- Images des compétitions FENASCO -->
-                        <div class="competition-gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 20px;">
+                        <div class="competition-gallery">
                             <div class="gallery-item">
-                                <img src="static/images/fenasco_eseka_1ere.jpg" alt="FENASCO Eséka - 1ère année" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
-                                <p style="font-size: 0.8rem; text-align: center; margin-top: 5px; color: #2E7D32;">FENASCO 1ère</p>
+                                <img src="static/images/fenasco_eseka_1ere.jpg" alt="FENASCO Eséka - 1ère année">
+                                <p data-translate="timeline.fenasco.image1">FENASCO 1ère</p>
                             </div>
                             <div class="gallery-item">
-                                <img src="static/images/fenasco_eseka_terminale.jpg" alt="FENASCO Eséka - Terminale" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
-                                <p style="font-size: 0.8rem; text-align: center; margin-top: 5px; color: #2E7D32;">FENASCO Terminale</p>
+                                <img src="static/images/fenasco_eseka_terminale.jpg" alt="FENASCO Eséka - Terminale">
+                                <p data-translate="timeline.fenasco.image2">FENASCO Terminale</p>
                             </div>
                             <div class="gallery-item">
-                                <img src="static/images/inter_villages_championship.jpg" alt="Championnat inter-villages" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
-                                <p style="font-size: 0.8rem; text-align: center; margin-top: 5px; color: #2E7D32;">Inter-villages</p>
+                                <img src="static/images/inter_villages_championship.jpg" alt="Championnat inter-villages">
+                                <p data-translate="timeline.fenasco.image3">Inter-villages</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
             <!-- Pause et Reprise -->
-            <div class="period-block">
+            <div class="period-block fade-in-up">
                 <div class="period-marker">
                     <i class="fas fa-medkit"></i>
                 </div>
                 <div class="period-content">
-                    <div class="period-year">2020-2021 - Transition</div>
-                    <h3 class="period-title">Blessure et Récupération</h3>
-                    <p class="period-description">
-                        En sortant de la terminale, blessure aux pieds qui a nécessité une pause. 
+                    <div class="period-year" data-translate="timeline.injury.year">2020-2021 - Transition</div>
+                    <h3 class="period-title" data-translate="timeline.injury.title">Blessure et Récupération</h3>
+                    <p class="period-description" data-translate="timeline.injury.description">
+                        En sortant de la terminale, blessure aux pieds qui a nécessité une pause.
                         Période de récupération durant la première année universitaire.
                     </p>
                     <div class="achievements-list">
-                        <h4>Défis surmontés :</h4>
+                        <h4 data-translate="timeline.injury.achievements">Défis surmontés :</h4>
                         <ul>
-                            <li>Gestion de la blessure</li>
-                            <li>Rééducation physique</li>
-                            <li>Maintien de la motivation</li>
+                            <li data-translate="timeline.injury.achievement1">Gestion de la blessure</li>
+                            <li data-translate="timeline.injury.achievement2">Rééducation physique</li>
+                            <li data-translate="timeline.injury.achievement3">Maintien de la motivation</li>
                         </ul>
                     </div>
                 </div>
             </div>
-
             <!-- Retour Universitaire -->
-            <div class="period-block">
+            <div class="period-block fade-in-up">
                 <div class="period-marker">
                     <i class="fas fa-university"></i>
                 </div>
                 <div class="period-content">
-                    <div class="period-year">2021-2024 - Université</div>
-                    <h3 class="period-title">Football Universitaire</h3>
-                    <p class="period-description">
-                        Retour progressif au football. Participation active aux compétitions universitaires 
+                    <div class="period-year" data-translate="timeline.university.year">2021-2024 - Université</div>
+                    <h3 class="period-title" data-translate="timeline.university.title">Football Universitaire</h3>
+                    <p class="period-description" data-translate="timeline.university.description">
+                        Retour progressif au football. Participation active aux compétitions universitaires
                         en 2ème année avec les interclasses et la coupe du département informatique.
                     </p>
                     <div class="achievements-list">
-                        <h4>Compétitions universitaires :</h4>
+                        <h4 data-translate="timeline.university.achievements">Compétitions universitaires :</h4>
                         <ul>
-                            <li>Interclasses - Université de Yaoundé 1</li>
-                            <li>Coupe du département informatique</li>
-                            <li>Championnats au village (continuation)</li>
-                            <li>Matchs amicaux réguliers</li>
+                            <li data-translate="timeline.university.achievement1">Interclasses - Université de Yaoundé 1</li>
+                            <li data-translate="timeline.university.achievement2">Coupe du département informatique</li>
+                            <li data-translate="timeline.university.achievement3">Championnats au village (continuation)</li>
+                            <li data-translate="timeline.university.achievement4">Matchs amicaux réguliers</li>
                         </ul>
-                        <!-- Images du football universitaire -->
-                        <div class="university-gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 20px;">
+                        <div class="university-gallery">
                             <div class="gallery-item">
-                                <img src="static/images/interclasses_universite.jpg" alt="Interclasses Université" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
-                                <p style="font-size: 0.8rem; text-align: center; margin-top: 5px; color: #2E7D32;">Interclasses UY1</p>
+                                <img src="static/images/interclasses_universite.jpg" alt="Interclasses Université">
+                                <p data-translate="timeline.university.image1">Interclasses UY1</p>
                             </div>
                             <div class="gallery-item">
-                                <img src="static/images/coupe_informatique.jpg" alt="Coupe département informatique" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
-                                <p style="font-size: 0.8rem; text-align: center; margin-top: 5px; color: #2E7D32;">Coupe Informatique</p>
+                                <img src="static/images/coupe_informatique.jpg" alt="Coupe département informatique">
+                                <p data-translate="timeline.university.image2">Coupe Informatique</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
             <!-- Situation Actuelle -->
-            <div class="period-block">
+            <div class="period-block fade-in-up">
                 <div class="period-marker">
                     <i class="fas fa-star"></i>
                 </div>
                 <div class="period-content">
-                    <div class="period-year">2024 - Présent</div>
-                    <h3 class="period-title">Joueur Confirmé</h3>
-                    <p class="period-description">
-                        Évolution au poste de milieu de terrain récupérateur droit. 
+                    <div class="period-year" data-translate="timeline.current.year">2024 - Présent</div>
+                    <h3 class="period-title" data-translate="timeline.current.title">Joueur Confirmé</h3>
+                    <p class="period-description" data-translate="timeline.current.description">
+                        Évolution au poste de milieu de terrain récupérateur droit.
                         Rôle clé dans l'équipe avec des responsabilités tactiques importantes.
                     </p>
                     <div class="achievements-list">
-                        <h4>Spécialisations actuelles :</h4>
+                        <h4 data-translate="timeline.current.achievements">Spécialisations actuelles :</h4>
                         <ul>
-                            <li>Milieu récupérateur droit</li>
-                            <li>Vision du jeu développée</li>
-                            <li>Leadership sur le terrain</li>
-                            <li>Polyvalence tactique</li>
+                            <li data-translate="timeline.current.achievement1">Milieu récupérateur droit</li>
+                            <li data-translate="timeline.current.achievement2">Vision du jeu développée</li>
+                            <li data-translate="timeline.current.achievement3">Leadership sur le terrain</li>
+                            <li data-translate="timeline.current.achievement4">Polyvalence tactique</li>
                         </ul>
                     </div>
                 </div>
@@ -248,46 +685,43 @@
     <!-- Position Actuelle -->
     <section class="current-status">
         <div class="status-content">
-            <div class="current-position">
+            <div class="current-position fade-in-up">
                 <div class="position-icon">⚽</div>
-                <h2 class="position-title">Milieu de Terrain Récupérateur Droit</h2>
-                <p class="position-subtitle">Spécialiste de la récupération et de la transition offensive</p>
-                
-                <!-- Images position actuelle -->
-                <div class="current-position-gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 30px;">
+                <h2 class="position-title" data-translate="current.position.title">Milieu de Terrain Récupérateur Droit</h2>
+                <p class="position-subtitle" data-translate="current.position.subtitle">Spécialiste de la récupération et de la transition offensive</p>
+                <div class="current-position-gallery">
                     <div class="position-image">
-                        <img src="static/images/paul_milieu_recuperateur.jpg" alt="Paul en position de récupérateur" style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px;">
-                        <p style="text-align: center; margin-top: 10px; font-size: 0.9rem;">En position défensive</p>
+                        <img src="static/images/paul_milieu_recuperateur.jpg" alt="Paul en position de récupérateur">
+                        <p data-translate="current.position.image1">En position défensive</p>
                     </div>
                     <div class="position-image">
-                        <img src="static/images/paul_transition_offensive.jpg" alt="Paul en transition offensive" style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px;">
-                        <p style="text-align: center; margin-top: 10px; font-size: 0.9rem;">Transition offensive</p>
+                        <img src="static/images/paul_transition_offensive.jpg" alt="Paul en transition offensive">
+                        <p data-translate="current.position.image2">Transition offensive</p>
                     </div>
                     <div class="position-image">
-                        <img src="static/images/paul_leadership_terrain.jpg" alt="Paul leader sur le terrain" style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px;">
-                        <p style="text-align: center; margin-top: 10px; font-size: 0.9rem;">Leadership</p>
+                        <img src="static/images/paul_leadership_terrain.jpg" alt="Paul leader sur le terrain">
+                        <p data-translate="current.position.image3">Leadership</p>
                     </div>
                 </div>
             </div>
-
-            <div class="social-impact">
-                <h3><i class="fas fa-users"></i> Impact Social du Football</h3>
+            <div class="social-impact fade-in-up">
+                <h3><i class="fas fa-users"></i> <span data-translate="current.social.title">Impact Social du Football</span></h3>
                 <div class="impact-points">
                     <div class="impact-point">
-                        <h4><i class="fas fa-handshake"></i> Intégration Sociale</h4>
-                        <p>Le football me permet d'intégrer facilement de nouveaux groupes et de créer des liens sociaux durables.</p>
+                        <h4><i class="fas fa-handshake"></i> <span data-translate="current.social.integration.title">Intégration Sociale</span></h4>
+                        <p data-translate="current.social.integration.text">Le football me permet d'intégrer facilement de nouveaux groupes et de créer des liens sociaux durables.</p>
                     </div>
                     <div class="impact-point">
-                        <h4><i class="fas fa-heart"></i> Amitié & Réseau</h4>
-                        <p>La plupart de mes amis proches ont été rencontrés grâce au football, créant un réseau social solide.</p>
+                        <h4><i class="fas fa-heart"></i> <span data-translate="current.social.friendship.title">Amitié & Réseau</span></h4>
+                        <p data-translate="current.social.friendship.text">La plupart de mes amis proches ont été rencontrés grâce au football, créant un réseau social solide.</p>
                     </div>
                     <div class="impact-point">
-                        <h4><i class="fas fa-users-cog"></i> Travail d'Équipe</h4>
-                        <p>Développement de compétences en leadership et collaboration à travers l'expérience collective du sport.</p>
+                        <h4><i class="fas fa-users-cog"></i> <span data-translate="current.social.teamwork.title">Travail d'Équipe</span></h4>
+                        <p data-translate="current.social.teamwork.text">Développement de compétences en leadership et collaboration à travers l'expérience collective du sport.</p>
                     </div>
                     <div class="impact-point">
-                        <h4><i class="fas fa-trophy"></i> Esprit de Compétition</h4>
-                        <p>Cultivation de la persévérance et de l'excellence à travers les défis sportifs.</p>
+                        <h4><i class="fas fa-trophy"></i> <span data-translate="current.social.competition.title">Esprit de Compétition</span></h4>
+                        <p data-translate="current.social.competition.text">Cultivation de la persévérance et de l'excellence à travers les défis sportifs.</p>
                     </div>
                 </div>
             </div>
@@ -298,73 +732,64 @@
     <section class="business-section">
         <div class="business-content">
             <div class="business-header">
-                <h2><i class="fas fa-business-time"></i> Football & Entrepreneuriat</h2>
-                <p>Transformer ma passion en opportunités d'affaires</p>
+                <h2><i class="fas fa-business-time"></i> <span data-translate="business.title">Football & Entrepreneuriat</span></h2>
+                <p data-translate="business.subtitle">Transformer ma passion en opportunités d'affaires</p>
             </div>
-
             <div class="services-grid">
-                <div class="service-card">
+                <div class="service-card fade-in-up">
                     <div class="service-icon">🎨</div>
-                    <h3 class="service-title">Design & Sérigraphie</h3>
-                    <p class="service-description">
-                        Création de designs personnalisés pour maillots, logos d'équipes et supports visuels. 
+                    <h3 class="service-title" data-translate="business.service1.title">Design & Sérigraphie</h3>
+                    <p class="service-description" data-translate="business.service1.text">
+                        Création de designs personnalisés pour maillots, logos d'équipes et supports visuels.
                         Services de sérigraphie pour personnaliser les équipements sportifs.
                     </p>
-                    <!-- Images exemples sérigraphie -->
-                    <div class="service-gallery" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px;">
-                        <img src="static/images/serigraphie_maillots.jpg" alt="Exemple sérigraphie maillots" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px;">
-                        <img src="static/images/design_logos_equipes.jpg" alt="Design logos équipes" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px;">
+                    <div class="service-gallery">
+                        <img src="static/images/serigraphie_maillots.jpg" alt="Exemple sérigraphie maillots">
+                        <img src="static/images/design_logos_equipes.jpg" alt="Design logos équipes">
                     </div>
                 </div>
-
-                <div class="service-card">
+                <div class="service-card fade-in-up">
                     <div class="service-icon">👕</div>
-                    <h3 class="service-title">Personnalisation Maillots</h3>
-                    <p class="service-description">
-                        Personnalisation complète de maillots d'équipe : noms, numéros, logos. 
+                    <h3 class="service-title" data-translate="business.service2.title">Personnalisation Maillots</h3>
+                    <p class="service-description" data-translate="business.service2.text">
+                        Personnalisation complète de maillots d'équipe : noms, numéros, logos.
                         Service adapté aux équipes amateurs et semi-professionnelles.
                     </p>
-                    <!-- Images personnalisation -->
-                    <div class="service-gallery" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px;">
-                        <img src="static/images/maillots_personnalises.jpg" alt="Maillots personnalisés" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px;">
-                        <img src="static/images/numerotage_maillots.jpg" alt="Numérotage maillots" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px;">
+                    <div class="service-gallery">
+                        <img src="static/images/maillots_personnalises.jpg" alt="Maillots personnalisés">
+                        <img src="static/images/numerotage_maillots.jpg" alt="Numérotage maillots">
                     </div>
                 </div>
-
-                <div class="service-card">
+                <div class="service-card fade-in-up">
                     <div class="service-icon">⚽</div>
-                    <h3 class="service-title">Équipements Sportifs</h3>
-                    <p class="service-description">
-                        Vente d'équipements de football sous forme de commission. 
+                    <h3 class="service-title" data-translate="business.service3.title">Équipements Sportifs</h3>
+                    <p class="service-description" data-translate="business.service3.text">
+                        Vente d'équipements de football sous forme de commission.
                         Conseils personnalisés pour le choix du matériel adapté.
                     </p>
-                    <!-- Images équipements -->
-                    <div class="service-gallery" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px;">
-                        <img src="static/images/equipements_football.jpg" alt="Équipements football" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px;">
-                        <img src="static/images/materiel_entrainement.jpg" alt="Matériel d'entraînement" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px;">
+                    <div class="service-gallery">
+                        <img src="static/images/equipements_football.jpg" alt="Équipements football">
+                        <img src="static/images/materiel_entrainement.jpg" alt="Matériel d'entraînement">
                     </div>
                 </div>
-
-                <div class="service-card">
+                <div class="service-card fade-in-up">
                     <div class="service-icon">📱</div>
-                    <h3 class="service-title">Animation & Communication</h3>
-                    <p class="service-description">
-                        Création d'affiches de matchs avec Canva, animation d'événements sportifs 
+                    <h3 class="service-title" data-translate="business.service4.title">Animation & Communication</h3>
+                    <p class="service-description" data-translate="business.service4.text">
+                        Création d'affiches de matchs avec Canva, animation d'événements sportifs
                         et gestion de la communication digitale pour les équipes. Captation vidéo des matchs.
                     </p>
-                    <!-- Images communication -->
-                    <div class="service-gallery" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px;">
-                        <img src="static/images/affiches_matchs_canva.jpg" alt="Affiches matchs Canva" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px;">
-                        <img src="static/images/captation_video_matchs.jpg" alt="Captation vidéo matchs" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px;">
+                    <div class="service-gallery">
+                        <img src="static/images/affiches_matchs_canva.jpg" alt="Affiches matchs Canva">
+                        <img src="static/images/captation_video_matchs.jpg" alt="Captation vidéo matchs">
                     </div>
                 </div>
             </div>
-
-            <div style="text-align: center; margin-top: 40px; padding: 30px; background: rgba(255,255,255,0.1); border-radius: 15px;">
-                <h3><i class="fas fa-info-circle"></i> Approche Flexible</h3>
-                <p style="font-size: 1.1rem; line-height: 1.6;">
-                    Bien que je n'aie pas encore de formation certifiée, je propose mes services 
-                    avec flexibilité et adaptation aux besoins spécifiques de chaque client. 
+            <div class="flexible-approach fade-in-up" style="text-align: center; margin-top: 40px; padding: 30px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                <h3><i class="fas fa-info-circle"></i> <span data-translate="business.flexible.title">Approche Flexible</span></h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;" data-translate="business.flexible.text">
+                    Bien que je n'aie pas encore de formation certifiée, je propose mes services
+                    avec flexibilité et adaptation aux besoins spécifiques de chaque client.
                     Mon expérience pratique et ma passion compensent les formations formelles.
                 </p>
             </div>
@@ -375,64 +800,60 @@
     <section class="app-showcase">
         <div class="app-content">
             <div class="app-icon">📱</div>
-            <h2 class="app-title">Application de Gestion de Compétitions Football</h2>
-            <p class="app-description">
-                J'ai développé une application web permettant d'administrer des compétitions de football 
-                dans les lycées et collèges. Cette solution s'adapte aux besoins spécifiques 
+            <h2 class="app-title" data-translate="app.title">Application de Gestion de Compétitions Football</h2>
+            <p class="app-description" data-translate="app.description">
+                J'ai développé une application web permettant d'administrer des compétitions de football
+                dans les lycées et collèges. Cette solution s'adapte aux besoins spécifiques
                 de chaque établissement et peut gérer de grandes compétitions.
             </p>
-
-            <!-- Screenshots de l'application -->
-            <div class="app-screenshots" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 40px 0;">
-                <div class="screenshot-card" style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px; backdrop-filter: blur(10px);">
-                    <img src="static/images/app_football_dashboard.jpg" alt="Dashboard application football" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;">
-                    <h4 style="color: white; margin-bottom: 10px;"><i class="fas fa-tachometer-alt"></i> Dashboard Principal</h4>
-                    <p style="color: rgba(255,255,255,0.9); font-size: 0.9rem;">Vue d'ensemble des compétitions en cours</p>
+                            </div>
+                <div class="screenshot-card">
+                    <img src="static/images/app_football_dashboard.jpg" alt="Dashboard application football">
+                    <h4 style="color: white; margin-bottom: 10px;"><i class="fas fa-tachometer-alt"></i> <span data-translate="app.screenshot1.title">Dashboard Principal</span></h4>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 0.9rem;" data-translate="app.screenshot1.text">Vue d'ensemble des compétitions en cours</p>
                 </div>
-                <div class="screenshot-card" style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px; backdrop-filter: blur(10px);">
-                    <img src="static/images/app_football_calendrier.jpg" alt="Calendrier des matchs" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;">
-                    <h4 style="color: white; margin-bottom: 10px;"><i class="fas fa-calendar-alt"></i> Calendrier des Matchs</h4>
-                    <p style="color: rgba(255,255,255,0.9); font-size: 0.9rem;">Planification et suivi des rencontres</p>
+                <div class="screenshot-card">
+                    <img src="static/images/app_football_calendrier.jpg" alt="Calendrier des matchs">
+                    <h4 style="color: white; margin-bottom: 10px;"><i class="fas fa-calendar-alt"></i> <span data-translate="app.screenshot2.title">Calendrier des Matchs</span></h4>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 0.9rem;" data-translate="app.screenshot2.text">Planification et suivi des rencontres</p>
                 </div>
-                <div class="screenshot-card" style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px; backdrop-filter: blur(10px);">
-                    <img src="static/images/app_football_resultats.jpg" alt="Gestion des résultats" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;">
-                    <h4 style="color: white; margin-bottom: 10px;"><i class="fas fa-trophy"></i> Résultats & Classements</h4>
-                    <p style="color: rgba(255,255,255,0.9); font-size: 0.9rem;">Saisie des scores et classements automatiques</p>
+                <div class="screenshot-card">
+                    <img src="static/images/app_football_resultats.jpg" alt="Gestion des résultats">
+                    <h4 style="color: white; margin-bottom: 10px;"><i class="fas fa-trophy"></i> <span data-translate="app.screenshot3.title">Résultats & Classements</span></h4>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 0.9rem;" data-translate="app.screenshot3.text">Saisie des scores et classements automatiques</p>
                 </div>
             </div>
-
             <div class="app-features">
                 <div class="app-feature">
-                    <h4><i class="fas fa-calendar"></i> Gestion des Matchs</h4>
-                    <p>Planification et organisation des calendriers de compétition</p>
+                    <h4><i class="fas fa-calendar"></i> <span data-translate="app.feature1.title">Gestion des Matchs</span></h4>
+                    <p data-translate="app.feature1.text">Planification et organisation des calendriers de compétition</p>
                 </div>
                 <div class="app-feature">
-                    <h4><i class="fas fa-users"></i> Équipes & Joueurs</h4>
-                    <p>Base de données complète des équipes et joueurs participants</p>
+                    <h4><i class="fas fa-users"></i> <span data-translate="app.feature2.title">Équipes & Joueurs</span></h4>
+                    <p data-translate="app.feature2.text">Base de données complète des équipes et joueurs participants</p>
                 </div>
                 <div class="app-feature">
-                    <h4><i class="fas fa-chart-bar"></i> Statistiques</h4>
-                    <p>Suivi des performances et génération de rapports détaillés</p>
+                    <h4><i class="fas fa-chart-bar"></i> <span data-translate="app.feature3.title">Statistiques</span></h4>
+                    <p data-translate="app.feature3.text">Suivi des performances et génération de rapports détaillés</p>
                 </div>
                 <div class="app-feature">
-                    <h4><i class="fas fa-mobile-alt"></i> Interface Adaptative</h4>
-                    <p>Application responsive adaptée aux besoins de chaque établissement</p>
+                    <h4><i class="fas fa-mobile-alt"></i> <span data-translate="app.feature4.title">Interface Adaptative</span></h4>
+                    <p data-translate="app.feature4.text">Application responsive adaptée aux besoins de chaque établissement</p>
                 </div>
                 <div class="app-feature">
-                    <h4><i class="fas fa-stadium"></i> Grandes Compétitions</h4>
-                    <p>Capable de gérer des tournois inter-lycées et compétitions d'envergure</p>
+                    <h4><i class="fas fa-stadium"></i> <span data-translate="app.feature5.title">Grandes Compétitions</span></h4>
+                    <p data-translate="app.feature5.text">Capable de gérer des tournois inter-lycées et compétitions d'envergure</p>
                 </div>
                 <div class="app-feature">
-                    <h4><i class="fas fa-cogs"></i> Personnalisation</h4>
-                    <p>Adaptation complète selon les règles de chaque compétition</p>
+                    <h4><i class="fas fa-cogs"></i> <span data-translate="app.feature6.title">Personnalisation</span></h4>
+                    <p data-translate="app.feature6.text">Adaptation complète selon les règles de chaque compétition</p>
                 </div>
             </div>
-
-            <div style="margin-top: 40px; padding: 30px; background: rgba(255,255,255,0.1); border-radius: 15px;">
-                <h3><i class="fas fa-rocket"></i> Innovation & Flexibilité</h3>
-                <p style="font-size: 1.1rem;">
-                    L'application est entièrement personnalisable selon les besoins spécifiques 
-                    de chaque établissement. Interface intuitive, fonctionnalités modulaires et 
+            <div class="innovation-section" style="margin-top: 40px; padding: 30px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                <h3><i class="fas fa-rocket"></i> <span data-translate="app.innovation.title">Innovation & Flexibilité</span></h3>
+                <p style="font-size: 1.1rem;" data-translate="app.innovation.text">
+                    L'application est entièrement personnalisable selon les besoins spécifiques
+                    de chaque établissement. Interface intuitive, fonctionnalités modulaires et
                     capacité à s'adapter aux différents formats de compétition.
                 </p>
             </div>
@@ -440,39 +861,545 @@
     </section>
 
     <!-- Contact Section -->
-    <section style="background: #f8f9fa; padding: 60px 20px;">
-        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+    <section class="contact-section">
+        <div style="max-width: 800px; margin: 0 auto;">
             <h2 style="color: #2E7D32; margin-bottom: 30px;">
-                <i class="fas fa-handshake"></i> Collaborons Ensemble
+                <i class="fas fa-handshake"></i> <span data-translate="contact.title">Collaborons Ensemble</span>
             </h2>
-            <p style="font-size: 1.2rem; margin-bottom: 40px; color: #666;">
-                Intéressé par mes services sportifs ou souhaitez organiser une compétition ? 
+            <p style="font-size: 1.2rem; margin-bottom: 40px; color: #666;" data-translate="contact.subtitle">
+                Intéressé par mes services sportifs ou souhaitez organiser une compétition ?
                 Contactez-moi pour discuter de votre projet.
             </p>
-            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-                <a href="https://wa.me/237673485193?text=Bonjour%20Paul,%20je%20suis%20intéressé%20par%20vos%20services%20sportifs" 
-                   style="background: #25D366; color: white; padding: 15px 30px; border-radius: 25px; text-decoration: none; font-weight: bold;">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
+            <div class="contact-buttons">
+                <a href="https://wa.me/237673485193?text=Bonjour%20Paul,%20je%20suis%20intéressé%20par%20vos%20services%20sportifs"
+                   class="contact-button whatsapp">
+                    <i class="fab fa-whatsapp"></i> <span data-translate="contact.whatsapp">WhatsApp</span>
                 </a>
-                <a href="mailto:paolocisse6@gmail.com?subject=Services%20Sportifs" 
-                   style="background: #4285F4; color: white; padding: 15px 30px; border-radius: 25px; text-decoration: none; font-weight: bold;">
-                    <i class="fas fa-envelope"></i> Email
+                <a href="mailto:paolocisse6@gmail.com?subject=Services%20Sportifs"
+                   class="contact-button email">
+                    <i class="fas fa-envelope"></i> <span data-translate="contact.email">Email</span>
                 </a>
-                <a href="contact.html" 
-                   style="background: #2E7D32; color: white; padding: 15px 30px; border-radius: 25px; text-decoration: none; font-weight: bold;">
-                    <i class="fas fa-paper-plane"></i> Formulaire
+                <a href="contact.html"
+                   class="contact-button form">
+                    <i class="fas fa-paper-plane"></i> <span data-translate="contact.form">Formulaire</span>
                 </a>
             </div>
         </div>
     </section>
 
+    <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <p>&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
-            <p>Développé avec passion ❤️ et esprit sportif ⚽</p>
+            <p data-translate="footer.copyright">&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
+            <p>❤️ <span data-translate="footer.developed">Développé avec passion</span> ⚽</p>
         </div>
     </footer>
 
+    <!-- Scripts -->
+    <script src="static/translator.js"></script>
+    <script>
+        // Traductions spécifiques à la page
+        const sportTranslations = {
+            fr: {
+                "title": "Sport - Paul Basthylle Massé Portfolio",
+                "logo": "PBM Portfolio",
+                "nav.home": "Accueil", "nav.electronics": "Électronique", "nav.license": "Permis", "nav.education": "Cursus",
+                "nav.skills": "Compétences", "nav.sports": "Sport", "nav.languages": "Langues", "nav.analytics": "Analytics",
+                "nav.projects": "Projets", "nav.contact": "Contact", "nav.hobbies": "Loisirs", "nav.about": "À Propos",
+                "hero.title": "Ma Passion Football",
+                "hero.subtitle": "8 années d'expérience • Milieu récupérateur droit • Entrepreneur sportif",
+                "hero.position": "Milieu de terrain récupérateur droit",
+                "hero.image1": "En action sur le terrain",
+                "hero.image2": "Ma référence",
+                "hero.image3": "Avec l'équipe",
+                "hero.image4": "Compétition FENASCO",
+                "timeline.title": "Mon Parcours Footballistique",
+                "timeline.subtitle": "De mes premiers pas sur le terrain aux compétitions universitaires",
+                "timeline.start.year": "2016 - 4ème",
+                "timeline.start.title": "Premiers Pas",
+                "timeline.start.description": "Découverte du football en classe de 4ème. Premières expériences sur le terrain, apprentissage des bases et développement de la passion pour ce sport.",
+                "timeline.start.achievements": "Apprentissages clés :",
+                "timeline.start.achievement1": "Initiation aux techniques de base",
+                "timeline.start.achievement2": "Découverte de l'esprit d'équipe",
+                "timeline.start.achievement3": "Premières tactiques de jeu",
+                "timeline.academy.year": "2017 - 3ème & Seconde",
+                "timeline.academy.title": "Formation en Académie",
+                "timeline.academy.description": "Poursuite du football en 3ème puis intégration dans une académie de football durant la classe de seconde pour une formation plus structurée.",
+                "timeline.academy.achievements": "Développements :",
+                "timeline.academy.achievement1": "Formation technique approfondie",
+                "timeline.academy.achievement2": "Entraînements réguliers en académie",
+                "timeline.academy.achievement3": "Amélioration des performances physiques",
+                "timeline.fenasco.year": "2017-2020 - Lycée",
+                "timeline.fenasco.title": "Compétitions FENASCO",
+                "timeline.fenasco.description": "Participation aux prestigieux jeux FENASCO (Fédération Nationale du Sport Scolaire du Cameroun) catégorie A à Eséka, représentant mon lycée en première et terminale.",
+                "timeline.fenasco.achievements": "Compétitions :",
+                "timeline.fenasco.achievement1": "FENASCO catégorie A - Eséka (1ère année)",
+                "timeline.fenasco.achievement2": "FENASCO catégorie A - Eséka (Terminale)",
+                "timeline.fenasco.achievement3": "Championnats inter-villages",
+                "timeline.fenasco.achievement4": "Compétitions inter-lycées locales",
+                "timeline.fenasco.image1": "FENASCO 1ère",
+                "timeline.fenasco.image2": "FENASCO Terminale",
+                "timeline.fenasco.image3": "Inter-villages",
+                "timeline.injury.year": "2020-2021 - Transition",
+                "timeline.injury.title": "Blessure et Récupération",
+                "timeline.injury.description": "En sortant de la terminale, blessure aux pieds qui a nécessité une pause. Période de récupération durant la première année universitaire.",
+                "timeline.injury.achievements": "Défis surmontés :",
+                "timeline.injury.achievement1": "Gestion de la blessure",
+                "timeline.injury.achievement2": "Rééducation physique",
+                "timeline.injury.achievement3": "Maintien de la motivation",
+                "timeline.university.year": "2021-2024 - Université",
+                "timeline.university.title": "Football Universitaire",
+                "timeline.university.description": "Retour progressif au football. Participation active aux compétitions universitaires en 2ème année avec les interclasses et la coupe du département informatique.",
+                "timeline.university.achievements": "Compétitions universitaires :",
+                "timeline.university.achievement1": "Interclasses - Université de Yaoundé 1",
+                "timeline.university.achievement2": "Coupe du département informatique",
+                "timeline.university.achievement3": "Championnats au village (continuation)",
+                "timeline.university.achievement4": "Matchs amicaux réguliers",
+                "timeline.university.image1": "Interclasses UY1",
+                "timeline.university.image2": "Coupe Informatique",
+                "timeline.current.year": "2024 - Présent",
+                "timeline.current.title": "Joueur Confirmé",
+                "timeline.current.description": "Évolution au poste de milieu de terrain récupérateur droit. Rôle clé dans l'équipe avec des responsabilités tactiques importantes.",
+                "timeline.current.achievements": "Spécialisations actuelles :",
+                "timeline.current.achievement1": "Milieu récupérateur droit",
+                "timeline.current.achievement2": "Vision du jeu développée",
+                "timeline.current.achievement3": "Leadership sur le terrain",
+                "timeline.current.achievement4": "Polyvalence tactique",
+                "current.position.title": "Milieu de Terrain Récupérateur Droit",
+                "current.position.subtitle": "Spécialiste de la récupération et de la transition offensive",
+                "current.position.image1": "En position défensive",
+                "current.position.image2": "Transition offensive",
+                "current.position.image3": "Leadership",
+                "current.social.title": "Impact Social du Football",
+                "current.social.integration.title": "Intégration Sociale",
+                "current.social.integration.text": "Le football me permet d'intégrer facilement de nouveaux groupes et de créer des liens sociaux durables.",
+                "current.social.friendship.title": "Amitié & Réseau",
+                "current.social.friendship.text": "La plupart de mes amis proches ont été rencontrés grâce au football, créant un réseau social solide.",
+                "current.social.teamwork.title": "Travail d'Équipe",
+                "current.social.teamwork.text": "Développement de compétences en leadership et collaboration à travers l'expérience collective du sport.",
+                "current.social.competition.title": "Esprit de Compétition",
+                "current.social.competition.text": "Cultivation de la persévérance et de l'excellence à travers les défis sportifs.",
+                "business.title": "Football & Entrepreneuriat",
+                "business.subtitle": "Transformer ma passion en opportunités d'affaires",
+                "business.service1.title": "Design & Sérigraphie",
+                "business.service1.text": "Création de designs personnalisés pour maillots, logos d'équipes et supports visuels. Services de sérigraphie pour personnaliser les équipements sportifs.",
+                "business.service2.title": "Personnalisation Maillots",
+                "business.service2.text": "Personnalisation complète de maillots d'équipe : noms, numéros, logos. Service adapté aux équipes amateurs et semi-professionnelles.",
+                "business.service3.title": "Équipements Sportifs",
+                "business.service3.text": "Vente d'équipements de football sous forme de commission. Conseils personnalisés pour le choix du matériel adapté.",
+                "business.service4.title": "Animation & Communication",
+                "business.service4.text": "Création d'affiches de matchs avec Canva, animation d'événements sportifs et gestion de la communication digitale pour les équipes. Captation vidéo des matchs.",
+                "business.flexible.title": "Approche Flexible",
+                "business.flexible.text": "Bien que je n'aie pas encore de formation certifiée, je propose mes services avec flexibilité et adaptation aux besoins spécifiques de chaque client. Mon expérience pratique et ma passion compensent les formations formelles.",
+                "app.title": "Application de Gestion de Compétitions Football",
+                "app.description": "J'ai développé une application web permettant d'administrer des compétitions de football dans les lycées et collèges. Cette solution s'adapte aux besoins spécifiques de chaque établissement et peut gérer de grandes compétitions.",
+                "app.screenshot1.title": "Dashboard Principal",
+                "app.screenshot1.text": "Vue d'ensemble des compétitions en cours",
+                "app.screenshot2.title": "Calendrier des Matchs",
+                "app.screenshot2.text": "Planification et suivi des rencontres",
+                "app.screenshot3.title": "Résultats & Classements",
+                "app.screenshot3.text": "Saisie des scores et classements automatiques",
+                "app.feature1.title": "Gestion des Matchs",
+                "app.feature1.text": "Planification et organisation des calendriers de compétition",
+                "app.feature2.title": "Équipes & Joueurs",
+                "app.feature2.text": "Base de données complète des équipes et joueurs participants",
+                "app.feature3.title": "Statistiques",
+                "app.feature3.text": "Suivi des performances et génération de rapports détaillés",
+                "app.feature4.title": "Interface Adaptative",
+                "app.feature4.text": "Application responsive adaptée aux besoins de chaque établissement",
+                "app.feature5.title": "Grandes Compétitions",
+                "app.feature5.text": "Capable de gérer des tournois inter-lycées et compétitions d'envergure",
+                "app.feature6.title": "Personnalisation",
+                "app.feature6.text": "Adaptation complète selon les règles de chaque compétition",
+                "app.innovation.title": "Innovation & Flexibilité",
+                "app.innovation.text": "L'application est entièrement personnalisable selon les besoins spécifiques de chaque établissement. Interface intuitive, fonctionnalités modulaires et capacité à s'adapter aux différents formats de compétition.",
+                "contact.title": "Collaborons Ensemble",
+                "contact.subtitle": "Intéressé par mes services sportifs ou souhaitez organiser une compétition ? Contactez-moi pour discuter de votre projet.",
+                "contact.whatsapp": "WhatsApp",
+                "contact.email": "Email",
+                "contact.form": "Formulaire",
+                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.",
+                "footer.developed": "Développé avec passion"
+            },
+            en: {
+                "title": "Sports - Paul Basthylle Massé Portfolio",
+                "logo": "PBM Portfolio",
+                "nav.home": "Home", "nav.electronics": "Electronics", "nav.license": "License", "nav.education": "Education",
+                "nav.skills": "Skills", "nav.sports": "Sports", "nav.languages": "Languages", "nav.analytics": "Analytics",
+                "nav.projects": "Projects", "nav.contact": "Contact", "nav.hobbies": "Hobbies", "nav.about": "About",
+                "hero.title": "My Football Passion",
+                "hero.subtitle": "8 years of experience • Right defensive midfielder • Sports entrepreneur",
+                "hero.position": "Right defensive midfielder",
+                "hero.image1": "In action on the field",
+                "hero.image2": "My reference",
+                "hero.image3": "With the team",
+                "hero.image4": "FENASCO Competition",
+                "timeline.title": "My Football Journey",
+                "timeline.subtitle": "From my first steps on the field to university competitions",
+                "timeline.start.year": "2016 - 8th Grade",
+                "timeline.start.title": "First Steps",
+                "timeline.start.description": "Discovery of football in 8th grade. First experiences on the field, learning the basics and developing a passion for this sport.",
+                "timeline.start.achievements": "Key learnings:",
+                "timeline.start.achievement1": "Introduction to basic techniques",
+                "timeline.start.achievement2": "Discovery of team spirit",
+                "timeline.start.achievement3": "First game tactics",
+                "timeline.academy.year": "2017 - 9th Grade & 10th Grade",
+                "timeline.academy.title": "Academy Training",
+                "timeline.academy.description": "Continued football in 9th grade then joined a football academy during 10th grade for more structured training.",
+                "timeline.academy.achievements": "Developments:",
+                "timeline.academy.achievement1": "In-depth technical training",
+                "timeline.academy.achievement2": "Regular training in academy",
+                "timeline.academy.achievement3": "Improvement of physical performance",
+                "timeline.fenasco.year": "2017-2020 - High School",
+                "timeline.fenasco.title": "FENASCO Competitions",
+                "timeline.fenasco.description": "Participation in the prestigious FENASCO games (National Federation of School Sports of Cameroon) category A in Eséka, representing my high school in 11th and 12th grade.",
+                "timeline.fenasco.achievements": "Competitions:",
+                "timeline.fenasco.achievement1": "FENASCO category A - Eséka (11th grade)",
+                "timeline.fenasco.achievement2": "FENASCO category A - Eséka (12th grade)",
+                "timeline.fenasco.achievement3": "Inter-village championships",
+                "timeline.fenasco.achievement4": "Local inter-school competitions",
+                "timeline.fenasco.image1": "FENASCO 11th",
+                "timeline.fenasco.image2": "FENASCO 12th",
+                "timeline.fenasco.image3": "Inter-villages",
+                "timeline.injury.year": "2020-2021 - Transition",
+                "timeline.injury.title": "Injury and Recovery",
+                "timeline.injury.description": "After high school, foot injury that required a break. Recovery period during the first year of university.",
+                "timeline.injury.achievements": "Challenges overcome:",
+                "timeline.injury.achievement1": "Injury management",
+                "timeline.injury.achievement2": "Physical rehabilitation",
+                "timeline.injury.achievement3": "Maintaining motivation",
+                "timeline.university.year": "2021-2024 - University",
+                "timeline.university.title": "University Football",
+                "timeline.university.description": "Gradual return to football. Active participation in university competitions in the 2nd year with inter-classes and the computer science department cup.",
+                "timeline.university.achievements": "University competitions:",
+                "timeline.university.achievement1": "Inter-classes - University of Yaoundé 1",
+                "timeline.university.achievement2": "Computer science department cup",
+                "timeline.university.achievement3": "Village championships (continuation)",
+                "timeline.university.achievement4": "Regular friendly matches",
+                "timeline.university.image1": "Inter-classes UY1",
+                "timeline.university.image2": "Computer Cup",
+                "timeline.current.year": "2024 - Present",
+                "timeline.current.title": "Confirmed Player",
+                "timeline.current.description": "Evolution to the position of right defensive midfielder. Key role in the team with important tactical responsibilities.",
+                "timeline.current.achievements": "Current specializations:",
+                "timeline.current.achievement1": "Right defensive midfielder",
+                "timeline.current.achievement2": "Developed game vision",
+                "timeline.current.achievement3": "Leadership on the field",
+                "timeline.current.achievement4": "Tactical versatility",
+                "current.position.title": "Right Defensive Midfielder",
+                "current.position.subtitle": "Specialist in recovery and offensive transition",
+                "current.position.image1": "In defensive position",
+                "current.position.image2": "Offensive transition",
+                "current.position.image3": "Leadership",
+                "current.social.title": "Social Impact of Football",
+                "current.social.integration.title": "Social Integration",
+                "current.social.integration.text": "Football allows me to easily integrate into new groups and create lasting social bonds.",
+                "current.social.friendship.title": "Friendship & Network",
+                "current.social.friendship.text": "Most of my close friends were met through football, creating a strong social network.",
+                "current.social.teamwork.title": "Teamwork",
+                "current.social.teamwork.text": "Development of leadership and collaboration skills through the collective experience of sport.",
+                "current.social.competition.title": "Competitive Spirit",
+                "current.social.competition.text": "Cultivating perseverance and excellence through sports challenges.",
+                "business.title": "Football & Entrepreneurship",
+                "business.subtitle": "Turning my passion into business opportunities",
+                "business.service1.title": "Design & Screen Printing",
+                "business.service1.text": "Creation of custom designs for jerseys, team logos and visual supports. Screen printing services to customize sports equipment.",
+                "business.service2.title": "Jersey Customization",
+                "business.service2.text": "Complete customization of team jerseys: names, numbers, logos. Service adapted to amateur and semi-professional teams.",
+                "business.service3.title": "Sports Equipment",
+                "business.service3.text": "Sale of football equipment on commission. Personalized advice for choosing suitable equipment.",
+                "business.service4.title": "Animation & Communication",
+                "business.service4.text": "Creation of match posters with Canva, animation of sports events and management of digital communication for teams. Video capture of matches.",
+                "business.flexible.title": "Flexible Approach",
+                "business.flexible.text": "Although I don't yet have certified training, I offer my services with flexibility and adaptation to the specific needs of each client. My practical experience and passion compensate for formal training.",
+                "app.title": "Football Competition Management Application",
+                "app.description": "I developed a web application to manage football competitions in high schools and colleges. This solution adapts to the specific needs of each institution and can manage large competitions.",
+                "app.screenshot1.title": "Main Dashboard",
+                "app.screenshot1.text": "Overview of ongoing competitions",
+                "app.screenshot2.title": "Match Schedule",
+                "app.screenshot2.text": "Planning and tracking of matches",
+                "app.screenshot3.title": "Results & Rankings",
+                "app.screenshot3.text": "Score entry and automatic rankings",
+                "app.feature1.title": "Match Management",
+                "app.feature1.text": "Planning and organization of competition schedules",
+                "app.feature2.title": "Teams & Players",
+                "app.feature2.text": "Complete database of participating teams and players",
+                "app.feature3.title": "Statistics",
+                "app.feature3.text": "Performance tracking and detailed report generation",
+                "app.feature4.title": "Adaptive Interface",
+                "app.feature4.text": "Responsive application adapted to the needs of each institution",
+                "app.feature5.title": "Large Competitions",
+                "app.feature5.text": "Able to manage inter-school tournaments and large-scale competitions",
+                "app.feature6.title": "Customization",
+                "app.feature6.text": "Complete adaptation according to the rules of each competition",
+                "app.innovation.title": "Innovation & Flexibility",
+                "app.innovation.text": "The application is fully customizable according to the specific needs of each institution. Intuitive interface, modular features and ability to adapt to different competition formats.",
+                "contact.title": "Let's Collaborate",
+                "contact.subtitle": "Interested in my sports services or want to organize a competition? Contact me to discuss your project.",
+                "contact.whatsapp": "WhatsApp",
+                "contact.email": "Email",
+                "contact.form": "Form",
+                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. All rights reserved.",
+                "footer.developed": "Developed with passion"
+            },
+            ru: {
+                "title": "Спорт - Портфолио Поля Бастиля Массе",
+                "logo": "PBM Портфолио",
+                "nav.home": "Главная", "nav.electronics": "Электроника", "nav.license": "Лицензия", "nav.education": "Образование",
+                "nav.skills": "Навыки", "nav.sports": "Спорт", "nav.languages": "Языки", "nav.analytics": "Аналитика",
+                "nav.projects": "Проекты", "nav.contact": "Контакты", "nav.hobbies": "Хобби", "nav.about": "Обо мне",
+                "hero.title": "Моя страсть к футболу",
+                "hero.subtitle": "8 лет опыта • Правый опорный полузащитник • Спортсмен-предприниматель",
+                "hero.position": "Правый опорный полузащитник",
+                "hero.image1": "В действии на поле",
+                "hero.image2": "Мой ориентир",
+                "hero.image3": "С командой",
+                "hero.image4": "Соревнования FENASCO",
+                "timeline.title": "Мой футбольный путь",
+                "timeline.subtitle": "От первых шагов на поле до университетских соревнований",
+                "timeline.start.year": "2016 - 8 класс",
+                "timeline.start.title": "Первые шаги",
+                "timeline.start.description": "Знакомство с футболом в 8 классе. Первые впечатления на поле, изучение основ и развитие страсти к этому виду спорта.",
+                "timeline.start.achievements": "Ключевые навыки:",
+                "timeline.start.achievement1": "Ознакомление с базовыми техниками",
+                "timeline.start.achievement2": "Открытие командного духа",
+                "timeline.start.achievement3": "Первые игровые тактики",
+                "timeline.academy.year": "2017 - 9 и 10 классы",
+                "timeline.academy.title": "Обучение в академии",
+                "timeline.academy.description": "Продолжение занятий футболом в 9 классе, затем поступление в футбольную академию в 10 классе для более структурированной подготовки.",
+                "timeline.academy.achievements": "Развитие:",
+                "timeline.academy.achievement1": "Углубленная техническая подготовка",
+                "timeline.academy.achievement2": "Регулярные тренировки в академии",
+                "timeline.academy.achievement3": "Улучшение физической формы",
+                "timeline.fenasco.year": "2017-2020 - Лицей",
+                "timeline.fenasco.title": "Соревнования FENASCO",
+                "timeline.fenasco.description": "Участие в престижных играх FENASCO (Национальная федерация школьного спорта Камеруна) категории А в Эсека, представляя мой лицей в 11 и 12 классах.",
+                "timeline.fenasco.achievements": "Соревнования:",
+                "timeline.fenasco.achievement1": "FENASCO категория А - Эсека (11 класс)",
+                "timeline.fenasco.achievement2": "FENASCO категория А - Эсека (12 класс)",
+                "timeline.fenasco.achievement3": "Междеревенские чемпионаты",
+                "timeline.fenasco.achievement4": "Межшкольные соревнования",
+                "timeline.fenasco.image1": "FENASCO 11 класс",
+                "timeline.fenasco.image2": "FENASCO 12 класс",
+                "timeline.fenasco.image3": "Между деревнями",
+                "timeline.injury.year": "2020-2021 - Переход",
+                "timeline.injury.title": "Травма и восстановление",
+                "timeline.injury.description": "После окончания школы травма стопы, потребовавшая перерыва. Период восстановления в течение первого курса университета.",
+                "timeline.injury.achievements": "Преодоленные вызовы:",
+                "timeline.injury.achievement1": "Управление травмой",
+                "timeline.injury.achievement2": "Физическая реабилитация",
+                "timeline.injury.achievement3": "Сохранение мотивации",
+                "timeline.university.year": "2021-2024 - Университет",
+                "timeline.university.title": "Университетский футбол",
+                "timeline.university.description": "Постепенное возвращение к футболу. Активное участие в университетских соревнованиях на втором курсе с межклассовыми турнирами и кубком факультета информатики.",
+                "timeline.university.achievements": "Университетские соревнования:",
+                "timeline.university.achievement1": "Межклассовые - Университет Яунде 1",
+                "timeline.university.achievement2": "Кубок факультета информатики",
+                "timeline.university.achievement3": "Чемпионаты в деревне (продолжение)",
+                "timeline.university.achievement4": "Регулярные товарищеские матчи",
+                "timeline.university.image1": "Межклассовые УЯ1",
+                "timeline.university.image2": "Кубок информатики",
+                "timeline.current.year": "2024 - Настоящее время",
+                "timeline.current.title": "Опытный игрок",
+                "timeline.current.description": "Эволюция на позиции правого опорного полузащитника. Ключевая роль в команде с важными тактическими обязанностями.",
+                "timeline.current.achievements": "Текущие специализации:",
+                "timeline.current.achievement1": "Правый опорный полузащитник",
+                "timeline.current.achievement2": "Развитое видение игры",
+                "timeline.current.achievement3": "Лидерство на поле",
+                "timeline.current.achievement4": "Тактическая универсальность",
+                "current.position.title": "Правый опорный полузащитник",
+                "current.position.subtitle": "Специалист по отбору и переходу в атаку",
+                "current.position.image1": "В оборонительной позиции",
+                "current.position.image2": "Переход в атаку",
+                "current.position.image3": "Лидерство",
+                "current.social.title": "Социальное влияние футбола",
+                "current.social.integration.title": "Социальная интеграция",
+                "current.social.integration.text": "Футбол позволяет мне легко интегрироваться в новые группы и создавать прочные социальные связи.",
+                "current.social.friendship.title": "Дружба и сеть",
+                "current.social.friendship.text": "Большинство моих близких друзей я встретил благодаря футболу, создав прочную социальную сеть.",
+                "current.social.teamwork.title": "Командная работа",
+                "current.social.teamwork.text": "Развитие навыков лидерства и сотрудничества через коллективный спортивный опыт.",
+                "current.social.competition.title": "Соревновательный дух",
+                "current.social.competition.text": "Выращивание настойчивости и стремления к совершенству через спортивные вызовы.",
+                "business.title": "Футбол и предпринимательство",
+                "business.subtitle": "Превращение моей страсти в бизнес-возможности",
+                "business.service1.title": "Дизайн и шелкография",
+                "business.service1.text": "Создание индивидуальных дизайнов для футболок, логотипов команд и визуальных материалов. Услуги шелкографии для персонализации спортивного оборудования.",
+                "business.service2.title": "Персонализация футболок",
+                "business.service2.text": "Полная персонализация командных футболок: имена, номера, логотипы. Услуга для любительских и полупрофессиональных команд.",
+                "business.service3.title": "Спортивное оборудование",
+                "business.service3.text": "Продажа футбольного оборудования на комиссионной основе. Персонализированные консультации по выбору подходящего оборудования.",
+                "business.service4.title": "Анимация и коммуникация",
+                "business.service4.text": "Создание афиш матчей с помощью Canva, организация спортивных мероприятий и управление цифровыми коммуникациями для команд. Видеосъемка матчей.",
+                "business.flexible.title": "Гибкий подход",
+                "business.flexible.text": "Хотя у меня еще нет сертифицированного обучения, я предлагаю свои услуги с гибкостью и адаптацией к конкретным потребностям каждого клиента. Мой практический опыт и страсть компенсируют отсутствие формального обучения.",
+                "app.title": "Приложение для управления футбольными соревнованиями",
+                "app.description": "Я разработал веб-приложение для управления футбольными соревнованиями в школах и колледжах. Это решение адаптируется к конкретным потребностям каждого учебного заведения и может управлять крупными соревнованиями.",
+                "app.screenshot1.title": "Главная панель",
+                "app.screenshot1.text": "Общий обзор текущих соревнований",
+                "app.screenshot2.title": "Календарь матчей",
+                "app.screenshot2.text": "Планирование и отслеживание матчей",
+                "app.screenshot3.title": "Результаты и рейтинги",
+                "app.screenshot3.text": "Ввод счетов и автоматическое ранжирование",
+                "app.feature1.title": "Управление матчами",
+                "app.feature1.text": "Планирование и организация расписаний соревнований",
+                "app.feature2.title": "Команды и игроки",
+                "app.feature2.text": "Полная база данных участвующих команд и игроков",
+                "app.feature3.title": "Статистика",
+                "app.feature3.text": "Отслеживание результатов и генерация детальных отчетов",
+                "app.feature4.title": "Адаптивный интерфейс",
+                "app.feature4.text": "Адаптивное приложение, соответствующее потребностям каждого учебного заведения",
+                "app.feature5.title": "Крупные соревнования",
+                "app.feature5.text": "Способность управлять межшкольными турнирами и крупномасштабными соревнованиями",
+                "app.feature6.title": "Персонализация",
+                "app.feature6.text": "Полная адаптация в соответствии с правилами каждого соревнования",
+                "app.innovation.title": "Инновации и гибкость",
+                "app.innovation.text": "Приложение полностью настраивается в соответствии с конкретными потребностями каждого учебного заведения. Интуитивно понятный интерфейс, модульные функции и способность адаптироваться к различным форматам соревнований.",
+                "contact.title": "Давайте сотрудничать",
+                "contact.subtitle": "Заинтересованы моими спортивными услугами или хотите организовать соревнование? Свяжитесь со мной, чтобы обсудить ваш проект.",
+                "contact.whatsapp": "WhatsApp",
+                "contact.email": "Электронная почта",
+                "contact.form": "Форма",
+                "footer.copyright": "© 2025 Поль Бастиль МАССЕ. Все права защищены.",
+                "footer.developed": "Разработано с страстью"
+            },
+            de: {
+                "title": "Sport - Paul Basthylle Massé Portfolio",
+                "logo": "PBM Portfolio",
+                "nav.home": "Startseite", "nav.electronics": "Elektronik", "nav.license": "Führerschein", "nav.education": "Werdegänge",
+                "nav.skills": "Fähigkeiten", "nav.sports": "Sport", "nav.languages": "Sprachen", "nav.analytics": "Analysen",
+                "nav.projects": "Projekte", "nav.contact": "Kontakt", "nav.hobbies": "Hobbys", "nav.about": "Über mich",
+                "hero.title": "Meine Fußballleidenschaft",
+                "hero.subtitle": "8 Jahre Erfahrung • Rechter defensiver Mittelfeldspieler • Sportunternehmer",
+                "hero.position": "Rechter defensiver Mittelfeldspieler",
+                "hero.image1": "In Aktion auf dem Feld",
+                "hero.image2": "Mein Vorbild",
+                "hero.image3": "Mit dem Team",
+                "hero.image4": "FENASCO-Wettbewerb",
+                "timeline.title": "Mein Fußballweg",
+                "timeline.subtitle": "Von den ersten Schritten auf dem Platz zu Universitätswettbewerben",
+                "timeline.start.year": "2016 - 8. Klasse",
+                "timeline.start.title": "Erste Schritte",
+                "timeline.start.description": "Entdeckung des Fußballs in der 8. Klasse. Erste Erfahrungen auf dem Platz, Lernen der Grundlagen und Entwicklung der Leidenschaft für diesen Sport.",
+                "timeline.start.achievements": "Schlüsselerkenntnisse:",
+                "timeline.start.achievement1": "Einführung in die Grundtechniken",
+                "timeline.start.achievement2": "Entdeckung des Teamgeists",
+                "timeline.start.achievement3": "Erste Spieltaktiken",
+                "timeline.academy.year": "2017 - 9. & 10. Klasse",
+                "timeline.academy.title": "Akademieausbildung",
+                "timeline.academy.description": "Fortsetzung des Fußballs in der 9. Klasse, dann Eintritt in eine Fußballakademie während der 10. Klasse für strukturierteres Training.",
+                "timeline.academy.achievements": "Entwicklungen:",
+                "timeline.academy.achievement1": "Vertiefte technische Ausbildung",
+                "timeline.academy.achievement2": "Regelmäßiges Training in der Akademie",
+                "timeline.academy.achievement3": "Verbesserung der körperlichen Leistung",
+                "timeline.fenasco.year": "2017-2020 - Gymnasium",
+                "timeline.fenasco.title": "FENASCO-Wettbewerbe",
+                "timeline.fenasco.description": "Teilnahme an den prestigeträchtigen FENASCO-Spielen (Nationaler Schulverband für Sport in Kamerun) Kategorie A in Eséka, Vertretung meines Gymnasiums in der 11. und 12. Klasse.",
+                "timeline.fenasco.achievements": "Wettbewerbe:",
+                "timeline.fenasco.achievement1": "FENASCO Kategorie A - Eséka (11. Klasse)",
+                "timeline.fenasco.achievement2": "FENASCO Kategorie A - Eséka (12. Klasse)",
+                "timeline.fenasco.achievement3": "Interdorf-Meisterschaften",
+                "timeline.fenasco.achievement4": "Lokale Schulwettbewerbe",
+                "timeline.fenasco.image1": "FENASCO 11. Klasse",
+                "timeline.fenasco.image2": "FENASCO 12. Klasse",
+                "timeline.fenasco.image3": "Interdörfer",
+                "timeline.injury.year": "2020-2021 - Übergang",
+                "timeline.injury.title": "Verletzung und Erholung",
+                "timeline.injury.description": "Nach dem Abitur eine Fußverletzung, die eine Pause erforderte. Erholungsphase während des ersten Universitätsjahres.",
+                "timeline.injury.achievements": "Überwundene Herausforderungen:",
+                "timeline.injury.achievement1": "Verletzungsmanagement",
+                "timeline.injury.achievement2": "Physische Rehabilitation",
+                "timeline.injury.achievement3": "Motivation aufrechterhalten",
+                "timeline.university.year": "2021-2024 - Universität",
+                "timeline.university.title": "Universitätsfußball",
+                "timeline.university.description": "Schrittweise Rückkehr zum Fußball. Aktive Teilnahme an Universitätswettbewerben im zweiten Jahr mit Interklassen- und Informatikfachbereichspokal.",
+                "timeline.university.achievements": "Universitätswettbewerbe:",
+                "timeline.university.achievement1": "Interklassen - Universität Yaoundé 1",
+                "timeline.university.achievement2": "Pokal des Informatikfachbereichs",
+                "timeline.university.achievement3": "Dorfmeisterschaften (Fortsetzung)",
+                "timeline.university.achievement4": "Regelmäßige Freundschaftsspiele",
+                "timeline.university.image1": "Interklassen UY1",
+                "timeline.university.image2": "Informatik-Pokal",
+                "timeline.current.year": "2024 - Gegenwart",
+                "timeline.current.title": "Erfahrener Spieler",
+                "timeline.current.description": "Entwicklung zur Position des rechten defensiven Mittelfeldspielers. Schlüsselfigur im Team mit wichtigen taktischen Verantwortlichkeiten.",
+                "timeline.current.achievements": "Aktuelle Spezialisierungen:",
+                "timeline.current.achievement1": "Rechter defensiver Mittelfeldspieler",
+                "timeline.current.achievement2": "Entwickeltes Spielverständnis",
+                "timeline.current.achievement3": "Führung auf dem Platz",
+                "timeline.current.achievement4": "Taktische Vielseitigkeit",
+                "current.position.title": "Rechter defensiver Mittelfeldspieler",
+                "current.position.subtitle": "Spezialist für Balleroberung und offensiven Übergang",
+                "current.position.image1": "In defensiver Position",
+                "current.position.image2": "Offensiver Übergang",
+                "current.position.image3": "Führung",
+                "current.social.title": "Soziale Auswirkungen des Fußballs",
+                "current.social.integration.title": "Soziale Integration",
+                "current.social.integration.text": "Fußball ermöglicht es mir, mich leicht in neue Gruppen zu integrieren und dauerhafte soziale Bindungen aufzubauen.",
+                "current.social.friendship.title": "Freundschaft & Netzwerk",
+                "current.social.friendship.text": "Die meisten meiner engen Freunde habe ich durch Fußball kennengelernt, was ein starkes soziales Netzwerk schafft.",
+                "current.social.teamwork.title": "Teamarbeit",
+                "current.social.teamwork.text": "Entwicklung von Führungsqualitäten und Zusammenarbeit durch kollektive Sporterfahrung.",
+                "current.social.competition.title": "Wettkampfgeist",
+                "current.social.competition.text": "Pflege von Durchhaltevermögen und Exzellenz durch sportliche Herausforderungen.",
+                "business.title": "Fußball & Unternehmertum",
+                "business.subtitle": "Meine Leidenschaft in Geschäftschancen verwandeln",
+                "business.service1.title": "Design & Siebdruck",
+                "business.service1.text": "Erstellung individueller Designs für Trikots, Teamlogos und visuelle Materialien. Siebdruckdienstleistungen zur Personalisierung von Sportausrüstung.",
+                "business.service2.title": "Trikot-Personalisierung",
+                "business.service2.text": "Vollständige Personalisierung von Teamtrikots: Namen, Nummern, Logos. Service für Amateur- und Halbprofiteams.",
+                "business.service3.title": "Sportausrüstung",
+                "business.service3.text": "Verkauf von Fußballausrüstung auf Kommissionsbasis. Persönliche Beratung bei der Auswahl der passenden Ausrüstung.",
+                "business.service4.title": "Animation & Kommunikation",
+                "business.service4.text": "Erstellung von Spielplakaten mit Canva, Organisation von Sportevents und Verwaltung der digitalen Kommunikation für Teams. Videoaufnahmen von Spielen.",
+                "business.flexible.title": "Flexibler Ansatz",
+                "business.flexible.text": "Obwohl ich noch keine zertifizierte Ausbildung habe, biete ich meine Dienstleistungen mit Flexibilität und Anpassung an die spezifischen Bedürfnisse jedes Kunden an. Meine praktische Erfahrung und Leidenschaft gleichen das fehlende formale Training aus.",
+                "app.title": "Fußballwettbewerbsmanagement-Anwendung",
+                "app.description": "Ich habe eine Webanwendung entwickelt, um Fußballwettbewerbe in Gymnasien und Colleges zu verwalten. Diese Lösung passt sich den spezifischen Bedürfnissen jeder Einrichtung an und kann große Wettbewerbe verwalten.",
+                "app.screenshot1.title": "Haupt-Dashboard",
+                "app.screenshot1.text": "Übersicht über laufende Wettbewerbe",
+                "app.screenshot2.title": "Spielplan",
+                "app.screenshot2.text": "Planung und Verfolgung von Spielen",
+                "app.screenshot3.title": "Ergebnisse & Ranglisten",
+                "app.screenshot3.text": "Eingabe der Ergebnisse und automatische Ranglisten",
+                "app.feature1.title": "Spielverwaltung",
+                "app.feature1.text": "Planung und Organisation von Wettbewerbsplänen",
+                "app.feature2.title": "Teams & Spieler",
+                "app.feature2.text": "Umfassende Datenbank der teilnehmenden Teams und Spieler",
+                "app.feature3.title": "Statistiken",
+                "app.feature3.text": "Leistungsverfolgung und Erstellung detaillierter Berichte",
+                "app.feature4.title": "Adaptives Interface",
+                "app.feature4.text": "Responsive Anwendung, die den Bedürfnissen jeder Einrichtung entspricht",
+                "app.feature5.title": "Große Wettbewerbe",
+                "app.feature5.text": "Fähigkeit, Schulturniere und groß angelegte Wettbewerbe zu verwalten",
+                "app.feature6.title": "Personalisierung",
+                "app.feature6.text": "Vollständige Anpassung gemäß den Regeln jedes Wettbewerbs",
+                "app.innovation.title": "Innovation & Flexibilität",
+                "app.innovation.text": "Die Anwendung ist vollständig an die spezifischen Bedürfnisse jeder Einrichtung anpassbar. Intuitive Benutzeroberfläche, modulare Funktionen und Fähigkeit, sich an verschiedene Wettbewerbsformate anzupassen.",
+                "contact.title": "Lassen Sie uns zusammenarbeiten",
+                "contact.subtitle": "Interessiert an meinen Sportdienstleistungen oder möchten Sie ein Turnier organisieren? Kontaktieren Sie mich, um Ihr Projekt zu besprechen.",
+                "contact.whatsapp": "WhatsApp",
+                "contact.email": "E-Mail",
+                "contact.form": "Formular",
+                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Alle Rechte vorbehalten.",
+                "footer.developed": "Mit Leidenschaft entwickelt"
+            }
+        };
+        window.translator.registerPageTranslations(sportTranslations);
+    </script>
     <script src="static/script.js"></script>
+    <script>
+        // Animations au scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+    </script>
 </body>
 </html>
+
+

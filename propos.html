@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>À Propos - Paul Bastille Massé Portfolio</title>
+    <title data-translate="title">À Propos - Paul Basthylle Massé Portfolio</title>
     <link rel="stylesheet" href="static/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        /* Styles spécifiques pour la page À propos */
+        /* Hero Section */
         .about-hero {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -17,7 +17,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .about-hero::before {
             content: '';
             position: absolute;
@@ -28,14 +27,12 @@
             background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(255,255,255,0.1)"></path></svg>') no-repeat center center / cover;
             opacity: 0.3;
         }
-
         .about-hero h1 {
             font-size: 3rem;
             margin-bottom: 1rem;
             position: relative;
             z-index: 2;
         }
-
         .about-hero p {
             font-size: 1.3rem;
             opacity: 0.9;
@@ -45,12 +42,12 @@
             z-index: 2;
         }
 
+        /* Story Section */
         .story-section {
             max-width: 1200px;
             margin: 0 auto;
             padding: 4rem 2rem;
         }
-
         .story-card {
             background: white;
             border-radius: 20px;
@@ -60,7 +57,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .story-card::before {
             content: '';
             position: absolute;
@@ -70,7 +66,6 @@
             height: 100%;
             background: linear-gradient(135deg, #667eea, #764ba2);
         }
-
         .story-card h2 {
             color: #333;
             font-size: 2rem;
@@ -79,11 +74,9 @@
             align-items: center;
             gap: 1rem;
         }
-
         .story-card h2 i {
             color: #667eea;
         }
-
         .story-card p {
             color: #666;
             line-height: 1.8;
@@ -91,13 +84,13 @@
             margin-bottom: 1.5rem;
         }
 
+        /* Features Grid */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
             margin: 3rem 0;
         }
-
         .feature-card {
             background: white;
             border-radius: 15px;
@@ -106,11 +99,9 @@
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s ease;
         }
-
         .feature-card:hover {
             transform: translateY(-5px);
         }
-
         .feature-icon {
             width: 80px;
             height: 80px;
@@ -123,37 +114,33 @@
             color: white;
             font-size: 2rem;
         }
-
         .feature-card h3 {
             color: #333;
             margin-bottom: 1rem;
             font-size: 1.3rem;
         }
-
         .feature-card p {
             color: #666;
             line-height: 1.6;
         }
 
+        /* Vision Section */
         .vision-section {
             background: linear-gradient(135deg, #f8f9fa, #e9ecef);
             padding: 4rem 2rem;
             margin: 3rem 0;
             border-radius: 0;
         }
-
         .vision-content {
             max-width: 1000px;
             margin: 0 auto;
             text-align: center;
         }
-
         .vision-section h2 {
             font-size: 2.5rem;
             color: #333;
             margin-bottom: 2rem;
         }
-
         .vision-section p {
             font-size: 1.2rem;
             color: #666;
@@ -161,6 +148,7 @@
             margin-bottom: 2rem;
         }
 
+        /* Tech Stack */
         .tech-stack {
             display: flex;
             flex-wrap: wrap;
@@ -168,7 +156,6 @@
             gap: 1rem;
             margin: 2rem 0;
         }
-
         .tech-badge {
             background: white;
             padding: 0.8rem 1.5rem;
@@ -181,13 +168,13 @@
             gap: 0.5rem;
         }
 
+        /* Benefits List */
         .benefits-list {
             background: white;
             border-radius: 15px;
             padding: 2rem;
             margin: 2rem 0;
         }
-
         .benefit-item {
             display: flex;
             align-items: center;
@@ -195,11 +182,9 @@
             padding: 1rem 0;
             border-bottom: 1px solid #eee;
         }
-
         .benefit-item:last-child {
             border-bottom: none;
         }
-
         .benefit-icon {
             width: 40px;
             height: 40px;
@@ -211,6 +196,32 @@
             color: #667eea;
         }
 
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .stat-card {
+            background: white;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
         .cta-section {
             background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
@@ -220,25 +231,21 @@
             margin: 3rem auto;
             max-width: 1000px;
         }
-
         .cta-section h2 {
             font-size: 2rem;
             margin-bottom: 1rem;
         }
-
         .cta-section p {
             font-size: 1.1rem;
             margin-bottom: 2rem;
             opacity: 0.9;
         }
-
         .cta-buttons {
             display: flex;
             gap: 1rem;
             justify-content: center;
             flex-wrap: wrap;
         }
-
         .cta-button {
             display: inline-flex;
             align-items: center;
@@ -251,326 +258,323 @@
             font-weight: 600;
             transition: all 0.3s ease;
         }
-
         .cta-button:hover {
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
         }
 
-        .stats-section {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
-        .stat-card {
-            background: white;
-            text-align: center;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: bold;
-            color: #667eea;
-        }
-
-        .stat-label {
-            color: #666;
-            margin-top: 0.5rem;
-            font-weight: 500;
-        }
-
+        /* Responsive */
         @media (max-width: 768px) {
             .about-hero h1 {
                 font-size: 2rem;
             }
-            
             .story-card {
                 padding: 2rem;
             }
-            
             .features-grid {
                 grid-template-columns: 1fr;
             }
-            
             .cta-buttons {
                 flex-direction: column;
                 align-items: center;
             }
         }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
+    <!-- Navigation avec contrôles de traduction -->
     <nav>
         <div class="nav-container">
-            <div class="logo">
-                <a href="index.html">PBM Portfolio</a>
+            <div class="nav-left">
+                <div class="logo">
+                    <a href="index.html" data-translate="logo">PBM Portfolio</a>
+                </div>
+                <div class="translation-controls">
+                    <button class="lang-btn active" data-lang="fr">
+                        <span class="flag-icon">🇫🇷</span>
+                        <span>FR</span>
+                    </button>
+                    <button class="lang-btn" data-lang="en">
+                        <span class="flag-icon">🇬🇧</span>
+                        <span>EN</span>
+                    </button>
+                    <button class="lang-btn" data-lang="ru">
+                        <span class="flag-icon">🇷🇺</span>
+                        <span>RU</span>
+                    </button>
+                    <button class="lang-btn" data-lang="de">
+                        <span class="flag-icon">🇩🇪</span>
+                        <span>DE</span>
+                    </button>
+                </div>
             </div>
-            
             <button class="mobile-toggle" id="mobile-toggle">
                 <i class="fas fa-bars"></i>
             </button>
-            
             <ul class="nav-links" id="nav-links">
-                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
-                <li><a href="electronique.html"><i class="fas fa-microchip"></i> Électronique</a></li>
-                <li><a href="permis.html"><i class="fas fa-car"></i> Permis</a></li>
-                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> Cursus</a></li>
-                <li><a href="competences.html"><i class="fas fa-tools"></i> Compétences</a></li>
-                <li><a href="sport.html"><i class="fas fa-running"></i> Sport</a></li>
-                <li><a href="langues.html"><i class="fas fa-language"></i> Langues</a></li>
-                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> Projets</a></li>
-                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
-                <li><a href="loisirs.html"><i class="fas fa-heart"></i> Loisirs</a></li>
-                <li><a href="apropos.html" class="active"><i class="fas fa-info-circle"></i> À Propos</a></li>
+                <li><a href="index.html"><i class="fas fa-home"></i> <span data-translate="nav.home">Accueil</span></a></li>
+                <li><a href="electronique.html"><i class="fas fa-microchip"></i> <span data-translate="nav.electronics">Électronique</span></a></li>
+                <li><a href="permis.html"><i class="fas fa-car"></i> <span data-translate="nav.license">Permis</span></a></li>
+                <li><a href="cursus.html"><i class="fas fa-graduation-cap"></i> <span data-translate="nav.education">Cursus</span></a></li>
+                <li><a href="competences.html"><i class="fas fa-tools"></i> <span data-translate="nav.skills">Compétences</span></a></li>
+                <li><a href="sport.html"><i class="fas fa-running"></i> <span data-translate="nav.sports">Sport</span></a></li>
+                <li><a href="langues.html"><i class="fas fa-language"></i> <span data-translate="nav.languages">Langues</span></a></li>
+                <li><a href="analyse.html"><i class="fas fa-chart-line"></i> <span data-translate="nav.analytics">Analytics</span></a></li>
+                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> <span data-translate="nav.projects">Projets</span></a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-translate="nav.contact">Contact</span></a></li>
+                <li><a href="loisirs.html"><i class="fas fa-heart"></i> <span data-translate="nav.hobbies">Loisirs</span></a></li>
+                <li><a href="propos.html" class="active"><i class="fas fa-info-circle"></i> <span data-translate="nav.about">À Propos</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="about-hero">
-        <h1><i class="fas fa-lightbulb"></i> L'Histoire de Ce Portfolio</h1>
-        <p>Découvrez pourquoi et comment j'ai conçu cette solution moderne pour remplacer le CV traditionnel</p>
+    <section class="about-hero fade-in-up">
+        <h1><i class="fas fa-lightbulb"></i> <span data-translate="hero.title">L'Histoire de Ce Portfolio</span></h1>
+        <p data-translate="hero.subtitle">Découvrez pourquoi et comment j'ai conçu cette solution moderne pour remplacer le CV traditionnel</p>
     </section>
 
     <main class="story-section">
         <!-- L'idée originale -->
-        <div class="story-card">
-            <h2><i class="fas fa-rocket"></i> L'Idée Révolutionnaire</h2>
-            <p>
-                Tout a commencé par une simple observation : <strong>pourquoi s'embarrasser avec des CVs papier en 2025 ?</strong> 
-                En tant que développeur passionné par l'innovation, j'ai eu l'idée de révolutionner la présentation professionnelle 
+        <div class="story-card fade-in-up">
+            <h2><i class="fas fa-rocket"></i> <span data-translate="story.idea.title">L'Idée Révolutionnaire</span></h2>
+            <p data-translate="story.idea.text1">
+                Tout a commencé par une simple observation : <strong>pourquoi s'embarrasser avec des CVs papier en 2025 ?</strong>
+                En tant que développeur passionné par l'innovation, j'ai eu l'idée de révolutionner la présentation professionnelle
                 en créant quelque chose de bien plus complet et interactif qu'un simple CV.
             </p>
-            <p>
-                L'objectif était clair : <em>faciliter le travail de présentation de mes compétences, organiser intelligemment 
+            <p data-translate="story.idea.text2">
+                L'objectif était clair : <em>faciliter le travail de présentation de mes compétences, organiser intelligemment
                 mes activités, et créer un espace centralisé pour tout mon parcours professionnel.</em>
             </p>
         </div>
 
         <!-- L'évolution du projet -->
-        <div class="story-card">
-            <h2><i class="fas fa-chart-line"></i> De CV à Écosystème Complet</h2>
-            <p>
-                Ce qui devait être un simple CV numérique est rapidement devenu quelque chose de beaucoup plus ambitieux. 
+        <div class="story-card fade-in-up">
+            <h2><i class="fas fa-chart-line"></i> <span data-translate="story.evolution.title">De CV à Écosystème Complet</span></h2>
+            <p data-translate="story.evolution.text">
+                Ce qui devait être un simple CV numérique est rapidement devenu quelque chose de beaucoup plus ambitieux.
                 J'ai réalisé que je pouvais créer un <strong>véritable écosystème professionnel</strong> qui inclut :
             </p>
-            
+
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-user-graduate"></i>
                     </div>
-                    <h3>Parcours Complet</h3>
-                    <p>De ma naissance à mes projets futurs, une timeline interactive de mon évolution</p>
+                    <h3 data-translate="story.evolution.feature1.title">Parcours Complet</h3>
+                    <p data-translate="story.evolution.feature1.text">De ma naissance à mes projets futurs, une timeline interactive de mon évolution</p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-tools"></i>
                     </div>
-                    <h3>Compétences Techniques</h3>
-                    <p>Présentation détaillée de mes expertises en développement, électronique et design</p>
+                    <h3 data-translate="story.evolution.feature2.title">Compétences Techniques</h3>
+                    <p data-translate="story.evolution.feature2.text">Présentation détaillée de mes expertises en développement, électronique et design</p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-project-diagram"></i>
                     </div>
-                    <h3>Portfolio Interactif</h3>
-                    <p>Mes réalisations concrètes avec captures d'écran et explications techniques</p>
+                    <h3 data-translate="story.evolution.feature3.title">Portfolio Interactif</h3>
+                    <p data-translate="story.evolution.feature3.text">Mes réalisations concrètes avec captures d'écran et explications techniques</p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-file-pdf"></i>
                     </div>
-                    <h3>Documents Centralisés</h3>
-                    <p>Tous mes certificats, permis et justificatifs accessibles en un clic</p>
+                    <h3 data-translate="story.evolution.feature4.title">Documents Centralisés</h3>
+                    <p data-translate="story.evolution.feature4.text">Tous mes certificats, permis et justificatifs accessibles en un clic</p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-envelope"></i>
                     </div>
-                    <h3>Contact Direct</h3>
-                    <p>Formulaires intégrés et liens directs vers mes réseaux professionnels</p>
+                    <h3 data-translate="story.evolution.feature5.title">Contact Direct</h3>
+                    <p data-translate="story.evolution.feature5.text">Formulaires intégrés et liens directs vers mes réseaux professionnels</p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-handshake"></i>
                     </div>
-                    <h3>Services & Réalisations</h3>
-                    <p>Présentation claire de ce que je propose et de mes accomplissements</p>
+                    <h3 data-translate="story.evolution.feature6.title">Services & Réalisations</h3>
+                    <p data-translate="story.evolution.feature6.text">Présentation claire de ce que je propose et de mes accomplissements</p>
                 </div>
             </div>
         </div>
 
         <!-- La solution moderne -->
-        <div class="story-card">
-            <h2><i class="fas fa-globe"></i> Une Solution 100% Moderne</h2>
-            <p>
-                Imaginez la situation : au lieu d'envoyer un CV PDF qui peut se perdre ou devenir obsolète, 
+        <div class="story-card fade-in-up">
+            <h2><i class="fas fa-globe"></i> <span data-translate="story.solution.title">Une Solution 100% Moderne</span></h2>
+            <p data-translate="story.solution.text">
+                Imaginez la situation : au lieu d'envoyer un CV PDF qui peut se perdre ou devenir obsolète,
                 <strong>j'envoie simplement un lien</strong>. L'employeur ou le client accède immédiatement à :
             </p>
-            
+
             <div class="benefits-list">
                 <div class="benefit-item">
                     <div class="benefit-icon">
                         <i class="fas fa-link"></i>
                     </div>
                     <div>
-                        <strong>Un lien unique</strong> - Plus besoin de gérer plusieurs versions de CV
+                        <strong data-translate="story.solution.benefit1.title">Un lien unique</strong> - <span data-translate="story.solution.benefit1.text">Plus besoin de gérer plusieurs versions de CV</span>
                     </div>
                 </div>
-                
+
                 <div class="benefit-item">
                     <div class="benefit-icon">
                         <i class="fas fa-sync"></i>
                     </div>
                     <div>
-                        <strong>Toujours à jour</strong> - Mes informations sont mises à jour en temps réel
+                        <strong data-translate="story.solution.benefit2.title">Toujours à jour</strong> - <span data-translate="story.solution.benefit2.text">Mes informations sont mises à jour en temps réel</span>
                     </div>
                 </div>
-                
+
                 <div class="benefit-item">
                     <div class="benefit-icon">
                         <i class="fas fa-mobile-alt"></i>
                     </div>
                     <div>
-                        <strong>Accessible partout</strong> - Sur ordinateur, tablette ou smartphone
+                        <strong data-translate="story.solution.benefit3.title">Accessible partout</strong> - <span data-translate="story.solution.benefit3.text">Sur ordinateur, tablette ou smartphone</span>
                     </div>
                 </div>
-                
+
                 <div class="benefit-item">
                     <div class="benefit-icon">
                         <i class="fas fa-download"></i>
                     </div>
                     <div>
-                        <strong>Documents téléchargeables</strong> - Permis, certificats, tout est disponible instantanément
+                        <strong data-translate="story.solution.benefit4.title">Documents téléchargeables</strong> - <span data-translate="story.solution.benefit4.text">Permis, certificats, tout est disponible instantanément</span>
                     </div>
                 </div>
-                
+
                 <div class="benefit-item">
                     <div class="benefit-icon">
                         <i class="fas fa-eye"></i>
                     </div>
                     <div>
-                        <strong>Expérience immersive</strong> - Navigation fluide et découverte interactive
+                        <strong data-translate="story.solution.benefit5.title">Expérience immersive</strong> - <span data-translate="story.solution.benefit5.text">Navigation fluide et découverte interactive</span>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Pourquoi cette approche -->
-        <div class="vision-section">
+        <div class="vision-section fade-in-up">
             <div class="vision-content">
-                <h2>Pourquoi Cette Approche ?</h2>
-                <p>
-                    En tant que professionnel du web et de l'électronique, je côtoie des recruteurs et clients 
-                    qui apprécient l'innovation. Quoi de mieux que de leur montrer mes compétences 
+                <h2 data-translate="vision.title">Pourquoi Cette Approche ?</h2>
+                <p data-translate="vision.text1">
+                    En tant que professionnel du web et de l'électronique, je côtoie des recruteurs et clients
+                    qui apprécient l'innovation. Quoi de mieux que de leur montrer mes compétences
                     <strong>directement par l'exemple</strong> ?
                 </p>
-                
+
                 <div class="tech-stack">
                     <div class="tech-badge">
-                        <i class="fab fa-html5"></i> HTML5/CSS3
+                        <i class="fab fa-html5"></i> <span>HTML5/CSS3</span>
                     </div>
                     <div class="tech-badge">
-                        <i class="fab fa-js"></i> JavaScript
+                        <i class="fab fa-js"></i> <span>JavaScript</span>
                     </div>
                     <div class="tech-badge">
-                        <i class="fas fa-mobile-alt"></i> Responsive Design
+                        <i class="fas fa-mobile-alt"></i> <span data-translate="vision.tech3">Responsive Design</span>
                     </div>
                     <div class="tech-badge">
-                        <i class="fas fa-rocket"></i> Performance
+                        <i class="fas fa-rocket"></i> <span data-translate="vision.tech4">Performance</span>
                     </div>
                     <div class="tech-badge">
-                        <i class="fas fa-shield-alt"></i> Sécurisé
+                        <i class="fas fa-shield-alt"></i> <span data-translate="vision.tech5">Sécurisé</span>
                     </div>
                 </div>
-                
-                <p>
-                    Ce portfolio démontre concrètement ma maîtrise du développement front-end, 
+
+                <p data-translate="vision.text2">
+                    Ce portfolio démontre concrètement ma maîtrise du développement front-end,
                     mon sens du design, et ma capacité à créer des solutions pratiques et élégantes.
                 </p>
             </div>
         </div>
 
         <!-- Statistiques du projet -->
-        <div class="story-card">
-            <h2><i class="fas fa-chart-bar"></i> Le Projet en Chiffres</h2>
-            
+        <div class="story-card fade-in-up">
+            <h2><i class="fas fa-chart-bar"></i> <span data-translate="stats.title">Le Projet en Chiffres</span></h2>
+
             <div class="stats-section">
                 <div class="stat-card">
                     <div class="stat-number">10+</div>
-                    <div class="stat-label">Sections Interactives</div>
+                    <div class="stat-label" data-translate="stats.stat1">Sections Interactives</div>
                 </div>
-                
+
                 <div class="stat-card">
                     <div class="stat-number">100%</div>
-                    <div class="stat-label">Responsive</div>
+                    <div class="stat-label" data-translate="stats.stat2">Responsive</div>
                 </div>
-                
+
                 <div class="stat-card">
                     <div class="stat-number">15+</div>
-                    <div class="stat-label">Documents Téléchargeables</div>
+                    <div class="stat-label" data-translate="stats.stat3">Documents Téléchargeables</div>
                 </div>
-                
+
                 <div class="stat-card">
                     <div class="stat-number">∞</div>
-                    <div class="stat-label">Mises à Jour Possibles</div>
+                    <div class="stat-label" data-translate="stats.stat4">Mises à Jour Possibles</div>
                 </div>
             </div>
-            
-            <p>
-                Ce site représente des heures de développement, de réflexion sur l'expérience utilisateur, 
+
+            <p data-translate="stats.text">
+                Ce site représente des heures de développement, de réflexion sur l'expérience utilisateur,
                 et d'optimisation pour offrir la meilleure présentation possible de mon profil professionnel.
             </p>
         </div>
 
         <!-- L'avenir -->
-        <div class="story-card">
-            <h2><i class="fas fa-telescope"></i> Vision d'Avenir</h2>
-            <p>
-                Cette plateforme continuera d'évoluer avec mes compétences et mes projets. 
+        <div class="story-card fade-in-up">
+            <h2><i class="fas fa-telescope"></i> <span data-translate="future.title">Vision d'Avenir</span></h2>
+            <p data-translate="future.text">
+                Cette plateforme continuera d'évoluer avec mes compétences et mes projets.
                 J'envisage d'ajouter prochainement :
             </p>
             <ul style="color: #666; line-height: 1.8; font-size: 1.1rem; margin-left: 2rem;">
-                <li>🔒 Système d'authentification pour l'accès aux documents sensibles</li>
-                <li>📊 Analytics avancés pour suivre les visites des recruteurs</li>
-                <li>💬 Système de chat intégré pour les échanges directs</li>
-                <li>🌍 Version multilingue (anglais, espagnol)</li>
-                <li>🎨 Thèmes personnalisables selon le secteur d'activité</li>
+                <li data-translate="future.item1">🔒 Système d'authentification pour l'accès aux documents sensibles</li>
+                <li data-translate="future.item2">📊 Analytics avancés pour suivre les visites des recruteurs</li>
+                <li data-translate="future.item3">💬 Système de chat intégré pour les échanges directs</li>
+                <li data-translate="future.item4">🌍 Version multilingue (anglais, espagnol)</li>
+                <li data-translate="future.item5">🎨 Thèmes personnalisables selon le secteur d'activité</li>
             </ul>
         </div>
 
         <!-- Call to Action -->
-        <div class="cta-section">
-            <h2>Prêt à Découvrir Mon Univers ?</h2>
-            <p>
-                Maintenant que vous connaissez l'histoire, explorez librement toutes les sections 
+        <div class="cta-section fade-in-up">
+            <h2 data-translate="cta.title">Prêt à Découvrir Mon Univers ?</h2>
+            <p data-translate="cta.text">
+                Maintenant que vous connaissez l'histoire, explorez librement toutes les sections
                 de ce portfolio interactif. Chaque page a été conçue pour vous offrir une expérience unique !
             </p>
-            
+
             <div class="cta-buttons">
                 <a href="projets.html" class="cta-button">
-                    <i class="fas fa-eye"></i>
-                    Voir Mes Projets
+                    <i class="fas fa-eye"></i> <span data-translate="cta.button1">Voir Mes Projets</span>
                 </a>
                 <a href="competences.html" class="cta-button">
-                    <i class="fas fa-tools"></i>
-                    Découvrir Mes Compétences
+                    <i class="fas fa-tools"></i> <span data-translate="cta.button2">Découvrir Mes Compétences</span>
                 </a>
                 <a href="contact.html" class="cta-button">
-                    <i class="fas fa-handshake"></i>
-                    Collaborons Ensemble
+                    <i class="fas fa-handshake"></i> <span data-translate="cta.button3">Collaborons Ensemble</span>
                 </a>
             </div>
         </div>
@@ -578,11 +582,291 @@
 
     <footer>
         <div class="footer-content">
-            <p>&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
-            <p>Développé avec passion ❤️ - Une approche moderne du portfolio professionnel</p>
+            <p data-translate="footer.copyright">&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
+            <p>❤️ <span data-translate="footer.developed">Développé avec passion</span> - <span data-translate="footer.tagline">Une approche moderne du portfolio professionnel</span></p>
         </div>
     </footer>
 
+    <!-- Scripts -->
+    <script src="static/translator.js"></script>
+    <script>
+        // Traductions spécifiques à la page
+        const aboutTranslations = {
+            fr: {
+                "title": "À Propos - Paul Basthylle Massé Portfolio",
+                "logo": "PBM Portfolio",
+                "nav.home": "Accueil", "nav.electronics": "Électronique", "nav.license": "Permis", "nav.education": "Cursus",
+                "nav.skills": "Compétences", "nav.sports": "Sport", "nav.languages": "Langues", "nav.analytics": "Analytics",
+                "nav.projects": "Projets", "nav.contact": "Contact", "nav.hobbies": "Loisirs", "nav.about": "À Propos",
+                "hero.title": "L'Histoire de Ce Portfolio",
+                "hero.subtitle": "Découvrez pourquoi et comment j'ai conçu cette solution moderne pour remplacer le CV traditionnel",
+                "story.idea.title": "L'Idée Révolutionnaire",
+                "story.idea.text1": "Tout a commencé par une simple observation : <strong>pourquoi s'embarrasser avec des CVs papier en 2025 ?</strong> En tant que développeur passionné par l'innovation, j'ai eu l'idée de révolutionner la présentation professionnelle en créant quelque chose de bien plus complet et interactif qu'un simple CV.",
+                "story.idea.text2": "L'objectif était clair : <em>faciliter le travail de présentation de mes compétences, organiser intelligemment mes activités, et créer un espace centralisé pour tout mon parcours professionnel.</em>",
+                "story.evolution.title": "De CV à Écosystème Complet",
+                "story.evolution.text": "Ce qui devait être un simple CV numérique est rapidement devenu quelque chose de beaucoup plus ambitieux. J'ai réalisé que je pouvais créer un <strong>véritable écosystème professionnel</strong> qui inclut :",
+                "story.evolution.feature1.title": "Parcours Complet",
+                "story.evolution.feature1.text": "De ma naissance à mes projets futurs, une timeline interactive de mon évolution",
+                "story.evolution.feature2.title": "Compétences Techniques",
+                "story.evolution.feature2.text": "Présentation détaillée de mes expertises en développement, électronique et design",
+                "story.evolution.feature3.title": "Portfolio Interactif",
+                "story.evolution.feature3.text": "Mes réalisations concrètes avec captures d'écran et explications techniques",
+                "story.evolution.feature4.title": "Documents Centralisés",
+                "story.evolution.feature4.text": "Tous mes certificats, permis et justificatifs accessibles en un clic",
+                "story.evolution.feature5.title": "Contact Direct",
+                "story.evolution.feature5.text": "Formulaires intégrés et liens directs vers mes réseaux professionnels",
+                "story.evolution.feature6.title": "Services & Réalisations",
+                "story.evolution.feature6.text": "Présentation claire de ce que je propose et de mes accomplissements",
+                "story.solution.title": "Une Solution 100% Moderne",
+                "story.solution.text": "Imaginez la situation : au lieu d'envoyer un CV PDF qui peut se perdre ou devenir obsolète, <strong>j'envoie simplement un lien</strong>. L'employeur ou le client accède immédiatement à :",
+                "story.solution.benefit1.title": "Un lien unique",
+                "story.solution.benefit1.text": "Plus besoin de gérer plusieurs versions de CV",
+                "story.solution.benefit2.title": "Toujours à jour",
+                "story.solution.benefit2.text": "Mes informations sont mises à jour en temps réel",
+                "story.solution.benefit3.title": "Accessible partout",
+                "story.solution.benefit3.text": "Sur ordinateur, tablette ou smartphone",
+                "story.solution.benefit4.title": "Documents téléchargeables",
+                "story.solution.benefit4.text": "Permis, certificats, tout est disponible instantanément",
+                "story.solution.benefit5.title": "Expérience immersive",
+                "story.solution.benefit5.text": "Navigation fluide et découverte interactive",
+                "vision.title": "Pourquoi Cette Approche ?",
+                "vision.text1": "En tant que professionnel du web et de l'électronique, je côtoie des recruteurs et clients qui apprécient l'innovation. Quoi de mieux que de leur montrer mes compétences <strong>directement par l'exemple</strong> ?",
+                "vision.tech3": "Responsive Design",
+                "vision.tech4": "Performance",
+                "vision.tech5": "Sécurisé",
+                "vision.text2": "Ce portfolio démontre concrètement ma maîtrise du développement front-end, mon sens du design, et ma capacité à créer des solutions pratiques et élégantes.",
+                "stats.title": "Le Projet en Chiffres",
+                "stats.stat1": "Sections Interactives",
+                "stats.stat2": "Responsive",
+                "stats.stat3": "Documents Téléchargeables",
+                "stats.stat4": "Mises à Jour Possibles",
+                "stats.text": "Ce site représente des heures de développement, de réflexion sur l'expérience utilisateur, et d'optimisation pour offrir la meilleure présentation possible de mon profil professionnel.",
+                "future.title": "Vision d'Avenir",
+                "future.text": "Cette plateforme continuera d'évoluer avec mes compétences et mes projets. J'envisage d'ajouter prochainement :",
+                "future.item1": "🔒 Système d'authentification pour l'accès aux documents sensibles",
+                "future.item2": "📊 Analytics avancés pour suivre les visites des recruteurs",
+                "future.item3": "💬 Système de chat intégré pour les échanges directs",
+                "future.item4": "🌍 Version multilingue (anglais, espagnol)",
+                "future.item5": "🎨 Thèmes personnalisables selon le secteur d'activité",
+                "cta.title": "Prêt à Découvrir Mon Univers ?",
+                "cta.text": "Maintenant que vous connaissez l'histoire, explorez librement toutes les sections de ce portfolio interactif. Chaque page a été conçue pour vous offrir une expérience unique !",
+                "cta.button1": "Voir Mes Projets",
+                "cta.button2": "Découvrir Mes Compétences",
+                "cta.button3": "Collaborons Ensemble",
+                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.",
+                "footer.developed": "Développé avec passion",
+                "footer.tagline": "Une approche moderne du portfolio professionnel"
+            },
+            en: {
+                "title": "About - Paul Basthylle Massé Portfolio",
+                "logo": "PBM Portfolio",
+                "nav.home": "Home", "nav.electronics": "Electronics", "nav.license": "License", "nav.education": "Education",
+                "nav.skills": "Skills", "nav.sports": "Sports", "nav.languages": "Languages", "nav.analytics": "Analytics",
+                "nav.projects": "Projects", "nav.contact": "Contact", "nav.hobbies": "Hobbies", "nav.about": "About",
+                "hero.title": "The Story Behind This Portfolio",
+                "hero.subtitle": "Discover why and how I designed this modern solution to replace the traditional resume",
+                "story.idea.title": "The Revolutionary Idea",
+                "story.idea.text1": "It all started with a simple observation: <strong>why bother with paper resumes in 2025?</strong> As a developer passionate about innovation, I had the idea to revolutionize professional presentation by creating something much more complete and interactive than a simple resume.",
+                "story.idea.text2": "The goal was clear: <em>to make it easier to present my skills, intelligently organize my activities, and create a centralized space for my entire professional journey.</em>",
+                "story.evolution.title": "From Resume to Complete Ecosystem",
+                "story.evolution.text": "What was supposed to be a simple digital resume quickly became something much more ambitious. I realized I could create a <strong>true professional ecosystem</strong> that includes:",
+                "story.evolution.feature1.title": "Complete Journey",
+                "story.evolution.feature1.text": "From my birth to my future projects, an interactive timeline of my evolution",
+                "story.evolution.feature2.title": "Technical Skills",
+                "story.evolution.feature2.text": "Detailed presentation of my expertise in development, electronics, and design",
+                "story.evolution.feature3.title": "Interactive Portfolio",
+                "story.evolution.feature3.text": "My concrete achievements with screenshots and technical explanations",
+                "story.evolution.feature4.title": "Centralized Documents",
+                "story.evolution.feature4.text": "All my certificates, licenses, and documents accessible in one click",
+                "story.evolution.feature5.title": "Direct Contact",
+                "story.evolution.feature5.text": "Integrated forms and direct links to my professional networks",
+                "story.evolution.feature6.title": "Services & Achievements",
+                "story.evolution.feature6.text": "Clear presentation of what I offer and my accomplishments",
+                "story.solution.title": "A 100% Modern Solution",
+                "story.solution.text": "Imagine this: instead of sending a PDF resume that can get lost or become outdated, <strong>I simply send a link</strong>. The employer or client immediately accesses:",
+                "story.solution.benefit1.title": "A single link",
+                "story.solution.benefit1.text": "No need to manage multiple versions of a resume",
+                "story.solution.benefit2.title": "Always up to date",
+                "story.solution.benefit2.text": "My information is updated in real time",
+                "story.solution.benefit3.title": "Accessible everywhere",
+                "story.solution.benefit3.text": "On computer, tablet, or smartphone",
+                "story.solution.benefit4.title": "Downloadable documents",
+                "story.solution.benefit4.text": "Licenses, certificates, everything is instantly available",
+                "story.solution.benefit5.title": "Immersive experience",
+                "story.solution.benefit5.text": "Smooth navigation and interactive discovery",
+                "vision.title": "Why This Approach?",
+                "vision.text1": "As a web and electronics professional, I interact with recruiters and clients who appreciate innovation. What better way to show them my skills <strong>directly by example</strong>?",
+                "vision.tech3": "Responsive Design",
+                "vision.tech4": "Performance",
+                "vision.tech5": "Secure",
+                "vision.text2": "This portfolio concretely demonstrates my mastery of front-end development, my sense of design, and my ability to create practical and elegant solutions.",
+                "stats.title": "The Project in Numbers",
+                "stats.stat1": "Interactive Sections",
+                "stats.stat2": "Responsive",
+                "stats.stat3": "Downloadable Documents",
+                "stats.stat4": "Possible Updates",
+                "stats.text": "This site represents hours of development, reflection on user experience, and optimization to offer the best possible presentation of my professional profile.",
+                "future.title": "Future Vision",
+                "future.text": "This platform will continue to evolve with my skills and projects. I plan to add soon:",
+                "future.item1": "🔒 Authentication system for access to sensitive documents",
+                "future.item2": "📊 Advanced analytics to track recruiter visits",
+                "future.item3": "💬 Integrated chat system for direct exchanges",
+                "future.item4": "🌍 Multilingual version (English, Spanish)",
+                "future.item5": "🎨 Customizable themes according to industry",
+                "cta.title": "Ready to Discover My Universe?",
+                "cta.text": "Now that you know the story, freely explore all sections of this interactive portfolio. Each page has been designed to offer you a unique experience!",
+                "cta.button1": "View My Projects",
+                "cta.button2": "Discover My Skills",
+                "cta.button3": "Let's Collaborate",
+                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. All rights reserved.",
+                "footer.developed": "Developed with passion",
+                "footer.tagline": "A modern approach to professional portfolios"
+            },
+            ru: {
+                "title": "Обо мне - Портфолио Поля Бастиля Массе",
+                "logo": "PBM Портфолио",
+                "nav.home": "Главная", "nav.electronics": "Электроника", "nav.license": "Лицензия", "nav.education": "Образование",
+                "nav.skills": "Навыки", "nav.sports": "Спорт", "nav.languages": "Языки", "nav.analytics": "Аналитика",
+                "nav.projects": "Проекты", "nav.contact": "Контакты", "nav.hobbies": "Хобби", "nav.about": "Обо мне",
+                "hero.title": "История этого портфолио",
+                "hero.subtitle": "Узнайте, почему и как я создал это современное решение для замены традиционного резюме",
+                "story.idea.title": "Революционная идея",
+                "story.idea.text1": "Все началось с простого наблюдения: <strong>зачем возиться с бумажными резюме в 2025 году?</strong> Будучи разработчиком, увлеченным инновациями, я решил революционизировать профессиональную презентацию, создав что-то гораздо более полное и интерактивное, чем простое резюме.",
+                "story.idea.text2": "Цель была ясна: <em>облегчить презентацию моих навыков, разумно организовать мою деятельность и создать централизованное пространство для всего моего профессионального пути.</em>",
+                "story.evolution.title": "От резюме к полной экосистеме",
+                "story.evolution.text": "То, что должно было быть простым цифровым резюме, быстро превратилось во что-то гораздо более амбициозное. Я понял, что могу создать <strong>настоящую профессиональную экосистему</strong>, которая включает:",
+                "story.evolution.feature1.title": "Полный путь",
+                "story.evolution.feature1.text": "От моего рождения до будущих проектов - интерактивная временная шкала моего развития",
+                "story.evolution.feature2.title": "Технические навыки",
+                "story.evolution.feature2.text": "Подробная презентация моей экспертизы в разработке, электроники и дизайне",
+                "story.evolution.feature3.title": "Интерактивное портфолио",
+                "story.evolution.feature3.text": "Мои конкретные достижения со скриншотами и техническими объяснениями",
+                "story.evolution.feature4.title": "Централизованные документы",
+                "story.evolution.feature4.text": "Все мои сертификаты, разрешения и документы доступны в один клик",
+                "story.evolution.feature5.title": "Прямой контакт",
+                "story.evolution.feature5.text": "Встроенные формы и прямые ссылки на мои профессиональные сети",
+                "story.evolution.feature6.title": "Услуги и достижения",
+                "story.evolution.feature6.text": "Четкая презентация того, что я предлагаю, и моих достижений",
+                "story.solution.title": "100% современное решение",
+                "story.solution.text": "Представьте ситуацию: вместо того чтобы отправлять PDF-резюме, которое может потеряться или устареть, <strong>я просто отправляю ссылку</strong>. Работодатель или клиент немедленно получает доступ к:",
+                "story.solution.benefit1.title": "Уникальная ссылка",
+                "story.solution.benefit1.text": "Не нужно управлять несколькими версиями резюме",
+                "story.solution.benefit2.title": "Всегда актуально",
+                "story.solution.benefit2.text": "Моя информация обновляется в реальном времени",
+                "story.solution.benefit3.title": "Доступно везде",
+                "story.solution.benefit3.text": "На компьютере, планшете или смартфоне",
+                "story.solution.benefit4.title": "Скачиваемые документы",
+                "story.solution.benefit4.text": "Разрешения, сертификаты - все мгновенно доступно",
+                "story.solution.benefit5.title": "Погружающий опыт",
+                "story.solution.benefit5.text": "Плавная навигация и интерактивное знакомство",
+                "vision.title": "Почему такой подход?",
+                "vision.text1": "Как профессионал в области веба и электроники, я общаюсь с рекрутерами и клиентами, которые ценят инновации. Что может быть лучше, чем показать им мои навыки <strong>непосредственно на примере</strong>?",
+                "vision.tech3": "Адаптивный дизайн",
+                "vision.tech4": "Производительность",
+                "vision.tech5": "Безопасность",
+                "vision.text2": "Это портфолио конкретно демонстрирует мое владение фронтенд-разработкой, мое чувство дизайна и мою способность создавать практичные и элегантные решения.",
+                "stats.title": "Проект в цифрах",
+                "stats.stat1": "Интерактивных разделов",
+                "stats.stat2": "Адаптивность",
+                "stats.stat3": "Скачиваемых документов",
+                "stats.stat4": "Возможных обновлений",
+                "stats.text": "Этот сайт представляет собой часы разработки, размышлений о пользовательском опыте и оптимизации, чтобы предложить лучшую презентацию моего профессионального профиля.",
+                "future.title": "Видение будущего",
+                "future.text": "Эта платформа будет продолжать развиваться вместе с моими навыками и проектами. Я планирую вскоре добавить:",
+                "future.item1": "🔒 Система аутентификации для доступа к конфиденциальным документам",
+                "future.item2": "📊 Расширенная аналитика для отслеживания посещений рекрутерами",
+                "future.item3": "💬 Встроенная система чата для прямых обменов",
+                "future.item4": "🌍 Многоязычная версия (английский, испанский)",
+                "future.item5": "🎨 Настраиваемые темы в зависимости от отрасли",
+                "cta.title": "Готовы открыть для себя мою вселенную?",
+                "cta.text": "Теперь, когда вы знаете историю, свободно исследуйте все разделы этого интерактивного портфолио. Каждая страница была разработана, чтобы предложить вам уникальный опыт!",
+                "cta.button1": "Посмотреть мои проекты",
+                "cta.button2": "Открыть мои навыки",
+                "cta.button3": "Давайте сотрудничать",
+                "footer.copyright": "© 2025 Поль Бастиль МАССЕ. Все права защищены.",
+                "footer.developed": "Разработано с страстью",
+                "footer.tagline": "Современный подход к профессиональному портфолио"
+            },
+            de: {
+                "title": "Über mich - Paul Basthylle Massé Portfolio",
+                "logo": "PBM Portfolio",
+                "nav.home": "Startseite", "nav.electronics": "Elektronik", "nav.license": "Führerschein", "nav.education": "Werdegänge",
+                "nav.skills": "Fähigkeiten", "nav.sports": "Sport", "nav.languages": "Sprachen", "nav.analytics": "Analysen",
+                "nav.projects": "Projekte", "nav.contact": "Kontakt", "nav.hobbies": "Hobbys", "nav.about": "Über mich",
+                "hero.title": "Die Geschichte dieses Portfolios",
+                "hero.subtitle": "Erfahren Sie, warum und wie ich diese moderne Lösung entwickelt habe, um den traditionellen Lebenslauf zu ersetzen",
+                "story.idea.title": "Die revolutionäre Idee",
+                "story.idea.text1": "Alles begann mit einer einfachen Beobachtung: <strong>Warum sich im Jahr 2025 noch mit Papier-Lebensläufen belasten?</strong> Als leidenschaftlicher Entwickler für Innovation hatte ich die Idee, die professionelle Präsentation zu revolutionieren, indem ich etwas viel Vollständigeres und Interaktiveres als einen einfachen Lebenslauf schaffe.",
+                "story.idea.text2": "Das Ziel war klar: <em>die Präsentation meiner Fähigkeiten zu erleichtern, meine Aktivitäten intelligent zu organisieren und einen zentralen Raum für meinen gesamten beruflichen Werdegang zu schaffen.</em>",
+                "story.evolution.title": "Vom Lebenslauf zum vollständigen Ökosystem",
+                "story.evolution.text": "Was als einfacher digitaler Lebenslauf beginnen sollte, wurde schnell zu etwas viel Ehrgeizigerem. Ich erkannte, dass ich ein <strong>wahres professionelles Ökosystem</strong> schaffen konnte, das Folgendes umfasst:",
+                "story.evolution.feature1.title": "Vollständiger Werdegang",
+                "story.evolution.feature1.text": "Von meiner Geburt bis zu meinen zukünftigen Projekten - eine interaktive Zeitleiste meiner Entwicklung",
+                "story.evolution.feature2.title": "Technische Fähigkeiten",
+                "story.evolution.feature2.text": "Detaillierte Präsentation meiner Expertise in Entwicklung, Elektronik und Design",
+                "story.evolution.feature3.title": "Interaktives Portfolio",
+                "story.evolution.feature3.text": "Meine konkreten Leistungen mit Screenshots und technischen Erklärungen",
+                "story.evolution.feature4.title": "Zentralisierte Dokumente",
+                "story.evolution.feature4.text": "Alle meine Zertifikate, Lizenzen und Dokumente mit einem Klick zugänglich",
+                "story.evolution.feature5.title": "Direkter Kontakt",
+                "story.evolution.feature5.text": "Integrierte Formulare und direkte Links zu meinen beruflichen Netzwerken",
+                "story.evolution.feature6.title": "Dienstleistungen & Leistungen",
+                "story.evolution.feature6.text": "Klare Präsentation dessen, was ich anbiete, und meiner Erfolge",
+                "story.solution.title": "Eine 100% moderne Lösung",
+                "story.solution.text": "Stellen Sie sich vor: Statt ein PDF-Lebenslauf zu senden, das verloren gehen oder veraltet sein kann, <strong>sende ich einfach einen Link</strong>. Der Arbeitgeber oder Kunde hat sofort Zugang zu:",
+                "story.solution.benefit1.title": "Einem einzigen Link",
+                "story.solution.benefit1.text": "Keine Notwendigkeit, mehrere Versionen eines Lebenslaufs zu verwalten",
+                "story.solution.benefit2.title": "Immer aktuell",
+                "story.solution.benefit2.text": "Meine Informationen werden in Echtzeit aktualisiert",
+                "story.solution.benefit3.title": "Überall zugänglich",
+                "story.solution.benefit3.text": "Auf Computer, Tablet oder Smartphone",
+                "story.solution.benefit4.title": "Herunterladbare Dokumente",
+                "story.solution.benefit4.text": "Lizenzen, Zertifikate - alles ist sofort verfügbar",
+                "story.solution.benefit5.title": "Immersionerlebnis",
+                "story.solution.benefit5.text": "Flüssige Navigation und interaktive Entdeckung",
+                "vision.title": "Warum dieser Ansatz?",
+                "vision.text1": "Als Web- und Elektronikprofessional habe ich mit Personalvermittlern und Kunden zu tun, die Innovation schätzen. Was gibt es Besseres, als ihnen meine Fähigkeiten <strong>direkt durch ein Beispiel</strong> zu zeigen?",
+                "vision.tech3": "Responsives Design",
+                "vision.tech4": "Leistung",
+                "vision.tech5": "Sicher",
+                "vision.text2": "Dieses Portfolio demonstriert konkret meine Beherrschung der Frontend-Entwicklung, mein Gespür für Design und meine Fähigkeit, praktische und elegante Lösungen zu schaffen.",
+                "stats.title": "Das Projekt in Zahlen",
+                "stats.stat1": "Interaktive Abschnitte",
+                "stats.stat2": "Responsiv",
+                "stats.stat3": "Herunterladbare Dokumente",
+                "stats.stat4": "Mögliche Updates",
+                "stats.text": "Diese Website repräsentiert Stunden der Entwicklung, Überlegungen zur Benutzererfahrung und Optimierung, um die bestmögliche Präsentation meines beruflichen Profils zu bieten.",
+                "future.title": "Zukunftsvision",
+                "future.text": "Diese Plattform wird sich weiter mit meinen Fähigkeiten und Projekten entwickeln. Ich plane, bald hinzuzufügen:",
+                "future.item1": "🔒 Authentifizierungssystem für den Zugriff auf sensible Dokumente",
+                "future.item2": "📊 Erweiterte Analysen zur Verfolgung von Recruiter-Besuchen",
+                "future.item3": "💬 Integriertes Chatsystem für direkte Austauschmöglichkeiten",
+                "future.item4": "🌍 Mehrsprachige Version (Englisch, Spanisch)",
+                "future.item5": "🎨 Anpassbare Themen je nach Branche",
+                "cta.title": "Bereit, mein Universum zu entdecken?",
+                "cta.text": "Jetzt, da Sie die Geschichte kennen, erkunden Sie frei alle Abschnitte dieses interaktiven Portfolios. Jede Seite wurde entwickelt, um Ihnen ein einzigartiges Erlebnis zu bieten!",
+                "cta.button1": "Meine Projekte ansehen",
+                "cta.button2": "Meine Fähigkeiten entdecken",
+                "cta.button3": "Lassen Sie uns zusammenarbeiten",
+                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Alle Rechte vorbehalten.",
+                "footer.developed": "Mit Leidenschaft entwickelt",
+                "footer.tagline": "Ein moderner Ansatz für professionelle Portfolios"
+            }
+        };
+        window.translator.registerPageTranslations(aboutTranslations);
+    </script>
     <script src="static/script.js"></script>
+    <script>
+        // Animations au scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+    </script>
 </body>
 </html>
+

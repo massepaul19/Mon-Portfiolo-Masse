@@ -114,27 +114,16 @@
 	    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 	}
 
-	/* Styles spécifiques pour chaque type d'en-tête */
-	.block-header.faith {
-	    background: linear-gradient(135deg, #FFD700, #FFA500);
+	.block-header.faith { background: linear-gradient(135deg, #FFD700, #FFA500); }
+        .block-header.sport { background: linear-gradient(135deg, #FF6B6B, #FF8E8E); }
+        .block-header.coding { background: linear-gradient(135deg, #4ECDC4, #6EDDD6); }
+        .block-header.learning { background: linear-gradient(135deg, #A8E6CF, #88D8A3); }
+        
+        .block-header.cacao { 
+	    background: linear-gradient(135deg, #5C4033, #A0522D); 
+	    color: #fff;
 	}
-
-	.block-header.sport {
-	    background: linear-gradient(135deg, #4ECDC4, #44A08D);
-	}
-
-	.block-header.cacao {
-	    background: linear-gradient(135deg, #8B4513, #A0522D);
-	}
-
-	.block-header.coding {
-	    background: linear-gradient(135deg, #4ECDC4, #44A08D);
-	}
-
-	.block-header.learning {
-	    background: linear-gradient(135deg, #A8E6CF, #88D8A3);
-	}
-
+	
 	/* Étiquettes de caractéristiques */
 	.loisir-features {
 	    display: flex;
