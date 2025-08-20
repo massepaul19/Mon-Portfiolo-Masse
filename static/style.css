@@ -488,7 +488,7 @@ nav.scrolled .logo {
 }
 
 /* ==================== HEADER SECTION ==================== */
-	.header {
+	/*.header {
 	    background: linear-gradient(135deg, #ff6b35 0%, #2196F3 50%, #f7931e 100%);
 	    color: white;
 	    padding: 120px 30px 60px;
@@ -496,6 +496,15 @@ nav.scrolled .logo {
 	    position: relative;
 	    overflow: hidden;
 	}
+	*/
+	.header {
+            background: linear-gradient(135deg, #ff6b35 50%, #2196F3 0%, #f7931e 50% , #2196F3 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
 
         .header::before {
             content: '';
@@ -543,8 +552,8 @@ nav.scrolled .logo {
 
 
 	.header-logo {
-	    width: 80px;
-	    height: 80px;
+	    width: 100px;
+	    height: 100px;
 	    border-radius: 50%;
 	    border: 3px solid rgba(255, 255, 255, 0.3);
 	    box-shadow: 
@@ -553,7 +562,7 @@ nav.scrolled .logo {
 	    transition: transform 0.3s ease, box-shadow 0.3s ease;
 	    object-fit: cover;
 	    background: white;
-	    padding: 5px;
+	    padding: 3px;
 	}
 
 	.header-logo:hover {
@@ -699,7 +708,7 @@ nav.scrolled .logo {
 	    gap: 1rem;
 	}
 
-	/* ==================== PAGE D'ACCUEIL ==================== */
+	/* ==================== PAGE D'ACCUEIL ==================== *//*
 	#accueil {
 	    padding: 6rem 1rem 2rem;
 	    background: var(--white);
@@ -707,7 +716,17 @@ nav.scrolled .logo {
 	    text-align: center;
 	    margin-bottom: 1rem;
 	}
+	*/
+	#accueil {
+            background: linear-gradient(135deg, #ff6b35 30%, #2196F3 0%, #f7931e 50% , #2196F3 30%);
+            padding: 80px 0;
+            text-align: center;
+            color: var(--text-dark);
+            position: relative;
+            overflow: hidden;
+        }
 
+	
 	.hero-content {
 	    max-width: 800px;
 	    margin: 0 auto;
@@ -740,17 +759,18 @@ nav.scrolled .logo {
 	    color: var(--text-dark);
 	}
 
+	/* Option 4: Vert avec dégradé */
 	.profession {
 	    font-size: 1.3rem;
 	    margin-bottom: 1rem;
-	    color: var(--primary-color);
-	    font-weight: 600;
+	    color: #28a745; /* Vert Bootstrap */
+	    font-weight: 700;
 	}
 
 	.description {
 	    font-size: 1.1rem;
 	    margin-bottom: 3rem;
-	    color: var(--text-light);
+	    color: var(--text-with);
 	    max-width: 600px;
 	    margin-left: auto;
 	    margin-right: auto;
