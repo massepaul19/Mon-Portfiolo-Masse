@@ -6,12 +6,12 @@
     <title data-translate="title">À Propos - Paul Basthylle Massé Portfolio</title>
     <link rel="stylesheet" href="static/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
+<style>
         /* Styles spécifiques pour la page À propos */
         .about-hero {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 4rem 2rem;
+            padding: 4rem 1rem;
             text-align: center;
             margin-top: 0;
             position: relative;
@@ -39,26 +39,29 @@
         .about-hero p {
             font-size: 1.3rem;
             opacity: 0.9;
-            max-width: 800px;
+            max-width: 90%;
             margin: 0 auto;
             position: relative;
             z-index: 2;
         }
 
         .story-section {
+            width: 95%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            padding: 2rem 1rem;
         }
 
         .story-card {
             background: white;
-            border-radius: 20px;
-            padding: 3rem;
-            margin: 2rem 0;
+            border-radius: 15px;
+            padding: 2rem 1.5rem;
+            margin: 1rem 0;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             position: relative;
             overflow: hidden;
+            width: 100%;
         }
 
         .story-card::before {
@@ -78,6 +81,7 @@
             display: flex;
             align-items: center;
             gap: 1rem;
+            flex-wrap: wrap;
         }
 
         .story-card h2 i {
@@ -93,18 +97,20 @@
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            width: 100%;
         }
 
         .feature-card {
             background: white;
             border-radius: 15px;
-            padding: 2rem;
+            padding: 2rem 1.5rem;
             text-align: center;
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s ease;
+            width: 100%;
         }
 
         .feature-card:hover {
@@ -137,13 +143,14 @@
 
         .vision-section {
             background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-            padding: 4rem 2rem;
-            margin: 3rem 0;
+            padding: 3rem 1rem;
+            margin: 2rem 0;
             border-radius: 0;
+            width: 100%;
         }
 
         .vision-content {
-            max-width: 1000px;
+            max-width: 95%;
             margin: 0 auto;
             text-align: center;
         }
@@ -167,6 +174,7 @@
             justify-content: center;
             gap: 1rem;
             margin: 2rem 0;
+            width: 100%;
         }
 
         .tech-badge {
@@ -179,18 +187,22 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            flex: 1 1 auto;
+            min-width: 120px;
+            justify-content: center;
         }
 
         .benefits-list {
             background: white;
             border-radius: 15px;
-            padding: 2rem;
+            padding: 2rem 1.5rem;
             margin: 2rem 0;
+            width: 100%;
         }
 
         .benefit-item {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 1rem;
             padding: 1rem 0;
             border-bottom: 1px solid #eee;
@@ -209,15 +221,17 @@
             align-items: center;
             justify-content: center;
             color: #667eea;
+            flex-shrink: 0;
         }
 
         .cta-section {
             background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
             text-align: center;
-            padding: 3rem 2rem;
+            padding: 3rem 1.5rem;
             border-radius: 20px;
-            margin: 3rem auto;
+            margin: 2rem auto;
+            width: 95%;
             max-width: 1000px;
         }
 
@@ -250,6 +264,9 @@
             border-radius: 25px;
             font-weight: 600;
             transition: all 0.3s ease;
+            flex: 1 1 auto;
+            min-width: 200px;
+            justify-content: center;
         }
 
         .cta-button:hover {
@@ -259,15 +276,16 @@
 
         .stats-section {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            width: 100%;
         }
 
         .stat-card {
             background: white;
             text-align: center;
-            padding: 2rem;
+            padding: 2rem 1rem;
             border-radius: 15px;
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
         }
@@ -284,22 +302,117 @@
             font-weight: 500;
         }
 
+        /* Optimisations mobile */
         @media (max-width: 768px) {
+            .about-hero {
+                padding: 3rem 1rem;
+            }
+            
             .about-hero h1 {
-                font-size: 2rem;
+                font-size: 2.2rem;
+            }
+            
+            .about-hero p {
+                font-size: 1.1rem;
+                max-width: 100%;
+            }
+            
+            .story-section {
+                width: 100%;
+                padding: 1.5rem 1rem;
             }
             
             .story-card {
-                padding: 2rem;
+                padding: 1.5rem 1rem;
+                margin: 0.5rem 0;
+            }
+            
+            .story-card h2 {
+                font-size: 1.6rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
             }
             
             .features-grid {
                 grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .feature-card {
+                padding: 1.5rem 1rem;
+            }
+            
+            .vision-section {
+                padding: 2rem 1rem;
+            }
+            
+            .vision-section h2 {
+                font-size: 2rem;
+            }
+            
+            .vision-section p {
+                font-size: 1rem;
+            }
+            
+            .tech-badge {
+                min-width: 100px;
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .cta-section {
+                width: 100%;
+                padding: 2rem 1rem;
+                border-radius: 10px;
             }
             
             .cta-buttons {
                 flex-direction: column;
-                align-items: center;
+                align-items: stretch;
+            }
+            
+            .cta-button {
+                min-width: auto;
+            }
+            
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .stat-card {
+                padding: 1.5rem 1rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .benefits-list {
+                padding: 1.5rem 1rem;
+            }
+            
+            .benefit-item {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+        }
+
+        /* Optimisations tablette */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .story-section {
+                width: 95%;
+                padding: 2rem 1.5rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-section {
+                grid-template-columns: repeat(4, 1fr);
             }
         }
     </style>
