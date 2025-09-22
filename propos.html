@@ -3,325 +3,304 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="title">Projets - Paul Basthylle Massé</title>
+    <title data-translate="title">À Propos - Paul Basthylle Massé Portfolio</title>
     <link rel="stylesheet" href="static/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="/cdn.conveythis.com/javascript/conveythis.js?api_key=pub.azc73a5e8e3a0659093a2eaefb0e3ff"></script>
     <style>
-        /* Hero Section */
-        .projects-hero {
+        /* Styles spécifiques pour la page À propos */
+        .about-hero {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 4rem 0;
+            padding: 4rem 2rem;
             text-align: center;
-            margin-top: 80px;
+            margin-top: 0;
+            position: relative;
+            overflow: hidden;
         }
-        .projects-hero h1 {
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(255,255,255,0.1)"></path></svg>') no-repeat center center / cover;
+            opacity: 0.3;
+        }
+
+        .about-hero h1 {
             font-size: 3rem;
             margin-bottom: 1rem;
-            font-weight: bold;
+            position: relative;
+            z-index: 2;
         }
-        .projects-hero p {
+
+        .about-hero p {
             font-size: 1.3rem;
             opacity: 0.9;
             max-width: 800px;
             margin: 0 auto;
+            position: relative;
+            z-index: 2;
         }
 
-        /* Category Colors */
-        .category-web .category-icon {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-        }
-        .category-electronics .category-icon {
-            background: linear-gradient(135deg, #28a745, #20c997);
-        }
-        .category-analytics .category-icon {
-            background: linear-gradient(135deg, #fd7e14, #ff8c00);
-        }
-        .category-security .category-icon {
-            background: linear-gradient(135deg, #007bff, #0056b3);
-        }
-        .category-sport .category-icon {
-            background: linear-gradient(135deg, #e91e63, #ad1457);
-        }
-        .category-academic .category-icon {
-            background: linear-gradient(135deg, #6f42c1, #563d7c);
-        }
-
-        /* Projects Container */
-        .projects-container {
-            max-width: 1700px;
+        .story-section {
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 5rem 1rem;
+            padding: 4rem 2rem;
         }
 
-        /* Category Header */
-        .category-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 3rem;
-            padding-bottom: 1rem;
-            border-bottom: 3px solid #667eea;
-        }
-        .category-icon {
-            width: 80px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-        }
-        .category-title {
-            font-size: 2.2rem;
-            color: #333;
-            font-weight: bold;
-            margin: 0;
-        }
-        .category-description {
-            color: #666;
-            font-size: 1.1rem;
-            margin-left: auto;
-            max-width: 400px;
-            text-align: right;
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        /* Project Card */
-        .project-card {
+        .story-card {
             background: white;
-            border-radius: 15px;
-            overflow: hidden;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: 1px solid #f0f0f0;
-        }
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-        }
-        .project-image {
-            width: 100%;
-            height: 220px;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #888;
-            font-style: italic;
-            border-bottom: 1px solid #eee;
             position: relative;
             overflow: hidden;
         }
-        .project-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .project-status {
+
+        .story-card::before {
+            content: '';
             position: absolute;
-            top: 10px;
-            right: 10px;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            text-transform: uppercase;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
         }
-        .status-completed {
-            background: #28a745;
-            color: white;
-        }
-        .status-progress {
-            background: #ffc107;
+
+        .story-card h2 {
             color: #333;
-        }
-        .status-planning {
-            background: #6c757d;
-            color: white;
-        }
-        .project-content {
-            padding: 2rem;
-        }
-        .project-title {
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 0.8rem;
-        }
-        .project-description {
-            color: #666;
-            line-height: 1.6;
+            font-size: 2rem;
             margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-        }
-        .project-tech {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
-        .tech-tag {
-            padding: 4px 10px;
-            background: #f8f9ff;
-            color: #667eea;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            border: 1px solid #e8ebff;
-        }
-        .project-links {
-            display: flex;
+            align-items: center;
             gap: 1rem;
         }
-        .project-link {
-            flex: 1;
+
+        .story-card h2 i {
+            color: #667eea;
+        }
+
+        .story-card p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
-            padding: 0.8rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-        .link-primary {
-            background: #667eea;
+            margin: 0 auto 1.5rem;
             color: white;
+            font-size: 2rem;
         }
-        .link-primary:hover {
-            background: #5a67d8;
-            transform: translateY(-2px);
+
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
         }
-        .link-secondary {
-            background: transparent;
-            color: #667eea;
-            border: 2px solid #667eea;
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
         }
-        .link-secondary:hover {
-            background: #667eea;
-            color: white;
+
+        .vision-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 4rem 2rem;
+            margin: 3rem 0;
+            border-radius: 0;
         }
-        .link-disabled {
-            background: #e9ecef;
-            color: #6c757d;
-            cursor: not-allowed;
-        }
-        .project-metrics {
-            display: flex;
-            justify-content: space-around;
-            padding: 1rem;
-            background: #f8f9ff;
-            margin-top: 1rem;
-        }
-        .metric {
+
+        .vision-content {
+            max-width: 1000px;
+            margin: 0 auto;
             text-align: center;
         }
-        .metric-value {
+
+        .vision-section h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        .vision-section p {
             font-size: 1.2rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .tech-badge {
+            background: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            color: #667eea;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .benefits-list {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .benefit-item:last-child {
+            border-bottom: none;
+        }
+
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f4fd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem auto;
+            max-width: 1000px;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
             font-weight: bold;
             color: #667eea;
         }
-        .metric-label {
-            font-size: 0.8rem;
+
+        .stat-label {
             color: #666;
+            margin-top: 0.5rem;
+            font-weight: 500;
         }
 
-        /* Social Section */
-        .social-section {
-            max-width: 1200px;
-            margin: 4rem auto;
-            padding: 2rem;
-            text-align: center;
-        }
-        .social-section h3 {
-            margin-bottom: 2rem;
-            font-size: 1.5rem;
-            color: #333;
-        }
-        .social-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .social-link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            color: white;
-            text-decoration: none;
-            font-size: 1.5rem;
-            transition: transform 0.3s ease;
-        }
-        .social-link:hover {
-            transform: translateY(-5px);
-        }
-        .linkedin { background: #0077b5; }
-        .github { background: #333; }
-        .facebook { background: #3b5998; }
-        .whatsapp { background: #25d366; }
-        .arduino { background: #00979d; }
-        .tinkercad { background: #00a8e6; }
-        .messenger { background: #006aff; }
-        .gmail { background: #d44638; }
-        .telegram { background: #0088cc; }
-        .worwi { background: #4285f4; }
-        .matomo { background: #31528b; }
-
-        /* Responsive */
         @media (max-width: 768px) {
-            .projects-hero h1 {
+            .about-hero h1 {
                 font-size: 2rem;
             }
-            .projects-hero p {
-                font-size: 1.1rem;
+            
+            .story-card {
+                padding: 2rem;
             }
-            .category-header {
-                flex-direction: column;
-                text-align: center;
-            }
-            .category-description {
-                text-align: center;
-                margin: 1rem 0 0 0;
-                max-width: none;
-            }
-            .projects-grid {
+            
+            .features-grid {
                 grid-template-columns: 1fr;
-                gap: 2rem;
             }
-            .project-links {
+            
+            .cta-buttons {
                 flex-direction: column;
+                align-items: center;
             }
-            .social-links {
-                gap: 1rem;
-            }
-        }
-
-        /* Animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
         }
     </style>
 </head>
@@ -364,1019 +343,457 @@
                 <li><a href="sport.html"><i class="fas fa-running"></i> <span data-translate="nav.sports">Sport</span></a></li>
                 <li><a href="langues.html"><i class="fas fa-language"></i> <span data-translate="nav.languages">Langues</span></a></li>
                 <li><a href="analyse.html"><i class="fas fa-chart-line"></i> <span data-translate="nav.analytics">Analytics</span></a></li>
-                <li><a href="projets.html" class="active"><i class="fas fa-project-diagram"></i> <span data-translate="nav.projects">Projets</span></a></li>
+                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> <span data-translate="nav.projects">Projets</span></a></li>
                 <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-translate="nav.contact">Contact</span></a></li>
                 <li><a href="loisirs.html"><i class="fas fa-heart"></i> <span data-translate="nav.hobbies">Loisirs</span></a></li>
-                <li><a href="propos.html"><i class="fas fa-info-circle"></i> <span data-translate="nav.about">À Propos</span></a></li>
+                <li><a href="propos.html" class="active"><i class="fas fa-user"></i> <span data-translate="nav.about">À Propos</span></a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="projects-hero fade-in">
-        <div class="hero-content">
-            <h1><i class="fas fa-project-diagram"></i> <span data-translate="hero.title">Mes Projets</span></h1>
-            <p data-translate="hero.subtitle">
-                Découvrez mes réalisations dans le développement web, l'électronique, l'analyse de données et plus encore.
-                Chaque projet reflète ma passion pour l'innovation technologique.
-            </p>
-        </div>
+    <section class="about-hero">
+        <h1><i class="fas fa-lightbulb"></i> <span data-translate="hero.title">L'Histoire de Ce Portfolio</span></h1>
+        <p data-translate="hero.subtitle">Découvrez pourquoi et comment j'ai conçu cette solution moderne pour remplacer le CV traditionnel</p>
     </section>
 
-    <!-- Projets Container -->
-    <div class="projects-container">
-        <!-- Développement Web -->
-        <section class="project-category category-web fade-in">
-            <div class="category-header">
-                <div class="category-icon">
-                    <i class="fas fa-laptop-code"></i>
+    <main class="story-section">
+        <!-- L'idée originale -->
+        <div class="story-card">
+            <h2><i class="fas fa-rocket"></i> <span data-translate="idea.title">L'Idée Révolutionnaire</span></h2>
+            <p data-translate="idea.description1">
+                Tout a commencé par une simple observation : <strong>pourquoi s'embarrasser avec des CVs papier en 2025 ?</strong> 
+                En tant que développeur passionné par l'innovation, j'ai eu l'idée de révolutionner la présentation professionnelle 
+                en créant quelque chose de bien plus complet et interactif qu'un simple CV.
+            </p>
+            <p data-translate="idea.description2">
+                L'objectif était clair : <em>faciliter le travail de présentation de mes compétences, organiser intelligemment 
+                mes activités, et créer un espace centralisé pour tout mon parcours professionnel.</em>
+            </p>
+        </div>
+
+        <!-- L'évolution du projet -->
+        <div class="story-card">
+            <h2><i class="fas fa-chart-line"></i> <span data-translate="evolution.title">De CV à Écosystème Complet</span></h2>
+            <p data-translate="evolution.description">
+                Ce qui devait être un simple CV numérique est rapidement devenu quelque chose de beaucoup plus ambitieux. 
+                J'ai réalisé que je pouvais créer un <strong>véritable écosystème professionnel</strong> qui inclut :
+            </p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3 data-translate="features.journey.title">Parcours Complet</h3>
+                    <p data-translate="features.journey.description">De ma naissance à mes projets futurs, une timeline interactive de mon évolution</p>
                 </div>
-                <div>
-                    <h2 class="category-title" data-translate="web.title">Développement Web</h2>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 data-translate="features.skills.title">Compétences Techniques</h3>
+                    <p data-translate="features.skills.description">Présentation détaillée de mes expertises en développement, électronique et design</p>
                 </div>
-                <p class="category-description" data-translate="web.description">
-                    Applications web modernes avec HTML5, CSS3, JavaScript et frameworks récents
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 data-translate="features.portfolio.title">Portfolio Interactif</h3>
+                    <p data-translate="features.portfolio.description">Mes réalisations concrètes avec captures d'écran et explications techniques</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3 data-translate="features.documents.title">Documents Centralisés</h3>
+                    <p data-translate="features.documents.description">Tous mes certificats, permis et justificatifs accessibles en un clic</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 data-translate="features.contact.title">Contact Direct</h3>
+                    <p data-translate="features.contact.description">Formulaires intégrés et liens directs vers mes réseaux professionnels</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 data-translate="features.services.title">Services & Réalisations</h3>
+                    <p data-translate="features.services.description">Présentation claire de ce que je propose et de mes accomplissements</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- La solution moderne -->
+        <div class="story-card">
+            <h2><i class="fas fa-globe"></i> <span data-translate="solution.title">Une Solution 100% Moderne</span></h2>
+            <p data-translate="solution.description">
+                Imaginez la situation : au lieu d'envoyer un CV PDF qui peut se perdre ou devenir obsolète, 
+                <strong>j'envoie simplement un lien</strong>. L'employeur ou le client accède immédiatement à :
+            </p>
+            
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div>
+                        <strong data-translate="benefits.unique.title">Un lien unique</strong> - <span data-translate="benefits.unique.description">Plus besoin de gérer plusieurs versions de CV</span>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-sync"></i>
+                    </div>
+                    <div>
+                        <strong data-translate="benefits.updated.title">Toujours à jour</strong> - <span data-translate="benefits.updated.description">Mes informations sont mises à jour en temps réel</span>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div>
+                        <strong data-translate="benefits.accessible.title">Accessible partout</strong> - <span data-translate="benefits.accessible.description">Sur ordinateur, tablette ou smartphone</span>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <div>
+                        <strong data-translate="benefits.documents.title">Documents téléchargeables</strong> - <span data-translate="benefits.documents.description">Permis, certificats, tout est disponible instantanément</span>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div>
+                        <strong data-translate="benefits.immersive.title">Expérience immersive</strong> - <span data-translate="benefits.immersive.description">Navigation fluide et découverte interactive</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pourquoi cette approche -->
+        <div class="vision-section">
+            <div class="vision-content">
+                <h2 data-translate="vision.title">Pourquoi Cette Approche ?</h2>
+                <p data-translate="vision.description1">
+                    En tant que professionnel du web et de l'électronique, je côtoie des recruteurs et clients 
+                    qui apprécient l'innovation. Quoi de mieux que de leur montrer mes compétences 
+                    <strong>directement par l'exemple</strong> ?
+                </p>
+                
+                <div class="tech-stack">
+                    <div class="tech-badge">
+                        <i class="fab fa-html5"></i> HTML5/CSS3
+                    </div>
+                    <div class="tech-badge">
+                        <i class="fab fa-js"></i> JavaScript
+                    </div>
+                    <div class="tech-badge">
+                        <i class="fas fa-mobile-alt"></i> <span data-translate="tech.responsive">Responsive Design</span>
+                    </div>
+                    <div class="tech-badge">
+                        <i class="fas fa-rocket"></i> <span data-translate="tech.performance">Performance</span>
+                    </div>
+                    <div class="tech-badge">
+                        <i class="fas fa-shield-alt"></i> <span data-translate="tech.secure">Sécurisé</span>
+                    </div>
+                </div>
+                
+                <p data-translate="vision.description2">
+                    Ce portfolio démontre concrètement ma maîtrise du développement front-end, 
+                    mon sens du design, et ma capacité à créer des solutions pratiques et élégantes.
                 </p>
             </div>
-            <div class="projects-grid">
-                <!-- Application Football -->
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="static/foot/foot2.png" alt="Application Football FootMaster" onerror="this.src='https://via.placeholder.com/400x250/667eea/ffffff?text=FootMaster'">
-                        <div class="project-status status-completed" data-translate="footmaster.status">Terminé</div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title" data-translate="footmaster.title">FootMaster - Application Football</h3>
-                        <p class="project-description" data-translate="footmaster.description">
-                            Application web complète pour la gestion d'équipes de football, suivi des matchs,
-                            statistiques en temps réel et communauté de joueurs. Interface intuitive et responsive.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">HTML5</span>
-                            <span class="tech-tag">CSS3</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag" data-translate="footmaster.tech4">Backend</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="http://37.60.244.227:5000/" class="project-link link-primary" target="_blank">
-                                <i class="fas fa-external-link-alt"></i> <span data-translate="footmaster.link">Voir l'app</span>
-                            </a>
-                        </div>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <div class="metric-value">100%</div>
-                                <div class="metric-label" data-translate="footmaster.metric1">Terminé</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-value">5</div>
-                                <div class="metric-label" data-translate="footmaster.metric2">Fonctionnalités</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        </div>
 
-                <!-- Service Logement Étudiants -->
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <i class="fas fa-home" style="font-size: 3rem; color: #667eea;"></i>
-                        <div class="project-status status-completed" data-translate="logement.status">En ligne</div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title" data-translate="logement.title">Service Logement Étudiants</h3>
-                        <p class="project-description" data-translate="logement.description">
-                            Plateforme web dédiée aux étudiants français pour la recherche et réservation de logements.
-                            Interface moderne avec système de filtres et gestion des réservations en temps réel.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">HTML5</span>
-                            <span class="tech-tag">CSS3</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag" data-translate="logement.tech4">Géolocalisation</span>
-                            <span class="tech-tag">API</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://msnlm-frontend.onrender.com/" class="project-link link-primary" target="_blank">
-                                <i class="fas fa-external-link-alt"></i> <span data-translate="logement.link1">Visiter le site</span>
-                            </a>
-                            <a href="contact.html" class="project-link link-secondary">
-                                <i class="fas fa-info-circle"></i> <span data-translate="logement.link2">Plus d'infos</span>
-                            </a>
-                        </div>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <div class="metric-value">100%</div>
-                                <div class="metric-label" data-translate="logement.metric1">Opérationnel</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-value">500+</div>
-                                <div class="metric-label" data-translate="logement.metric2">Logements</div>
-                            </div>
-                        </div>
-                    </div>
+        <!-- Statistiques du projet -->
+        <div class="story-card">
+            <h2><i class="fas fa-chart-bar"></i> <span data-translate="stats.title">Le Projet en Chiffres</span></h2>
+            
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label" data-translate="stats.sections">Sections Interactives</div>
                 </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label" data-translate="stats.responsive">Responsive</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label" data-translate="stats.documents">Documents Téléchargeables</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label" data-translate="stats.updates">Mises à Jour Possibles</div>
+                </div>
+            </div>
+            
+            <p data-translate="stats.description">
+                Ce site représente des heures de développement, de réflexion sur l'expérience utilisateur, 
+                et d'optimisation pour offrir la meilleure présentation possible de mon profil professionnel.
+            </p>
+        </div>
 
-                <!-- Application Coopérative Cacao -->
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="static/cacao.png" alt="Application cacao" onerror="this.src='https://via.placeholder.com/400x250/28a745/ffffff?text=Cacao+Coop'">
-                        <div class="project-status status-progress" data-translate="cacao.status">Amélioration à la demande</div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title" data-translate="cacao.title">Système de Gestion - Coopérative Cacao</h3>
-                        <p class="project-description" data-translate="cacao.description">
-                            Application web pour la gestion d'une coopérative de cacao à Bobog.
-                            Stockage de données, calculs automatiques, visualisation de l'évolution,
-                            statistiques et tableau de bord administratif pour optimiser la production.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">HTML5</span>
-                            <span class="tech-tag">CSS3</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag" data-translate="cacao.tech4">Base de données</span>
-                            <span class="tech-tag" data-translate="cacao.tech5">Dashboard</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="contact.html" class="project-link link-secondary">
-                                <i class="fas fa-envelope"></i> <span data-translate="cacao.link">Me contacter</span>
-                            </a>
-                        </div>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <div class="metric-value">90%</div>
-                                <div class="metric-label" data-translate="cacao.metric1">Avancement</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-value">3</div>
-                                <div class="metric-label" data-translate="cacao.metric2">Modules</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <!-- L'avenir -->
+        <div class="story-card">
+            <h2><i class="fas fa-telescope"></i> <span data-translate="future.title">Vision d'Avenir</span></h2>
+            <p data-translate="future.description">
+                Cette plateforme continuera d'évoluer avec mes compétences et mes projets. 
+                J'envisage d'ajouter prochainement :
+            </p>
+            <ul style="color: #666; line-height: 1.8; font-size: 1.1rem; margin-left: 2rem;">
+                <li data-translate="future.feature1">🔒 Système d'authentification pour l'accès aux documents sensibles</li>
+                <li data-translate="future.feature2">📊 Analytics avancés pour suivre les visites des recruteurs</li>
+                <li data-translate="future.feature3">💬 Système de chat intégré pour les échanges directs</li>
+                <li data-translate="future.feature4">🌍 Version multilingue (anglais, espagnol)</li>
+                <li data-translate="future.feature5">🎨 Thèmes personnalisables selon le secteur d'activité</li>
+            </ul>
+        </div>
 
-                <!-- Portfolio Personnel -->
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="static/ma_photo.png" alt="Portfolio Paul-Basthylle" onerror="this.src='https://via.placeholder.com/400x250/764ba2/ffffff?text=Portfolio'">
-                        <div class="project-status status-completed" data-translate="portfolio.status">Terminé</div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title" data-translate="portfolio.title">Portfolio Personnel</h3>
-                        <p class="project-description" data-translate="portfolio.description">
-                            Site web portfolio moderne présentant mes compétences, projets et parcours.
-                            Design responsive avec animations, formulaires de contact et intégration d'analytics.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">HTML5</span>
-                            <span class="tech-tag">CSS3</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag" data-translate="portfolio.tech4">Responsive</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="index.html" class="project-link link-primary">
-                                <i class="fas fa-home"></i> <span data-translate="portfolio.link">Voir le site</span>
-                            </a>
-                        </div>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <div class="metric-value">100%</div>
-                                <div class="metric-label" data-translate="portfolio.metric1">Terminé</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-value">12</div>
-                                <div class="metric-label" data-translate="portfolio.metric2">Pages</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projets Académiques -->
-        <section class="project-category category-academic fade-in">
-            <div class="category-header">
-                <div class="category-icon">
-                    <i class="fas fa-calculator"></i>
-                </div>
-                <div>
-                    <h2 class="category-title" data-translate="academic.title">Projets Académiques</h2>
-                </div>
-                <p class="category-description" data-translate="academic.description">
-                    Outils développés pour l'université et l'éducation
-                </p>
-            </div>
-            <div class="projects-grid">
-                <!-- Calculateur MGP -->
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="static/academique.png" alt="Calculateur MGP">
-                        <div class="project-status status-completed" data-translate="mgp.status">Terminé</div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title" data-translate="mgp.title">Calculateur MGP - Université de Yaoundé 1</h3>
-                        <p class="project-description" data-translate="mgp.description">
-                            Application web de calcul automatique de la Moyenne Générale Pondérée pour les étudiants
-                            du lycée et de l'Université de Yaoundé 1. Interface intuitive avec sauvegarde et historique des notes.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">HTML5</span>
-                            <span class="tech-tag">CSS3</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag" data-translate="mgp.tech4">Calculs</span>
-                            <span class="tech-tag" data-translate="mgp.tech5">LocalStorage</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://calcul-mgp.onrender.com/" class="project-link link-primary" target="_blank">
-                                <i class="fas fa-calculator"></i> <span data-translate="mgp.link1">Utiliser l'outil</span>
-                            </a>
-                            <a href="contact.html" class="project-link link-secondary">
-                                <i class="fas fa-info-circle"></i> <span data-translate="mgp.link2">Plus d'infos</span>
-                            </a>
-                        </div>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <div class="metric-value">100%</div>
-                                <div class="metric-label" data-translate="mgp.metric1">Fonctionnel</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-value">200+</div>
-                                <div class="metric-label" data-translate="mgp.metric2">Utilisateurs</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Électronique & IoT -->
-        <section class="project-category category-electronics fade-in">
-            <div class="category-header">
-                <div class="category-icon">
-                    <i class="fas fa-microchip"></i>
-                </div>
-                <div>
-                    <h2 class="category-title" data-translate="electronics.title">Électronique & IoT</h2>
-                </div>
-                <p class="category-description" data-translate="electronics.description">
-                    Projets Arduino, systèmes embarqués et solutions domotiques intelligentes
-                </p>
-            </div>
-            <div class="projects-grid">
-                <!-- Système de Signalisation -->
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="static/projet.png" alt="Système de Signalisation Intelligent" onerror="this.src='https://via.placeholder.com/400x250/28a745/ffffff?text=Signalisation'">
-                        <div class="project-status status-completed" data-translate="signalisation.status">Terminé</div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title" data-translate="signalisation.title">Système de Signalisation Intelligent</h3>
-                        <p class="project-description" data-translate="signalisation.description">
-                            Feu de circulation automatisé avec Arduino. Gestion des cycles de feux,
-                            détection de véhicules et mode d'urgence. Projet d'étude en électronique appliquée.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Arduino</span>
-                            <span class="tech-tag" data-translate="signalisation.tech2">LED</span>
-                            <span class="tech-tag" data-translate="signalisation.tech3">Capteurs</span>
-                            <span class="tech-tag">C++</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="electronique.html" class="project-link link-primary">
-                                <i class="fas fa-info-circle"></i> <span data-translate="signalisation.link">Détails</span>
-                            </a>
-                        </div>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <div class="metric-value">100%</div>
-                                <div class="metric-label" data-translate="signalisation.metric1">Fonctionnel</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-value">4</div>
-                                <div class="metric-label" data-translate="signalisation.metric2">Capteurs</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Système Domotique -->
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <i class="fas fa-home" style="font-size: 3rem; color: #4ECDC4;"></i>
-                        <div class="project-status status-planning" data-translate="domotique.status">Planifié</div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title" data-translate="domotique.title">Système Domotique Multi-Maisons</h3>
-                        <p class="project-description" data-translate="domotique.description">
-                            Projet ambitieux de contrôle domotique connecté au serveur.
-                            Application web pour gérer plusieurs maisons : éclairage, sécurité, température.
-                            En phase d'apprentissage et de conception.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Arduino</span>
-                            <span class="tech-tag">WiFi</span>
-                            <span class="tech-tag" data-translate="domotique.tech3">Serveur Web</span>
-                            <span class="tech-tag">IoT</span>
-                            <span class="tech-tag" data-translate="domotique.tech5">Capteurs</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link link-disabled">
-                                <i class="fas fa-clock"></i> <span data-translate="domotique.link">En préparation</span>
-                            </a>
-                        </div>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <div class="metric-value">10%</div>
-                                <div class="metric-label" data-translate="domotique.metric1">Conception</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-value">∞</div>
-                                <div class="metric-label" data-translate="domotique.metric2">Potentiel</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Analyse de Données -->
-        <section class="project-category category-analytics fade-in">
-            <div class="category-header">
-                <div class="category-icon">
-                    <i class="fas fa-chart-line"></i>
-                </div>
-                <div>
-                    <h2 class="category-title" data-translate="analytics.title">Analyse de Données</h2>
-                </div>
-                <p class="category-description" data-translate="analytics.description">
-                    Solutions d'analytics et de tracking avec Matomo et outils de visualisation
-                </p>
-            </div>
-            <div class="projects-grid">
-                <!-- Intégration Matomo -->
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="static/matomo/matomo.png" alt="Matomo Analytics" onerror="this.src='https://via.placeholder.com/400x250/fd7e14/ffffff?text=Matomo'">
-                        <div class="project-status status-completed" data-translate="matomo.status">Actif</div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title" data-translate="matomo.title">Implémentation Matomo Analytics</h3>
-                        <p class="project-description" data-translate="matomo.description">
-                            Mise en place de solutions d'analyse web respectueuses de la vie privée.
-                            Tableaux de bord personnalisés, suivi des conversions et rapports automatisés
-                            pour différents projets clients.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Matomo</span>
-                            <span class="tech-tag" data-translate="matomo.tech2">Analytics</span>
-                            <span class="tech-tag">GDPR</span>
-                            <span class="tech-tag" data-translate="matomo.tech4">Dashboard</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="analyse.html" class="project-link link-primary">
-                                <i class="fas fa-chart-bar"></i> <span data-translate="matomo.link">Voir Analytics</span>
-                            </a>
-                        </div>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <div class="metric-value">24/7</div>
-                                <div class="metric-label" data-translate="matomo.metric1">Monitoring</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-value">3</div>
-                                <div class="metric-label" data-translate="matomo.metric2">Sites suivis</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sécurité Réseau -->
-        <section class="project-category category-security fade-in">
-            <div class="category-header">
-                <div class="category-icon">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <div>
-                    <h2 class="category-title" data-translate="security.title">Sécurité Réseau</h2>
-                </div>
-                <p class="category-description" data-translate="security.description">
-                    Solutions de sécurisation avec pfSense et administration système
-                </p>
-            </div>
-            <div class="projects-grid">
-                <!-- Configuration pfSense -->
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="static/pfsense/pfsense.png" alt="pfSense Security" onerror="this.src='https://via.placeholder.com/400x250/007bff/ffffff?text=pfSense'">
-                        <div class="project-status status-completed" data-translate="pfsense.status">Opérationnel</div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title" data-translate="pfsense.title">Configuration pfSense</h3>
-                        <p class="project-description" data-translate="pfsense.description">
-                            Mise en place de pare-feu pfSense pour sécuriser les infrastructures réseau.
-                            Configuration VPN, règles de filtrage et monitoring de sécurité pour environments multi-clients.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">pfSense</span>
-                            <span class="tech-tag" data-translate="pfsense.tech2">Firewall</span>
-                            <span class="tech-tag">VPN</span>
-                            <span class="tech-tag" data-translate="pfsense.tech4">Sécurité</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link link-secondary">
-                                <i class="fas fa-lock"></i> <span data-translate="pfsense.link">Confidentiel</span>
-                            </a>
-                        </div>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <div class="metric-value">99.9%</div>
-                                <div class="metric-label" data-translate="pfsense.metric1">Uptime</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-value">5</div>
-                                <div class="metric-label" data-translate="pfsense.metric2">Règles actives</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projets Sportifs -->
-        <section class="project-category category-sport fade-in">
-            <div class="category-header">
-                <div class="category-icon">
-                    <i class="fas fa-futbol"></i>
-                </div>
-                <div>
-                    <h2 class="category-title" data-translate="sport.title">Projets Sportifs</h2>
-                </div>
-                <p class="category-description" data-translate="sport.description">
-                    Applications et outils liés à ma passion pour le football
-                </p>
-            </div>
-            <div class="projects-grid">
-                <!-- Analyse Performance Football -->
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="static/foot1.jpeg" alt="Football Analysis" onerror="this.src='https://via.placeholder.com/400x250/e91e63/ffffff?text=Football'">
-                        <div class="project-status status-progress" data-translate="football.status">En cours</div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title" data-translate="football.title">Outil d'Analyse Performance</h3>
-                        <p class="project-description" data-translate="football.description">
-                            Développement d'outils d'analyse des performances footballistiques.
-                            Suivi des statistiques personnelles, progression technique et planification
-                            d'entraînements adaptés.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag" data-translate="football.tech1">Data Analysis</span>
-                            <span class="tech-tag" data-translate="football.tech2">Charts</span>
-                            <span class="tech-tag" data-translate="football.tech3">Performance</span>
-                            <span class="tech-tag" data-translate="football.tech4">Mobile</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="sport.html" class="project-link link-primary">
-                                <i class="fas fa-running"></i> <span data-translate="football.link">Mon parcours</span>
-                            </a>
-                        </div>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <div class="metric-value">7+</div>
-                                <div class="metric-label" data-translate="football.metric1">Années exp.</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-value">50+</div>
-                                <div class="metric-label" data-translate="football.metric2">Matchs suivis</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Liens sociaux -->
-        <div class="social-section fade-in">
-            <h3 data-translate="social.title">Retrouvez-moi sur</h3>
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/paul-bastille-masse" class="social-link linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-                    <i class="fab fa-linkedin"></i>
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h2 data-translate="cta.title">Prêt à Découvrir Mon Univers ?</h2>
+            <p data-translate="cta.description">
+                Maintenant que vous connaissez l'histoire, explorez librement toutes les sections 
+                de ce portfolio interactif. Chaque page a été conçue pour vous offrir une expérience unique !
+            </p>
+            
+            <div class="cta-buttons">
+                <a href="projets.html" class="cta-button">
+                    <i class="fas fa-eye"></i>
+                    <span data-translate="cta.projects">Voir Mes Projets</span>
                 </a>
-                <a href="https://github.com/massepaul19" class="social-link github" target="_blank" rel="noopener noreferrer" title="GitHub">
-                    <i class="fab fa-github"></i>
+                <a href="competences.html" class="cta-button">
+                    <i class="fas fa-tools"></i>
+                    <span data-translate="cta.skills">Découvrir Mes Compétences</span>
                 </a>
-                <a href="https://www.facebook.com/paul.bastille.masse" class="social-link facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
-                    <i class="fab fa-facebook"></i>
-                </a>
-                <a href="https://wa.me/237673485193" class="social-link whatsapp" target="_blank" rel="noopener noreferrer" title="WhatsApp">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
-                <a href="https://forum.arduino.cc/u/paul-basthylle" class="social-link arduino" target="_blank" rel="noopener noreferrer" title="Arduino Community">
-                    <i class="fas fa-microchip"></i>
-                </a>
-                <a href="https://www.tinkercad.com/users/f2qljlxgGAM" class="social-link tinkercad" target="_blank" rel="noopener noreferrer" title="Tinkercad">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                    </svg>
-                </a>
-                <a href="https://m.me/paul.bastille.masse" class="social-link messenger" target="_blank" rel="noopener noreferrer" title="Messenger">
-                    <i class="fab fa-facebook-messenger"></i>
-                </a>
-                <a href="mailto:paolocisse6@gmail.com" class="social-link gmail" target="_blank" rel="noopener noreferrer" title="Gmail">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.428l10.136 7.596 10.136-7.596h.428c.904 0 1.636.732 1.636 1.636z"/>
-                    </svg>
-                </a>
-                <a href="https://t.me/paulbasthylle" class="social-link telegram" target="_blank" rel="noopener noreferrer" title="Telegram">
-                    <i class="fab fa-telegram"></i>
-                </a>
-                <a href="https://worwi.com/profile/paul-bastille-masse" class="social-link worwi" target="_blank" rel="noopener noreferrer" title="Worwi">
-                    <i class="fas fa-network-wired"></i>
-                </a>
-                <a href="https://forum.matomo.org/u/paul-basthylle" class="social-link matomo" target="_blank" rel="noopener noreferrer" title="Matomo Analytics">
-                    <i class="fas fa-chart-pie"></i>
+                <a href="contact.html" class="cta-button">
+                    <i class="fas fa-handshake"></i>
+                    <span data-translate="cta.contact">Collaborons Ensemble</span>
                 </a>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-content">
             <p data-translate="footer.copyright">&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
-            <p>❤️ <span data-translate="footer.developed">Développé avec passion</span></p>
+            <p data-translate="footer.developed">Développé avec passion ❤️ - Une approche moderne du portfolio professionnel</p>
         </div>
     </footer>
 
     <!-- Scripts -->
     <script src="static/translator.js"></script>
     <script>
-        // Traductions spécifiques à la page
-        const projectsTranslations = {
+        // Traductions spécifiques à la page À Propos
+        const proposTranslations = {
             fr: {
-                "title": "Projets - Paul Basthylle Massé",
+                "title": "À Propos - Paul Basthylle Massé Portfolio",
                 "logo": "PBM Portfolio",
                 "nav.home": "Accueil", "nav.electronics": "Électronique", "nav.license": "Permis", "nav.education": "Cursus",
                 "nav.skills": "Compétences", "nav.sports": "Sport", "nav.languages": "Langues", "nav.analytics": "Analytics",
                 "nav.projects": "Projets", "nav.contact": "Contact", "nav.hobbies": "Loisirs", "nav.about": "À Propos",
-                "hero.title": "Mes Projets",
-                "hero.subtitle": "Découvrez mes réalisations dans le développement web, l'électronique, l'analyse de données et plus encore. Chaque projet reflète ma passion pour l'innovation technologique.",
-                "web.title": "Développement Web",
-                "web.description": "Applications web modernes avec HTML5, CSS3, JavaScript et frameworks récents",
-                "footmaster.title": "FootMaster - Application Football",
-                "footmaster.description": "Application web complète pour la gestion d'équipes de football, suivi des matchs, statistiques en temps réel et communauté de joueurs. Interface intuitive et responsive.",
-                "footmaster.tech4": "Backend",
-                "footmaster.status": "Terminé",
-                "footmaster.link": "Voir l'app",
-                "footmaster.metric1": "Terminé",
-                "footmaster.metric2": "Fonctionnalités",
-                "logement.title": "Service Logement Étudiants",
-                "logement.description": "Plateforme web dédiée aux étudiants français pour la recherche et réservation de logements. Interface moderne avec système de filtres et gestion des réservations en temps réel.",
-                "logement.tech4": "Géolocalisation",
-                "logement.status": "En ligne",
-                "logement.link1": "Visiter le site",
-                "logement.link2": "Plus d'infos",
-                "logement.metric1": "Opérationnel",
-                "logement.metric2": "Logements",
-                "cacao.title": "Système de Gestion - Coopérative Cacao",
-                "cacao.description": "Application web pour la gestion d'une coopérative de cacao à Bobog. Stockage de données, calculs automatiques, visualisation de l'évolution, statistiques et tableau de bord administratif pour optimiser la production.",
-                "cacao.tech4": "Base de données",
-                "cacao.tech5": "Dashboard",
-                "cacao.status": "Amélioration à la demande",
-                "cacao.link": "Me contacter",
-                "cacao.metric1": "Avancement",
-                "cacao.metric2": "Modules",
-                "portfolio.title": "Portfolio Personnel",
-                "portfolio.description": "Site web portfolio moderne présentant mes compétences, projets et parcours. Design responsive avec animations, formulaires de contact et intégration d'analytics.",
-                "portfolio.tech4": "Responsive",
-                "portfolio.status": "Terminé",
-                "portfolio.link": "Voir le site",
-                "portfolio.metric1": "Terminé",
-                "portfolio.metric2": "Pages",
-                "academic.title": "Projets Académiques",
-                "academic.description": "Outils développés pour l'université et l'éducation",
-                "mgp.title": "Calculateur MGP - Université de Yaoundé 1",
-                "mgp.description": "Application web de calcul automatique de la Moyenne Générale Pondérée pour les étudiants du lycée et de l'Université de Yaoundé 1. Interface intuitive avec sauvegarde et historique des notes.",
-                "mgp.tech4": "Calculs",
-                "mgp.tech5": "LocalStorage",
-                "mgp.status": "Terminé",
-                "mgp.link1": "Utiliser l'outil",
-                "mgp.link2": "Plus d'infos",
-                "mgp.metric1": "Fonctionnel",
-                "mgp.metric2": "Utilisateurs",
-                "electronics.title": "Électronique & IoT",
-                "electronics.description": "Projets Arduino, systèmes embarqués et solutions domotiques intelligentes",
-                "signalisation.title": "Système de Signalisation Intelligent",
-                "signalisation.description": "Feu de circulation automatisé avec Arduino. Gestion des cycles de feux, détection de véhicules et mode d'urgence. Projet d'étude en électronique appliquée.",
-                "signalisation.tech2": "LED",
-                "signalisation.tech3": "Capteurs",
-                "signalisation.status": "Terminé",
-                "signalisation.link": "Détails",
-                "signalisation.metric1": "Fonctionnel",
-                "signalisation.metric2": "Capteurs",
-                "domotique.title": "Système Domotique Multi-Maisons",
-                "domotique.description": "Projet ambitieux de contrôle domotique connecté au serveur. Application web pour gérer plusieurs maisons : éclairage, sécurité, température. En phase d'apprentissage et de conception.",
-                "domotique.tech3": "Serveur Web",
-                "domotique.tech5": "Capteurs",
-                "domotique.status": "Planifié",
-                "domotique.link": "En préparation",
-                "domotique.metric1": "Conception",
-                "domotique.metric2": "Potentiel",
-                "analytics.title": "Analyse de Données",
-                "analytics.description": "Solutions d'analytics et de tracking avec Matomo et outils de visualisation",
-                "matomo.title": "Implémentation Matomo Analytics",
-                "matomo.description": "Mise en place de solutions d'analyse web respectueuses de la vie privée. Tableaux de bord personnalisés, suivi des conversions et rapports automatisés pour différents projets clients.",
-                "matomo.tech2": "Analytics",
-                "matomo.tech4": "Dashboard",
-                "matomo.status": "Actif",
-                "matomo.link": "Voir Analytics",
-                "matomo.metric1": "Monitoring",
-                "matomo.metric2": "Sites suivis",
-                "security.title": "Sécurité Réseau",
-                "security.description": "Solutions de sécurisation avec pfSense et administration système",
-                "pfsense.title": "Configuration pfSense",
-                "pfsense.description": "Mise en place de pare-feu pfSense pour sécuriser les infrastructures réseau. Configuration VPN, règles de filtrage et monitoring de sécurité pour environments multi-clients.",
-                "pfsense.tech2": "Firewall",
-                "pfsense.tech4": "Sécurité",
-                "pfsense.status": "Opérationnel",
-                "pfsense.link": "Confidentiel",
-                "pfsense.metric1": "Uptime",
-                "pfsense.metric2": "Règles actives",
-                "sport.title": "Projets Sportifs",
-                "sport.description": "Applications et outils liés à ma passion pour le football",
-                "football.title": "Outil d'Analyse Performance",
-                "football.description": "Développement d'outils d'analyse des performances footballistiques. Suivi des statistiques personnelles, progression technique et planification d'entraînements adaptés.",
-                "football.tech1": "Data Analysis",
-                "football.tech2": "Charts",
-                "football.tech3": "Performance",
-                "football.tech4": "Mobile",
-                "football.status": "En cours",
-                "football.link": "Mon parcours",
-                "football.metric1": "Années exp.",
-                "football.metric2": "Matchs suivis",
-                "social.title": "Retrouvez-moi sur",
+                "hero.title": "L'Histoire de Ce Portfolio",
+                "hero.subtitle": "Découvrez pourquoi et comment j'ai conçu cette solution moderne pour remplacer le CV traditionnel",
+                "idea.title": "L'Idée Révolutionnaire",
+                "idea.description1": "Tout a commencé par une simple observation : pourquoi s'embarrasser avec des CVs papier en 2025 ? En tant que développeur passionné par l'innovation, j'ai eu l'idée de révolutionner la présentation professionnelle en créant quelque chose de bien plus complet et interactif qu'un simple CV.",
+                "idea.description2": "L'objectif était clair : faciliter le travail de présentation de mes compétences, organiser intelligemment mes activités, et créer un espace centralisé pour tout mon parcours professionnel.",
+                "evolution.title": "De CV à Écosystème Complet",
+                "evolution.description": "Ce qui devait être un simple CV numérique est rapidement devenu quelque chose de beaucoup plus ambitieux. J'ai réalisé que je pouvais créer un véritable écosystème professionnel qui inclut :",
+                "features.journey.title": "Parcours Complet", "features.journey.description": "De ma naissance à mes projets futurs, une timeline interactive de mon évolution",
+                "features.skills.title": "Compétences Techniques", "features.skills.description": "Présentation détaillée de mes expertises en développement, électronique et design",
+                "features.portfolio.title": "Portfolio Interactif", "features.portfolio.description": "Mes réalisations concrètes avec captures d'écran et explications techniques",
+                "features.documents.title": "Documents Centralisés", "features.documents.description": "Tous mes certificats, permis et justificatifs accessibles en un clic",
+                "features.contact.title": "Contact Direct", "features.contact.description": "Formulaires intégrés et liens directs vers mes réseaux professionnels",
+                "features.services.title": "Services & Réalisations", "features.services.description": "Présentation claire de ce que je propose et de mes accomplissements",
+                "solution.title": "Une Solution 100% Moderne",
+                "solution.description": "Imaginez la situation : au lieu d'envoyer un CV PDF qui peut se perdre ou devenir obsolète, j'envoie simplement un lien. L'employeur ou le client accède immédiatement à :",
+                "benefits.unique.title": "Un lien unique", "benefits.unique.description": "Plus besoin de gérer plusieurs versions de CV",
+                "benefits.updated.title": "Toujours à jour", "benefits.updated.description": "Mes informations sont mises à jour en temps réel",
+                "benefits.accessible.title": "Accessible partout", "benefits.accessible.description": "Sur ordinateur, tablette ou smartphone",
+                "benefits.documents.title": "Documents téléchargeables", "benefits.documents.description": "Permis, certificats, tout est disponible instantanément",
+                "benefits.immersive.title": "Expérience immersive", "benefits.immersive.description": "Navigation fluide et découverte interactive",
+                "vision.title": "Pourquoi Cette Approche ?",
+                "vision.description1": "En tant que professionnel du web et de l'électronique, je côtoie des recruteurs et clients qui apprécient l'innovation. Quoi de mieux que de leur montrer mes compétences directement par l'exemple ?",
+                "vision.description2": "Ce portfolio démontre concrètement ma maîtrise du développement front-end, mon sens du design, et ma capacité à créer des solutions pratiques et élégantes.",
+                "tech.responsive": "Responsive Design", "tech.performance": "Performance", "tech.secure": "Sécurisé",
+                "stats.title": "Le Projet en Chiffres",
+                "stats.sections": "Sections Interactives", "stats.responsive": "Responsive", "stats.documents": "Documents Téléchargeables", "stats.updates": "Mises à Jour Possibles",
+                "stats.description": "Ce site représente des heures de développement, de réflexion sur l'expérience utilisateur, et d'optimisation pour offrir la meilleure présentation possible de mon profil professionnel.",
+                "future.title": "Vision d'Avenir",
+                "future.description": "Cette plateforme continuera d'évoluer avec mes compétences et mes projets. J'envisage d'ajouter prochainement :",
+                "future.feature1": "🔒 Système d'authentification pour l'accès aux documents sensibles",
+                "future.feature2": "📊 Analytics avancés pour suivre les visites des recruteurs",
+                "future.feature3": "💬 Système de chat intégré pour les échanges directs",
+                "future.feature4": "🌍 Version multilingue (anglais, espagnol)",
+                "future.feature5": "🎨 Thèmes personnalisables selon le secteur d'activité",
+                "cta.title": "Prêt à Découvrir Mon Univers ?",
+                "cta.description": "Maintenant que vous connaissez l'histoire, explorez librement toutes les sections de ce portfolio interactif. Chaque page a été conçue pour vous offrir une expérience unique !",
+                "cta.projects": "Voir Mes Projets", "cta.skills": "Découvrir Mes Compétences", "cta.contact": "Collaborons Ensemble",
                 "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.",
-                "footer.developed": "Développé avec passion"
+                "footer.developed": "Développé avec passion ❤️ - Une approche moderne du portfolio professionnel"
             },
             en: {
-                "title": "Projects - Paul Basthylle Massé",
+                "title": "About - Paul Basthylle Massé Portfolio",
                 "logo": "PBM Portfolio",
                 "nav.home": "Home", "nav.electronics": "Electronics", "nav.license": "License", "nav.education": "Education",
                 "nav.skills": "Skills", "nav.sports": "Sports", "nav.languages": "Languages", "nav.analytics": "Analytics",
                 "nav.projects": "Projects", "nav.contact": "Contact", "nav.hobbies": "Hobbies", "nav.about": "About",
-                "hero.title": "My Projects",
-                "hero.subtitle": "Discover my achievements in web development, electronics, data analysis and more. Each project reflects my passion for technological innovation.",
-                "web.title": "Web Development",
-                "web.description": "Modern web applications with HTML5, CSS3, JavaScript and recent frameworks",
-                "footmaster.title": "FootMaster - Football Application",
-                "footmaster.description": "Complete web application for football team management, match tracking, real-time statistics and player community. Intuitive and responsive interface.",
-                "footmaster.tech4": "Backend",
-                "footmaster.status": "Completed",
-                "footmaster.link": "View app",
-                "footmaster.metric1": "Completed",
-                "footmaster.metric2": "Features",
-                "logement.title": "Student Housing Service",
-                "logement.description": "Web platform dedicated to French students for searching and booking accommodations. Modern interface with filter system and real-time reservation management.",
-                "logement.tech4": "Geolocation",
-                "logement.status": "Online",
-                "logement.link1": "Visit site",
-                "logement.link2": "More info",
-                "logement.metric1": "Operational",
-                "logement.metric2": "Housings",
-                "cacao.title": "Management System - Cocoa Cooperative",
-                "cacao.description": "Web application for managing a cocoa cooperative in Bobog. Data storage, automatic calculations, evolution visualization, statistics and administrative dashboard to optimize production.",
-                "cacao.tech4": "Database",
-                "cacao.tech5": "Dashboard",
-                "cacao.status": "Improvement on demand",
-                "cacao.link": "Contact me",
-                "cacao.metric1": "Progress",
-                "cacao.metric2": "Modules",
-                "portfolio.title": "Personal Portfolio",
-                "portfolio.description": "Modern portfolio website presenting my skills, projects and background. Responsive design with animations, contact forms and analytics integration.",
-                "portfolio.tech4": "Responsive",
-                "portfolio.status": "Completed",
-                "portfolio.link": "View site",
-                "portfolio.metric1": "Completed",
-                "portfolio.metric2": "Pages",
-                "academic.title": "Academic Projects",
-                "academic.description": "Tools developed for university and education",
-                "mgp.title": "GPA Calculator - University of Yaoundé 1",
-                "mgp.description": "Web application for automatic calculation of the General Weighted Average for high school and University of Yaoundé 1 students. Intuitive interface with grade saving and history.",
-                "mgp.tech4": "Calculations",
-                "mgp.tech5": "LocalStorage",
-                "mgp.status": "Completed",
-                "mgp.link1": "Use tool",
-                "mgp.link2": "More info",
-                "mgp.metric1": "Functional",
-                "mgp.metric2": "Users",
-                "electronics.title": "Electronics & IoT",
-                "electronics.description": "Arduino projects, embedded systems and smart home solutions",
-                "signalisation.title": "Intelligent Signaling System",
-                "signalisation.description": "Automated traffic lights with Arduino. Management of light cycles, vehicle detection and emergency mode. Applied electronics study project.",
-                "signalisation.tech2": "LED",
-                "signalisation.tech3": "Sensors",
-                "signalisation.status": "Completed",
-                "signalisation.link": "Details",
-                "signalisation.metric1": "Functional",
-                "signalisation.metric2": "Sensors",
-                "domotique.title": "Multi-House Home Automation System",
-                "domotique.description": "Ambitious home automation control project connected to the server. Web application to manage multiple houses: lighting, security, temperature. In learning and design phase.",
-                "domotique.tech3": "Web Server",
-                "domotique.tech5": "Sensors",
-                "domotique.status": "Planned",
-                "domotique.link": "In preparation",
-                "domotique.metric1": "Design",
-                "domotique.metric2": "Potential",
-                "analytics.title": "Data Analysis",
-                "analytics.description": "Analytics and tracking solutions with Matomo and visualization tools",
-                "matomo.title": "Matomo Analytics Implementation",
-                "matomo.description": "Implementation of privacy-respecting web analytics solutions. Custom dashboards, conversion tracking and automated reports for different client projects.",
-                "matomo.tech2": "Analytics",
-                "matomo.tech4": "Dashboard",
-                "matomo.status": "Active",
-                "matomo.link": "View Analytics",
-                "matomo.metric1": "Monitoring",
-                "matomo.metric2": "Sites tracked",
-                "security.title": "Network Security",
-                "security.description": "Securing solutions with pfSense and system administration",
-                "pfsense.title": "pfSense Configuration",
-                "pfsense.description": "Implementation of pfSense firewall to secure network infrastructures. VPN configuration, filtering rules and security monitoring for multi-client environments.",
-                "pfsense.tech2": "Firewall",
-                "pfsense.tech4": "Security",
-                "pfsense.status": "Operational",
-                "pfsense.link": "Confidential",
-                "pfsense.metric1": "Uptime",
-                "pfsense.metric2": "Active rules",
-                "sport.title": "Sports Projects",
-                "sport.description": "Applications and tools related to my passion for football",
-                "football.title": "Performance Analysis Tool",
-                "football.description": "Development of football performance analysis tools. Tracking of personal statistics, technical progress and planning of adapted training sessions.",
-                "football.tech1": "Data Analysis",
-                "football.tech2": "Charts",
-                "football.tech3": "Performance",
-                "football.tech4": "Mobile",
-                "football.status": "In progress",
-                "football.link": "My journey",
-                "football.metric1": "Years exp.",
-                "football.metric2": "Matches tracked",
-                "social.title": "Find me on",
+                "hero.title": "The Story of This Portfolio",
+                "hero.subtitle": "Discover why and how I designed this modern solution to replace the traditional resume",
+                "idea.title": "The Revolutionary Idea",
+                "idea.description1": "It all started with a simple observation: why bother with paper CVs in 2025? As a developer passionate about innovation, I had the idea to revolutionize professional presentation by creating something much more complete and interactive than a simple CV.",
+                "idea.description2": "The objective was clear: make it easier to present my skills, intelligently organize my activities, and create a centralized space for my entire professional journey.",
+                "evolution.title": "From CV to Complete Ecosystem",
+                "evolution.description": "What was supposed to be a simple digital CV quickly became something much more ambitious. I realized I could create a true professional ecosystem that includes:",
+                "features.journey.title": "Complete Journey", "features.journey.description": "From my birth to my future projects, an interactive timeline of my evolution",
+                "features.skills.title": "Technical Skills", "features.skills.description": "Detailed presentation of my expertise in development, electronics and design",
+                "features.portfolio.title": "Interactive Portfolio", "features.portfolio.description": "My concrete achievements with screenshots and technical explanations",
+                "features.documents.title": "Centralized Documents", "features.documents.description": "All my certificates, licenses and supporting documents accessible with one click",
+                "features.contact.title": "Direct Contact", "features.contact.description": "Integrated forms and direct links to my professional networks",
+                "features.services.title": "Services & Achievements", "features.services.description": "Clear presentation of what I offer and my accomplishments",
+                "solution.title": "A 100% Modern Solution",
+                "solution.description": "Imagine the situation: instead of sending a PDF CV that can get lost or become obsolete, I simply send a link. The employer or client immediately accesses:",
+                "benefits.unique.title": "A unique link", "benefits.unique.description": "No more need to manage multiple CV versions",
+                "benefits.updated.title": "Always up to date", "benefits.updated.description": "My information is updated in real time",
+                "benefits.accessible.title": "Accessible everywhere", "benefits.accessible.description": "On computer, tablet or smartphone",
+                "benefits.documents.title": "Downloadable documents", "benefits.documents.description": "Licenses, certificates, everything is available instantly",
+                "benefits.immersive.title": "Immersive experience", "benefits.immersive.description": "Smooth navigation and interactive discovery",
+                "vision.title": "Why This Approach?",
+                "vision.description1": "As a web and electronics professional, I work with recruiters and clients who appreciate innovation. What better way to show my skills than directly by example?",
+                "vision.description2": "This portfolio concretely demonstrates my mastery of front-end development, my sense of design, and my ability to create practical and elegant solutions.",
+                "tech.responsive": "Responsive Design", "tech.performance": "Performance", "tech.secure": "Secure",
+                "stats.title": "The Project in Numbers",
+                "stats.sections": "Interactive Sections", "stats.responsive": "Responsive", "stats.documents": "Downloadable Documents", "stats.updates": "Possible Updates",
+                "stats.description": "This site represents hours of development, user experience reflection, and optimization to offer the best possible presentation of my professional profile.",
+                "future.title": "Future Vision",
+                "future.description": "This platform will continue to evolve with my skills and projects. I plan to add soon:",
+                "future.feature1": "🔒 Authentication system for access to sensitive documents",
+                "future.feature2": "📊 Advanced analytics to track recruiter visits",
+                "future.feature3": "💬 Integrated chat system for direct exchanges",
+                "future.feature4": "🌍 Multilingual version (English, Spanish)",
+                "future.feature5": "🎨 Customizable themes according to industry",
+                "cta.title": "Ready to Discover My Universe?",
+                "cta.description": "Now that you know the story, freely explore all sections of this interactive portfolio. Each page has been designed to offer you a unique experience!",
+                "cta.projects": "See My Projects", "cta.skills": "Discover My Skills", "cta.contact": "Let's Collaborate",
                 "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. All rights reserved.",
-                "footer.developed": "Developed with passion"
+                "footer.developed": "Developed with passion ❤️ - A modern approach to professional portfolio"
             },
             ru: {
-                "title": "Проекты - Поль Бастиль Массе",
+                "title": "О проекте - Портфолио Поля Бастиля Массе",
                 "logo": "PBM Портфолио",
-                "nav.home": "Главная", "nav.electronics": "Электроника", "nav.license": "Права", "nav.education": "Образование",
+                "nav.home": "Главная", "nav.electronics": "Электроника", "nav.license": "Лицензия", "nav.education": "Образование",
                 "nav.skills": "Навыки", "nav.sports": "Спорт", "nav.languages": "Языки", "nav.analytics": "Аналитика",
-                "nav.projects": "Проекты", "nav.contact": "Контакты", "nav.hobbies": "Хобби", "nav.about": "Обо мне",
-                "hero.title": "Мои проекты",
-                "hero.subtitle": "Ознакомьтесь с моими достижениями в веб-разработке, электроники, анализе данных и не только. Каждый проект отражает мою страсть к технологическим инновациям.",
-                "web.title": "Веб-разработка",
-                "web.description": "Современные веб-приложения с использованием HTML5, CSS3, JavaScript и последних фреймворков",
-                "footmaster.title": "FootMaster - Футбольное приложение",
-                "footmaster.description": "Полноценное веб-приложение для управления футбольными командами, отслеживания матчей, статистики в реальном времени и сообщества игроков. Интуитивно понятный и адаптивный интерфейс.",
-                "footmaster.tech4": "Бэкэнд",
-                "footmaster.status": "Завершено",
-                "footmaster.link": "Посмотреть приложение",
-                "footmaster.metric1": "Завершено",
-                "footmaster.metric2": "Функции",
-                "logement.title": "Сервис студенческого жилья",
-                "logement.description": "Веб-платформа для французских студентов для поиска и бронирования жилья. Современный интерфейс с системой фильтров и управлением бронированием в реальном времени.",
-                "logement.tech4": "Геолокация",
-                "logement.status": "Онлайн",
-                "logement.link1": "Посетить сайт",
-                "logement.link2": "Больше информации",
-                "logement.metric1": "Работает",
-                "logement.metric2": "Жилье",
-                "cacao.title": "Система управления - Кооператив какао",
-                "cacao.description": "Веб-приложение для управления кооперативом какао в Бобоге. Хранение данных, автоматические расчеты, визуализация развития, статистика и административная панель для оптимизации производства.",
-                "cacao.tech4": "База данных",
-                "cacao.tech5": "Панель управления",
-                "cacao.status": "Улучшение по запросу",
-                "cacao.link": "Связаться со мной",
-                "cacao.metric1": "Прогресс",
-                "cacao.metric2": "Модули",
-                "portfolio.title": "Личное портфолио",
-                "portfolio.description": "Современный веб-сайт портфолио, представляющий мои навыки, проекты и путь. Адаптивный дизайн с анимациями, формами обратной связи и интеграцией аналитики.",
-                "portfolio.tech4": "Адаптивный",
-                "portfolio.status": "Завершено",
-                "portfolio.link": "Посмотреть сайт",
-                "portfolio.metric1": "Завершено",
-                "portfolio.metric2": "Страницы",
-                "academic.title": "Академические проекты",
-                "academic.description": "Инструменты, разработанные для университета и образования",
-                "mgp.title": "Калькулятор GPA - Университет Яунде 1",
-                "mgp.description": "Веб-приложение для автоматического расчета средневзвешенного балла для студентов лицея и Университета Яунде 1. Интуитивно понятный интерфейс с сохранением и историей оценок.",
-                "mgp.tech4": "Расчеты",
-                "mgp.tech5": "LocalStorage",
-                "mgp.status": "Завершено",
-                "mgp.link1": "Использовать инструмент",
-                "mgp.link2": "Больше информации",
-                "mgp.metric1": "Функционально",
-                "mgp.metric2": "Пользователи",
-                "electronics.title": "Электроника и IoT",
-                "electronics.description": "Проекты Arduino, встраиваемые системы и интеллектуальные решения для умного дома",
-                "signalisation.title": "Интеллектуальная система сигнализации",
-                "signalisation.description": "Автоматизированные светофоры с Arduino. Управление циклами светофоров, обнаружение транспортных средств и аварийный режим. Учебный проект по прикладной электроники.",
-                "signalisation.tech2": "Светодиоды",
-                "signalisation.tech3": "Датчики",
-                "signalisation.status": "Завершено",
-                "signalisation.link": "Подробности",
-                "signalisation.metric1": "Функционально",
-                "signalisation.metric2": "Датчики",
-                "domotique.title": "Система умной автоматизации для нескольких домов",
-                "domotique.description": "Амбициозный проект управления домашней автоматизацией, подключенный к серверу. Веб-приложение для управления несколькими домами: освещение, безопасность, температура. На этапе обучения и проектирования.",
-                "domotique.tech3": "Веб-сервер",
-                "domotique.tech5": "Датчики",
-                "domotique.status": "Запланировано",
-                "domotique.link": "В подготовке",
-                "domotique.metric1": "Проектирование",
-                "domotique.metric2": "Потенциал",
-                "analytics.title": "Анализ данных",
-                "analytics.description": "Решения для аналитики и отслеживания с Matomo и инструментами визуализации",
-                "matomo.title": "Реализация Matomo Analytics",
-                "matomo.description": "Внедрение решений для веб-аналитики, уважающих конфиденциальность. Настраиваемые панели управления, отслеживание конверсий и автоматизированные отчеты для различных клиентских проектов.",
-                "matomo.tech2": "Аналитика",
-                "matomo.tech4": "Панель управления",
-                "matomo.status": "Активно",
-                "matomo.link": "Посмотреть аналитику",
-                "matomo.metric1": "Мониторинг",
-                "matomo.metric2": "Отслеживаемые сайты",
-                "security.title": "Сетевая безопасность",
-                "security.description": "Решения для обеспечения безопасности с pfSense и администрированием систем",
-                "pfsense.title": "Конфигурация pfSense",
-                "pfsense.description": "Внедрение межсетевого экрана pfSense для защиты сетевых инфраструктур. Конфигурация VPN, правила фильтрации и мониторинг безопасности для многоклиентских сред.",
-                "pfsense.tech2": "Межсетевой экран",
-                "pfsense.tech4": "Безопасность",
-                "pfsense.status": "Работает",
-                "pfsense.link": "Конфиденциально",
-                "pfsense.metric1": "Время работы",
-                "pfsense.metric2": "Активные правила",
-                "sport.title": "Спортивные проекты",
-                "sport.description": "Приложения и инструменты, связанные с моей страстью к футболу",
-                "football.title": "Инструмент анализа производительности",
-                "football.description": "Разработка инструментов анализа футбольной производительности. Отслеживание личной статистики, технического прогресса и планирование адаптированных тренировок.",
-                "football.tech1": "Анализ данных",
-                "football.tech2": "Диаграммы",
-                "football.tech3": "Производительность",
-                "football.tech4": "Мобильное",
-                "football.status": "В процессе",
-                "football.link": "Мой путь",
-                "football.metric1": "Лет опыта",
-                "football.metric2": "Отслеженные матчи",
-                "social.title": "Найдите меня в",
+                "nav.projects": "Проекты", "nav.contact": "Контакты", "nav.hobbies": "Хобби", "nav.about": "О проекте",
+                "hero.title": "История этого портфолио",
+                "hero.subtitle": "Узнайте, почему и как я разработал это современное решение для замены традиционного резюме",
+                "idea.title": "Революционная идея",
+                "idea.description1": "Все началось с простого наблюдения: зачем возиться с бумажными резюме в 2025 году? Как разработчик, увлеченный инновациями, я получил идею революционизировать профессиональную презентацию, создав что-то гораздо более полное и интерактивное, чем простое резюме.",
+                "idea.description2": "Цель была ясна: облегчить представление моих навыков, разумно организовать мою деятельность и создать централизованное пространство для всего моего профессионального пути.",
+                "evolution.title": "От резюме к полной экосистеме",
+                "evolution.description": "То, что должно было быть простым цифровым резюме, быстро стало чем-то гораздо более амбициозным. Я понял, что могу создать настоящую профессиональную экосистему, которая включает:",
+                "features.journey.title": "Полный путь", "features.journey.description": "От моего рождения до будущих проектов, интерактивная временная шкала моего развития",
+                "features.skills.title": "Технические навыки", "features.skills.description": "Подробная презентация моих экспертиз в разработке, электронике и дизайне",
+                "features.portfolio.title": "Интерактивное портфолио", "features.portfolio.description": "Мои конкретные достижения со скриншотами и техническими объяснениями",
+                "features.documents.title": "Централизованные документы", "features.documents.description": "Все мои сертификаты, лицензии и документы доступны одним кликом",
+                "features.contact.title": "Прямой контакт", "features.contact.description": "Интегрированные формы и прямые ссылки на мои профессиональные сети",
+                "features.services.title": "Услуги и достижения", "features.services.description": "Четкая презентация того, что я предлагаю, и моих достижений",
+                "solution.title": "100% современное решение",
+                "solution.description": "Представьте ситуацию: вместо отправки PDF-резюме, которое может потеряться или устареть, я просто отправляю ссылку. Работодатель или клиент немедленно получает доступ к:",
+                "benefits.unique.title": "Уникальная ссылка", "benefits.unique.description": "Больше не нужно управлять несколькими версиями резюме",
+                "benefits.updated.title": "Всегда актуально", "benefits.updated.description": "Моя информация обновляется в реальном времени",
+                "benefits.accessible.title": "Доступно везде", "benefits.accessible.description": "На компьютере, планшете или смартфоне",
+                "benefits.documents.title": "Загружаемые документы", "benefits.documents.description": "Лицензии, сертификаты — все доступно мгновенно",
+                "benefits.immersive.title": "Погружающий опыт", "benefits.immersive.description": "Плавная навигация и интерактивное открытие",
+                "vision.title": "Почему именно такой подход?",
+                "vision.description1": "Как профессионал веб-разработки и электроники, я работаю с рекрутерами и клиентами, которые ценят инновации. Что может быть лучше демонстрации моих навыков напрямую на примере?",
+                "vision.description2": "Это портфолио конкретно демонстрирует мое мастерство фронтенд-разработки, мое чувство дизайна и мою способность создавать практичные и элегантные решения.",
+                "tech.responsive": "Адаптивный дизайн", "tech.performance": "Производительность", "tech.secure": "Безопасный",
+                "stats.title": "Проект в цифрах",
+                "stats.sections": "Интерактивные секции", "stats.responsive": "Адаптивный", "stats.documents": "Загружаемые документы", "stats.updates": "Возможные обновления",
+                "stats.description": "Этот сайт представляет часы разработки, размышлений о пользовательском опыте и оптимизации для лучшей презентации моего профессионального профиля.",
+                "future.title": "Видение будущего",
+                "future.description": "Эта платформа будет продолжать развиваться вместе с моими навыками и проектами. Планирую добавить в ближайшее время:",
+                "future.feature1": "🔒 Система аутентификации для доступа к конфиденциальным документам",
+                "future.feature2": "📊 Продвинутая аналитика для отслеживания визитов рекрутеров",
+                "future.feature3": "💬 Интегрированная система чата для прямого общения",
+                "future.feature4": "🌍 Многоязычная версия (английский, испанский)",
+                "future.feature5": "🎨 Настраиваемые темы в зависимости от отрасли",
+                "cta.title": "Готовы открыть мою вселенную?",
+                "cta.description": "Теперь, когда вы знаете историю, свободно исследуйте все разделы этого интерактивного портфолио. Каждая страница была создана, чтобы предложить вам уникальный опыт!",
+                "cta.projects": "Посмотреть мои проекты", "cta.skills": "Узнать мои навыки", "cta.contact": "Давайте сотрудничать",
                 "footer.copyright": "© 2025 Поль Бастиль МАССЕ. Все права защищены.",
-                "footer.developed": "Разработано с страстью"
+                "footer.developed": "Разработано со страстью ❤️ — Современный подход к профессиональному портфолио"
             },
             de: {
-                "title": "Projekte - Paul Basthylle Massé",
+                "title": "Über uns - Paul Basthylle Massé Portfolio",
                 "logo": "PBM Portfolio",
                 "nav.home": "Startseite", "nav.electronics": "Elektronik", "nav.license": "Führerschein", "nav.education": "Werdegänge",
                 "nav.skills": "Fähigkeiten", "nav.sports": "Sport", "nav.languages": "Sprachen", "nav.analytics": "Analysen",
-                "nav.projects": "Projekte", "nav.contact": "Kontakt", "nav.hobbies": "Hobbys", "nav.about": "Über mich",
-                "hero.title": "Meine Projekte",
-                "hero.subtitle": "Entdecken Sie meine Leistungen in der Webentwicklung, Elektronik, Datenanalyse und mehr. Jedes Projekt spiegelt meine Leidenschaft für technologische Innovation wider.",
-                "web.title": "Webentwicklung",
-                "web.description": "Moderne Webanwendungen mit HTML5, CSS3, JavaScript und aktuellen Frameworks",
-                "footmaster.title": "FootMaster - Fußballanwendung",
-                "footmaster.description": "Vollständige Webanwendung zur Verwaltung von Fußballteams, Spielverfolgung, Echtzeitstatistiken und Spielergemeinschaft. Intuitive und responsive Benutzeroberfläche.",
-                "footmaster.tech4": "Backend",
-                "footmaster.status": "Abgeschlossen",
-                "footmaster.link": "App anzeigen",
-                "footmaster.metric1": "Abgeschlossen",
-                "footmaster.metric2": "Funktionen",
-                "logement.title": "Studentenwohnungsdienst",
-                "logement.description": "Webplattform für französische Studenten zur Suche und Buchung von Unterkünften. Modernes Interface mit Filtersystem und Echtzeit-Buchungsverwaltung.",
-                "logement.tech4": "Geolokalisierung",
-                "logement.status": "Online",
-                "logement.link1": "Website besuchen",
-                "logement.link2": "Mehr Infos",
-                "logement.metric1": "Betriebsbereit",
-                "logement.metric2": "Unterkünfte",
-                "cacao.title": "Verwaltungssystem - Kakaogenossenschaft",
-                "cacao.description": "Webanwendung zur Verwaltung einer Kakaogenossenschaft in Bobog. Datenspeicherung, automatische Berechnungen, Visualisierung der Entwicklung, Statistiken und Administrationsdashboard zur Optimierung der Produktion.",
-                "cacao.tech4": "Datenbank",
-                "cacao.tech5": "Dashboard",
-                "cacao.status": "Verbesserung auf Anfrage",
-                "cacao.link": "Kontaktieren Sie mich",
-                "cacao.metric1": "Fortschritt",
-                "cacao.metric2": "Module",
-                "portfolio.title": "Persönliches Portfolio",
-                "portfolio.description": "Moderne Portfolio-Website, die meine Fähigkeiten, Projekte und meinen Werdegang präsentiert. Responsive Design mit Animationen, Kontaktformularen und Analytics-Integration.",
-                "portfolio.tech4": "Responsive",
-                "portfolio.status": "Abgeschlossen",
-                "portfolio.link": "Website anzeigen",
-                "portfolio.metric1": "Abgeschlossen",
-                "portfolio.metric2": "Seiten",
-                "academic.title": "Akademische Projekte",
-                "academic.description": "Für Universität und Bildung entwickelte Tools",
-                "mgp.title": "Notendurchschnittsrechner - Universität Yaoundé 1",
-                "mgp.description": "Webanwendung zur automatischen Berechnung des gewichteten Notendurchschnitts für Schüler und Studenten der Universität Yaoundé 1. Intuitive Benutzeroberfläche mit Notenspeicherung und Verlauf.",
-                "mgp.tech4": "Berechnungen",
-                "mgp.tech5": "LocalStorage",
-                "mgp.status": "Abgeschlossen",
-                "mgp.link1": "Tool nutzen",
-                "mgp.link2": "Mehr Infos",
-                "mgp.metric1": "Funktional",
-                "mgp.metric2": "Nutzer",
-                "electronics.title": "Elektronik & IoT",
-                "electronics.description": "Arduino-Projekte, eingebettete Systeme und intelligente Hausautomationslösungen",
-                "signalisation.title": "Intelligentes Signalsystem",
-                "signalisation.description": "Automatisierte Ampeln mit Arduino. Verwaltung von Lichtzyklen, Fahrzeugerkennung und Notfallmodus. Studienprojekt in angewandter Elektronik.",
-                "signalisation.tech2": "LEDs",
-                "signalisation.tech3": "Sensoren",
-                "signalisation.status": "Abgeschlossen",
-                "signalisation.link": "Details",
-                "signalisation.metric1": "Funktional",
-                "signalisation.metric2": "Sensoren",
-                "domotique.title": "Hausautomationssystem für mehrere Häuser",
-                "domotique.description": "Ehrgeiziges Projekt zur Steuerung der Hausautomation, das mit dem Server verbunden ist. Webanwendung zur Verwaltung mehrerer Häuser: Beleuchtung, Sicherheit, Temperatur. In der Lern- und Designphase.",
-                "domotique.tech3": "Webserver",
-                "domotique.tech5": "Sensoren",
-                "domotique.status": "Geplant",
-                "domotique.link": "In Vorbereitung",
-                "domotique.metric1": "Entwurf",
-                "domotique.metric2": "Potenzial",
-                "analytics.title": "Datenanalyse",
-                "analytics.description": "Analytics- und Tracking-Lösungen mit Matomo und Visualisierungstools",
-                "matomo.title": "Matomo Analytics Implementierung",
-                "matomo.description": "Einrichtung von datenschutzfreundlichen Webanalyse-Lösungen. Individuelle Dashboards, Conversion-Tracking und automatisierte Berichte für verschiedene Kundenprojekte.",
-                "matomo.tech2": "Analytics",
-                "matomo.tech4": "Dashboard",
-                "matomo.status": "Aktiv",
-                "matomo.link": "Analytics anzeigen",
-                "matomo.metric1": "Monitoring",
-                "matomo.metric2": "Verfolgte Websites",
-                "security.title": "Netzwerksicherheit",
-                "security.description": "Sicherheitslösungen mit pfSense und Systemadministration",
-                "pfsense.title": "pfSense Konfiguration",
-                "pfsense.description": "Einrichtung der pfSense-Firewall zur Sicherung von Netzwerkinfrastrukturen. VPN-Konfiguration, Filterregeln und Sicherheitsmonitoring für Multi-Client-Umgebungen.",
-                "pfsense.tech2": "Firewall",
-                "pfsense.tech4": "Sicherheit",
-                "pfsense.status": "Betriebsbereit",
-                "pfsense.link": "Vertraulich",
-                "pfsense.metric1": "Betriebszeit",
-                "pfsense.metric2": "Aktive Regeln",
-                "sport.title": "Sportprojekte",
-                "sport.description": "Anwendungen und Tools im Zusammenhang mit meiner Leidenschaft für Fußball",
-                "football.title": "Leistungsanalyse-Tool",
-                "football.description": "Entwicklung von Tools zur Analyse der Fußballleistung. Verfolgung persönlicher Statistiken, technischer Fortschritte und Planung angepasster Trainingseinheiten.",
-                "football.tech1": "Datenanalyse",
-                "football.tech2": "Diagramme",
-                "football.tech3": "Leistung",
-                "football.tech4": "Mobil",
-                "football.status": "In Arbeit",
-                "football.link": "Mein Werdegang",
-                "football.metric1": "Jahre Exp.",
-                "football.metric2": "Verfolgte Spiele",
-                "social.title": "Finden Sie mich auf",
+                "nav.projects": "Projekte", "nav.contact": "Kontakt", "nav.hobbies": "Hobbys", "nav.about": "Über uns",
+                "hero.title": "Die Geschichte dieses Portfolios",
+                "hero.subtitle": "Entdecken Sie, warum und wie ich diese moderne Lösung als Ersatz für den traditionellen Lebenslauf entwickelt habe",
+                "idea.title": "Die revolutionäre Idee",
+                "idea.description1": "Alles begann mit einer einfachen Beobachtung: Warum sich 2025 noch mit Papier-Lebensläufen herumschlagen? Als entwicklerbegeisterter Innovator hatte ich die Idee, die Berufspräsentation zu revolutionieren, indem ich etwas viel Vollständigeres und Interaktiveres als einen einfachen Lebenslauf schaffe.",
+                "idea.description2": "Das Ziel war klar: Die Präsentation meiner Fähigkeiten erleichtern, meine Aktivitäten intelligent organisieren und einen zentralisierten Raum für meinen gesamten beruflichen Werdegang schaffen.",
+                "evolution.title": "Vom Lebenslauf zum vollständigen Ökosystem",
+                "evolution.description": "Was ein einfacher digitaler Lebenslauf werden sollte, wurde schnell zu etwas viel Ehrgeizeigererem. Mir wurde klar, dass ich ein wahres berufliches Ökosystem schaffen konnte, das Folgendes umfasst:",
+                "features.journey.title": "Vollständiger Werdegang", "features.journey.description": "Von meiner Geburt bis zu meinen zukünftigen Projekten, eine interaktive Timeline meiner Entwicklung",
+                "features.skills.title": "Technische Fähigkeiten", "features.skills.description": "Detaillierte Präsentation meiner Expertise in Entwicklung, Elektronik und Design",
+                "features.portfolio.title": "Interaktives Portfolio", "features.portfolio.description": "Meine konkreten Errungenschaften mit Screenshots und technischen Erklärungen",
+                "features.documents.title": "Zentralisierte Dokumente", "features.documents.description": "Alle meine Zertifikate, Lizenzen und Belege mit einem Klick zugänglich",
+                "features.contact.title": "Direkter Kontakt", "features.contact.description": "Integrierte Formulare und direkte Links zu meinen beruflichen Netzwerken",
+                "features.services.title": "Dienstleistungen & Errungenschaften", "features.services.description": "Klare Präsentation dessen, was ich anbiete, und meiner Leistungen",
+                "solution.title": "Eine 100% moderne Lösung",
+                "solution.description": "Stellen Sie sich die Situation vor: Anstatt einen PDF-Lebenslauf zu senden, der verloren gehen oder veralten kann, sende ich einfach einen Link. Der Arbeitgeber oder Kunde hat sofort Zugriff auf:",
+                "benefits.unique.title": "Ein einzigartiger Link", "benefits.unique.description": "Keine Notwendigkeit mehr, mehrere Lebenslauf-Versionen zu verwalten",
+                "benefits.updated.title": "Immer aktuell", "benefits.updated.description": "Meine Informationen werden in Echtzeit aktualisiert",
+                "benefits.accessible.title": "Überall zugänglich", "benefits.accessible.description": "Auf Computer, Tablet oder Smartphone",
+                "benefits.documents.title": "Herunterladbare Dokumente", "benefits.documents.description": "Lizenzen, Zertifikate, alles ist sofort verfügbar",
+                "benefits.immersive.title": "Immersive Erfahrung", "benefits.immersive.description": "Flüssige Navigation und interaktive Entdeckung",
+                "vision.title": "Warum dieser Ansatz?",
+                "vision.description1": "Als Web- und Elektronikprofi arbeite ich mit Recruitern und Kunden zusammen, die Innovation schätzen. Was gibt es Besseres, als meine Fähigkeiten direkt am Beispiel zu zeigen?",
+                "vision.description2": "Dieses Portfolio demonstriert konkret meine Beherrschung der Frontend-Entwicklung, meinen Designsinn und meine Fähigkeit, praktische und elegante Lösungen zu schaffen.",
+                "tech.responsive": "Responsive Design", "tech.performance": "Leistung", "tech.secure": "Sicher",
+                "stats.title": "Das Projekt in Zahlen",
+                "stats.sections": "Interaktive Abschnitte", "stats.responsive": "Responsive", "stats.documents": "Herunterladbare Dokumente", "stats.updates": "Mögliche Updates",
+                "stats.description": "Diese Website repräsentiert Stunden der Entwicklung, Überlegungen zur Benutzererfahrung und Optimierung, um die bestmögliche Präsentation meines beruflichen Profils zu bieten.",
+                "future.title": "Zukunftsvision",
+                "future.description": "Diese Plattform wird sich weiterhin mit meinen Fähigkeiten und Projekten entwickeln. Ich plane, bald hinzuzufügen:",
+                "future.feature1": "🔒 Authentifizierungssystem für den Zugang zu sensiblen Dokumenten",
+                "future.feature2": "📊 Erweiterte Analysen zur Verfolgung von Recruiter-Besuchen",
+                "future.feature3": "💬 Integriertes Chat-System für direkten Austausch",
+                "future.feature4": "🌍 Mehrsprachige Version (Englisch, Spanisch)",
+                "future.feature5": "🎨 Anpassbare Themen je nach Branche",
+                "cta.title": "Bereit, mein Universum zu entdecken?",
+                "cta.description": "Jetzt, da Sie die Geschichte kennen, erkunden Sie frei alle Bereiche dieses interaktiven Portfolios. Jede Seite wurde entworfen, um Ihnen eine einzigartige Erfahrung zu bieten!",
+                "cta.projects": "Meine Projekte ansehen", "cta.skills": "Meine Fähigkeiten entdecken", "cta.contact": "Lassen Sie uns zusammenarbeiten",
                 "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Alle Rechte vorbehalten.",
-                "footer.developed": "Mit Leidenschaft entwickelt"
+                "footer.developed": "Mit Leidenschaft entwickelt ❤️ - Ein moderner Ansatz zum beruflichen Portfolio"
             }
         };
-        window.translator.registerPageTranslations(projectsTranslations);
+        window.translator.registerPageTranslations(proposTranslations);
     </script>
     <script src="static/script.js"></script>
-    <script>
-        // Animation d'entrée pour les éléments
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Animation compteur pour les métriques
-        function animateCounters() {
-            const counters = document.querySelectorAll('.metric-value');
-            counters.forEach(counter => {
-                const target = counter.textContent;
-                if (!isNaN(target) && target !== '∞') {
-                    let current = 0;
-                    const increment = target / 20;
-                    const timer = setInterval(() => {
-                        current += increment;
-                        if (current >= target) {
-                            counter.textContent = target;
-                            clearInterval(timer);
-                        } else {
-                            counter.textContent = Math.floor(current);
-                        }
-                    }, 50);
-                }
-            });
-        }
-        // Démarrer l'animation des compteurs après un délai
-        setTimeout(animateCounters, 1000);
-    </script>
 </body>
 </html>
-
