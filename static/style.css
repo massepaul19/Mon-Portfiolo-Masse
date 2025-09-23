@@ -90,6 +90,7 @@ nav {
     background: transparent;
     color: #333;
 }
+
 .lang-btn:hover {
     background: linear-gradient(135deg, #667eea, #764ba2);
     color: white;

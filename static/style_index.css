@@ -400,4 +400,25 @@
 		width: 100%;
 		justify-content: center;
 	    }
+	    
+        /* Navigation mobile - Correction simple pour page analyse */
+	@media (max-width: 768px) {
+	    .nav-left {
+		gap: 10px !important;
+	    }
+	    
+	}
+
+	@media (max-width: 680px) {
+	    .nav-left {
+		gap: 5px !important;
+	    }
+	    
+	    .translation-controls {
+		padding: 4px !important;
+		gap: 2px !important;
+	    }
+	    
+	}
+	
 	}
