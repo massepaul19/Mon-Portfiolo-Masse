@@ -401,24 +401,26 @@
 		justify-content: center;
 	    }
 	    
-        /* Navigation mobile - Correction simple pour page analyse */
+        /* Logo sur deux lignes pour mobile */
 	@media (max-width: 768px) {
+	    .logo a {
+		white-space: pre-line !important;
+		line-height: 1.1 !important;
+		font-size: 0.9rem !important;
+		text-align: center !important;
+		display: block !important;
+	    }
+	    
+	    /* Ajuster la hauteur de la navigation pour accommoder le logo */
+	    .nav-container {
+		min-height: 60px !important;
+		padding: 0.8rem 1rem !important;
+	    }
+	    
 	    .nav-left {
+		align-items: flex-start !important;
 		gap: 10px !important;
 	    }
-	    
-	}
-
-	@media (max-width: 680px) {
-	    .nav-left {
-		gap: 5px !important;
-	    }
-	    
-	    .translation-controls {
-		padding: 4px !important;
-		gap: 2px !important;
-	    }
-	    
 	}
 	
 	}
