@@ -184,12 +184,15 @@ function loadGoogleMap() {
     iframe.style.border = '0';
     iframe.loading = 'lazy';
     iframe.allowfullscreen = '';
-    iframe.src = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127633.87447518296!2d11.423560450000001!3d3.8480000000000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x108bcf1a9d3b1e13%3A0x7f6b8b1e8a1f1e1e!2sMelen%2C%20Yaound%C3%A9%2C%20Cameroon!5e0!3m2!1sfr!2scm!4v1634567890123!5m2!1sfr!2scm';
+    // URL simplifiée qui pointe vers Etoug-Ebe
+    iframe.src = 'https://www.google.com/maps/embed/v1/place?key=YOUR_API_KEY&q=Etoug-Ebe,Yaoundé,Cameroon&zoom=15';
+    
+    // Alternative sans API key (recherche directe)
+    iframe.src = 'https://maps.google.com/maps?q=Etoug-Ebe,+Yaoundé,+Cameroon&t=&z=15&ie=UTF8&iwloc=&output=embed';
     
     mapContainer.innerHTML = '';
     mapContainer.appendChild(iframe);
 }
-
 // ================== INITIALISATION ==================
 document.addEventListener('DOMContentLoaded', function() {
     // Initialiser EmailJS
