@@ -403,10 +403,13 @@
     min-width: 0;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   BADGE CATÉGORIE — Style pleine largeur comme l'ancien portfolio
-   Barre colorée en haut du contenu, pas un petit pill
-══════════════════════════════════════════════════════════════ */
+/* ============================================================
+   COULEURS DES BADGES DE BLOCS — home.css
+   Copier-coller ce bloc dans home.css à la section .bloc-badge
+   Usage : badge: { cls: 'NOM' } → génère .bloc-badge--NOM
+   ============================================================ */
+
+/* ── Styles communs à tous les badges ─────────────────────── */
 .bloc-badge {
     display: block;
     width: 100%;
@@ -420,40 +423,83 @@
     margin-bottom: 0.25rem;
 }
 
-/* Couleurs par catégorie — inspiré de l'ancien portfolio */
+/* ══════════════════════════════════════════════════════════════
+   COULEURS PAR CATÉGORIE
+══════════════════════════════════════════════════════════════ */
+
+/* Violet / Développement web */
 .bloc-badge--web {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
+
+/* Orange / Streaming & WebRTC */
 .bloc-badge--streaming {
     background: linear-gradient(135deg, #F97316 0%, #ea580c 100%);
 }
+
+/* Vert émeraude / IoT & Embarqué */
 .bloc-badge--iot {
     background: linear-gradient(135deg, #10B981 0%, #059669 100%);
 }
+
+/* Violet profond / DevOps & Linux */
 .bloc-badge--devops {
     background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
 }
+
+/* Vert forêt / Sécurité */
 .bloc-badge--securite {
     background: linear-gradient(135deg, #2d5016 0%, #4CAF50 100%);
 }
+
+/* Rose / violet — IA & Vision */
 .bloc-badge--ia {
     background: linear-gradient(135deg, #FA709A 0%, #A855F7 100%);
 }
-/* Badges supplémentaires au cas où */
+
+/* Marron chaud / Cacao & Agriculture */
 .bloc-badge--cacao {
     background: linear-gradient(135deg, #5C4033 0%, #A0522D 100%);
 }
+
+/* Rouge / rose — Sport */
 .bloc-badge--sport {
     background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
 }
+
+/* Rose / or — Créativité & Design UI */
 .bloc-badge--creative {
     background: linear-gradient(135deg, #FA709A 0%, #FEE140 100%);
 }
+
+/* Jaune / or — Entrepreneuriat */
 .bloc-badge--entrepreneur {
     background: linear-gradient(135deg, #F7971E 0%, #FFD200 100%);
 }
+
+/* Violet / indigo — Analytique */
 .bloc-badge--analytic {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Rouge vif — Réseaux & Infra */
+.bloc-badge--reseau {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+}
+
+/* Cyan / bleu — Data & Big Data */
+.bloc-badge--data {
+    background: linear-gradient(135deg, #06B6D4 0%, #0284C7 100%);
+}
+
+/* Ambre / or — Business & Finance */
+.bloc-badge--business {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+}
+
+/* Rose chaud — Design & UI/UX */
+.bloc-badge--design {
+    background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
 }
 
 /* ── Titre et texte du bloc ────────────────────────────── */
@@ -1197,14 +1243,18 @@ html, body {
     .whatsapp-cta,
     .contact-page-cta { width: 100%; justify-content: center; }
 
-    /* Blocs pleine largeur sur mobile */
+    /* Blocs pleine largeur totale sur mobile */
     .influence-blocks {
-        padding: 0;
-        margin: 0 auto;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        padding: 0 !important;
+        margin: 0 !important;
     }
 
     .influence-bloc {
-        border-radius: 0;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        border-radius: 0 !important;
         margin-bottom: 1.5rem;
     }
 
@@ -1262,7 +1312,11 @@ html, body {
     }
 
     /* Blocs sans radius sur très petits écrans */
-    .influence-bloc { border-radius: 0; }
+    .influence-bloc {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        border-radius: 0 !important;
+    }
 }
 
 /* ── Section activités et blocs alignement ─────────────── */

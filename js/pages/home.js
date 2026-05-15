@@ -7,6 +7,30 @@
    Le hero, les stats et la section sociale sont statiques
    dans index.html et ne sont PAS touchés ici.
    ============================================================ */
+
+/* ============================================================
+   COULEURS DE BADGES — Référence complète
+   Utiliser dans badge: { cls: 'NOM' } pour chaque bloc.
+   Les styles vivent dans home.css → .bloc-badge--NOM
+
+   CLS DISPONIBLES :
+   ─ web          Violet/indigo    #667eea → #764ba2
+   ─ streaming    Orange           #F97316 → #ea580c
+   ─ iot          Vert émeraude    #10B981 → #059669
+   ─ devops       Violet           #8B5CF6 → #7C3AED
+   ─ securite     Vert forêt       #2d5016 → #4CAF50
+   ─ ia           Rose/violet      #FA709A → #A855F7
+   ─ cacao        Marron           #5C4033 → #A0522D
+   ─ sport        Rouge/rose       #FF6B6B → #FF8E8E
+   ─ creative     Rose/or          #FA709A → #FEE140
+   ─ entrepreneur Jaune/or         #F7971E → #FFD200
+   ─ analytic     Violet/indigo    #667eea → #764ba2
+   ─ reseau       Rouge vif        #EF4444 → #DC2626
+   ─ data         Cyan/bleu        #06B6D4 → #0284C7
+   ─ business     Ambre/or         #F59E0B → #D97706
+   ─ design       Rose chaud       #EC4899 → #DB2777
+   ============================================================ */
+   
 document.addEventListener('DOMContentLoaded', () => {
 
     const target = document.getElementById('home-dynamic');
