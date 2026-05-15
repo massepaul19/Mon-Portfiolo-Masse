@@ -702,7 +702,6 @@
     overflow: hidden;
 }
 
-annule /* Reflet subtil au hover */
 .social-link::after {
     content: '';
     position: absolute;
@@ -1168,7 +1167,7 @@ annule /* Reflet subtil au hover */
 /* Éliminer tout débordement horizontal */
 html, body {
     overflow-x: hidden !important;
-    max-width: 100vw !important;
+    max-width: 100% !important;
     box-sizing: border-box;
 }
 
@@ -1178,7 +1177,7 @@ html, body {
 .reports-section,
 .section-activities,
 .timeline-v2 {
-    max-width: 100vw !important;
+    max-width: 100% !important;
     overflow-x: hidden !important;
 }
 
@@ -1187,7 +1186,7 @@ html, body {
     width: 100%;
     max-width: 1700px;
     margin: 0 auto;
-    padding: 1rem 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -1204,122 +1203,124 @@ html, body {
     .domains-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ── Tablette / mobile ────────────────────────── */
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE CORRIGÉ
+════════════════════════════════════════════════════════════ */
+ 
+/* ── Tablette / mobile ≤ 900px ── */
 @media (max-width: 900px) {
-    .hero-content { flex-direction: column-reverse; text-align: center; gap: 40px; }
+    .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 40px;
+    }
     .hero-tags, .hero-ctas { justify-content: center; }
-    .hero-photo   { width: 240px; height: 240px; }
-
-    /* Blocs alternés : empilés, pleine largeur centrée */
+    .hero-photo { width: 240px; height: 240px; }
+ 
     .influence-bloc,
     .bloc-left,
     .bloc-right {
         flex-direction: column !important;
-        border-radius: 0 !important;
-        width: 100vw !important;
-        max-width: 100vw !important;
+        width: 100% !important;         /* ← PAS 100vw */
+        max-width: 100% !important;
         margin: 0 auto !important;
+        border-radius: 8px !important;
         text-align: center;
         align-items: center;
     }
-
-    .bloc-image   { flex: none; min-height: 260px; max-height: 340px; width: 100%; }
-    .bloc-content { padding: 2rem; display: flex; flex-direction: column; align-items: center; }
-
-    .bloc-screenshots { gap: 14px; justify-content: center; }
-    .screenshot-frame { flex: 0 1 180px; }
-
-    /* Logos et icônes — taille réduite tablette */
-    .social-link   { width: 80px; height: 80px; }
-    .social-link i { font-size: 2rem; }
-    .logo-link     { width: 160px; height: 90px; padding: 12px 18px; }
-    .social-links  { gap: 12px; }
+ 
+    .bloc-image {
+        flex: none;
+        min-height: 220px;
+        max-height: 320px;
+        width: 100%;
+    }
+ 
+    .bloc-content {
+        padding: 1.8rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+ 
+    .tech-badges  { justify-content: center; }
+    .bloc-actions { justify-content: center; }
 }
-
-/* ── Mobile moyen ─────────────────────────────── */
+ 
+/* ── Mobile ≤ 768px ── */
 @media (max-width: 768px) {
-    .nav-container {
-        width: 100vw !important;
-        max-width: 100vw !important;
-    }
-    .nav-left {
-        gap: 4px !important;
-        max-width: calc(100vw - 55px) !important;
-        min-width: 0 !important;
-    }
-
-    .activities-grid { grid-template-columns: 1fr; }
-
-    .contact-actions  { flex-direction: column; }
-    .whatsapp-cta,
-    .contact-page-cta { width: 100%; justify-content: center; }
-
     .influence-blocks {
-        width: 100vw !important;
-        max-width: 100vw !important;
+        width: 100% !important;         /* ← PAS 100vw */
+        max-width: 100% !important;
         padding: 0 !important;
         margin: 0 auto !important;
     }
-
+ 
     .influence-bloc {
-        width: 100vw !important;
-        max-width: 100vw !important;
+        width: 100% !important;         /* ← PAS 100vw */
+        max-width: 100% !important;
         border-radius: 0 !important;
         margin-bottom: 1.5rem;
         text-align: center;
         align-items: center;
     }
-
+ 
+    .bloc-content {
+        padding: 1.5rem;
+        align-items: center;
+    }
+ 
     /* Timeline mobile */
     .timeline-v2::before { left: 20px; transform: translateX(0); }
     .timeline-item        { flex-direction: row !important; margin-left: 0; }
     .timeline-dot         { margin: 0 1.5rem 0 -20px !important; }
 }
-
-/* ── Mobile petit ─────────────────────────────── */
+ 
+/* ── Mobile ≤ 640px ── */
 @media (max-width: 640px) {
-    .stats-grid   { grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+    .stats-grid   { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
     .domains-grid { grid-template-columns: repeat(2, 1fr); }
-
+ 
     .stat-number  { font-size: 2.4rem; }
-
-    .bloc-content  { padding: 1.5rem; align-items: center; }
-    .bloc-title    { font-size: 1.3rem; text-align: center; }
-    .bloc-actions  { flex-direction: column; justify-content: center; }
+ 
+    .bloc-content  { padding: 1.3rem; align-items: center; }
+    .bloc-title    { font-size: 1.25rem; text-align: center; }
+    .bloc-actions  { flex-direction: column; align-items: center; width: 100%; }
     .bloc-link     { width: 100%; justify-content: center; }
-
+ 
     .bloc-screenshots  { flex-direction: column; align-items: center; }
-    .screenshot-frame  { width: 100%; max-width: 360px; }
-
-    .cta-box       { padding: 40px 24px; }
+    .screenshot-frame  { width: 100%; max-width: 340px; }
+ 
+    .cta-box       { padding: 36px 20px; }
     .contact-info  { flex-direction: column; align-items: center; }
-
-    .influence-blocks { margin: 0 auto !important; gap: 1rem; }
+ 
+    .influence-blocks {
+        margin: 0 auto !important;
+        padding: 0 !important;
+        gap: .75rem;
+    }
 }
-
-/* ── Très petits écrans ───────────────────────── */
+ 
+/* ── Très petits écrans ≤ 480px ── */
 @media (max-width: 480px) {
     .stats-grid   { grid-template-columns: 1fr 1fr; }
     .domains-grid { grid-template-columns: 1fr 1fr; }
-
+ 
     .social-link   { width: 68px; height: 68px; }
     .social-link i { font-size: 1.6rem; }
     .logo-link     { min-width: 110px; height: 55px; padding: 8px 12px; }
     .social-links  { gap: 10px; }
-
-    .nav-left {
-        gap: 2px !important;
-        max-width: calc(100vw - 45px) !important;
-    }
-
+ 
     .influence-bloc {
-        width: 100vw !important;
-        max-width: 100vw !important;
+        width: 100% !important;         /* ← PAS 100vw */
+        max-width: 100% !important;
         border-radius: 0 !important;
         text-align: center;
         align-items: center;
     }
 }
+ 
 
 /* ── Section activités et blocs alignement ─────────────── */
 .section-activities,
@@ -1331,3 +1332,62 @@ html, body {
     margin-right: auto;
 }
 
+
+/* ── Fix largeur mobile blocs v2 ── */
+@media (max-width: 900px) {
+    .section-inner {
+        padding: 0 8px !important;
+    }
+    .influence-blocks {
+        padding: 0 8px !important;
+        margin: 0 auto !important;
+    }
+    .influence-bloc {
+        margin-bottom: 1rem !important;
+        border-radius: 8px !important;
+    }
+    .section-blocs {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+}
+
+/* ── Fix largeur mobile blocs ── */
+@media (max-width: 900px) {
+    .section-inner {
+        padding: 0 !important;
+    }
+    .influence-blocks {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    .influence-bloc {
+        margin-bottom: 1rem !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-radius: 0 !important;
+    }
+    .section-blocs {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+/* ── Fix largeur mobile blocs v2 ── */
+@media (max-width: 900px) {
+    .section-inner {
+        padding: 0 8px !important;
+    }
+    .influence-blocks {
+        padding: 0 8px !important;
+        margin: 0 auto !important;
+    }
+    .influence-bloc {
+        margin-bottom: 1rem !important;
+        border-radius: 8px !important;
+    }
+    .section-blocs {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+}
