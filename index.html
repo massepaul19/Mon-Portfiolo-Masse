@@ -1,1502 +1,433 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="title">Paul-Basthylle Massé - Portfolio</title>
-    <link rel="stylesheet" href="static/style.css">
-    <link rel="stylesheet" href="static/style_index.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="description" content="Portfolio de Paul-Basthylle Masse Masse — Ingénieur Logiciel Backend, IoT, DevOps, Temps Réel. Yaoundé, Cameroun.">
+    <meta name="author" content="Paul-Basthylle Masse Masse">
+    <title>Accueil — Paul-Basthylle Masse Masse</title>
 
-    <script src="/cdn.conveythis.com/javascript/conveythis.js?api_key=pub.azc73a5e8e3a0659093a2eaefb0e3ff"></script>
+    <!-- Thème (appliqué immédiatement pour éviter le flash blanc) -->
+    <script src="js/core/theme.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- CSS — ordre important -->
+    <link rel="stylesheet" href="css/base/variables.css">
+    <link rel="stylesheet" href="css/base/reset.css">
+    <link rel="stylesheet" href="css/base/typography.css">
+    <link rel="stylesheet" href="css/base/global.css">
+    <link rel="stylesheet" href="css/components/navbar.css">
+    <link rel="stylesheet" href="css/components/footer.css">
+    <link rel="stylesheet" href="css/components/cards.css">
+    <link rel="stylesheet" href="css/components/badges.css">
+    <link rel="stylesheet" href="css/components/modal.css">
+    <link rel="stylesheet" href="css/components/animations.css">
+    <link rel="stylesheet" href="css/pages/home.css">
+    <link rel="stylesheet" href="css/pages/domain.css">
+    <link rel="stylesheet" href="css/pages/skills.css">
+    <link rel="stylesheet" href="css/pages/contact.css">
+    <link rel="stylesheet" href="css/pages/about.css">
+
+    <!-- CSS remanié : thèmes + logos + icônes sociales -->
+    <link rel="stylesheet" href="css/style_links_themes.css">
 
 </head>
 <body>
-    <!-- Navigation avec contrôles de traduction -->
-    <nav>
-        <div class="nav-container">
-            <div class="nav-left">
-                <div class="logo">
-                    <a href="index.html" data-translate="logo">PBM Portfolio</a>
-                </div>
-                <div class="translation-controls">
-                    <button class="lang-btn active" data-lang="fr">
-                        <span class="flag-icon">🇫🇷</span>
-                        <span>FR</span>
-                    </button>
-                    <button class="lang-btn" data-lang="en">
-                        <span class="flag-icon">🇬🇧</span>
-                        <span>EN</span>
-                    </button>
-                    <button class="lang-btn" data-lang="ru">
-                        <span class="flag-icon">🇷🇺</span>
-                        <span>RU</span>
-                    </button>
-                    <button class="lang-btn" data-lang="de">
-                        <span class="flag-icon">🇩🇪</span>
-                        <span>DE</span>
-                    </button>
-                </div>
-            </div>
-            <button class="mobile-toggle" id="mobile-toggle">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="index.html" class="active"><i class="fas fa-home"></i> <span data-translate="nav.home">Accueil</span></a></li>
-                <li><a href="electronique.html"><i class="fas fa-microchip"></i> <span data-translate="nav.electronics">Électronique</span></a></li>
-                <li><a href="permis.html"><i class="fas fa-car"></i> <span data-translate="nav.license">Permis</span></a></li>
-                <li><a href="securite.html"><i class="fas fa-graduation-cap"></i> <span data-translate="nav.education">Cursus</span></a></li>
-                <li><a href="competences.html"><i class="fas fa-tools"></i> <span data-translate="nav.skills">Compétences</span></a></li>
-                <li><a href="sport.html"><i class="fas fa-running"></i> <span data-translate="nav.sports">Sport</span></a></li>
-                <li><a href="langues.html"><i class="fas fa-language"></i> <span data-translate="nav.languages">Langues</span></a></li>
-                <li><a href="analyse.html"><i class="fas fa-chart-line"></i> <span data-translate="nav.analytics">Analytics</span></a></li>
-                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> <span data-translate="nav.projects">Projets</span></a></li>
-                <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-translate="nav.contact">Contact</span></a></li>
-                <li><a href="loisirs.html"><i class="fas fa-heart"></i> <span data-translate="nav.hobbies">Loisirs</span></a></li>
-                <li><a href="propos.html"><i class="fas fa-heart"></i> <span data-translate="nav.about">À Propos</span></a></li>
-            </ul>
-        </div>
-    </nav>
 
-    <!-- Header Section -->
-    <header class="header">
-        <div class="header-decoration decoration-1"></div>
-        <div class="header-decoration decoration-2"></div>
-        <div class="header-decoration decoration-3"></div>
+    <!-- NAVBAR injectée par navbar.js -->
+    <div id="navbar-container"></div>
 
-        <!-- Bloc HTML - En-tête Portfolio -->
-        <img src="static/polo1.png" alt="Paul-Basthylle MASSE MASSE" class="header-logo">
-        <div class="header-text">
-            <h1 data-translate="header.name">Paul-Basthylle MASSE MASSE</h1>
-            <p class="main-title" data-translate="header.title">Développeur & Créateur Tech</p>
-            <div class="activity-tags">
-                <span class="tag" data-translate="header.tags.entrepreneur">🚀 Entrepreneur</span>
-                <span class="tag" data-translate="header.tags.developer">💻 Développeur Web</span>
-                <span class="tag" data-translate="header.tags.iot">🤖 IoT & Arduino</span>
-                <span class="tag" data-translate="header.tags.designer">🎨 Designer Canva et Gimp</span>
-                <span class="tag" data-translate="header.tags.os">🐧 Linux & Windows</span>
-                <span class="tag" data-translate="header.tags.consultant">🎯 Consultant Tech</span>
-            </div>
-        </div>
-    </header>
+    <main id="main-content">
 
-    <!-- Section Accueil -->
-    <main>
-        <section id="accueil">
-            <!-- Section Hero -->
-            <div class="hero-content fade-in">
-                <div class="profile-photo">
-                    <img src="static/ma_photo.png" alt="Paul-Basthylle Massé" />
+        <!-- ══════════════════════════════════════════════════
+             HERO — statique
+        ══════════════════════════════════════════════════════ -->
+        <section class="hero">
+            <div class="hero-content">
+
+                <div class="hero-text">
+                    <h1 class="hero-title fade-in-up">
+                        <span class="text-gradient">Paul-Basthylle</span><br>Masse Masse
+                    </h1>
+                    <p class="hero-subtitle fade-in-up stagger-2" data-translate="hero.subtitle"></p>
+                    <div class="hero-tags fade-in-up stagger-3">
+                        <span class="tag" data-translate="hero.tag.entrepreneur"></span>
+                        <span class="tag" data-translate="hero.tag.dev"></span>
+                        <span class="tag" data-translate="hero.tag.iot"></span>
+                        <span class="tag" data-translate="hero.tag.webrtc"></span>
+                        <span class="tag" data-translate="hero.tag.linux_admin"></span>
+                        <span class="tag" data-translate="hero.tag.security"></span>
+                    </div>
+                    <div class="hero-ctas fade-in-up stagger-4">
+                        <a class="btn-primary" href="domains/web.html">
+                            <i class="fas fa-rocket"></i>
+                            <span data-translate="hero.cta1">Voir mes projets</span>
+                        </a>
+                        <a class="btn-outline" href="contact.html">
+                            <i class="fas fa-paper-plane"></i>
+                            <span data-translate="hero.cta2">Me contacter</span>
+                        </a>
+                    </div>
                 </div>
-                <h2 class="gallery-title" data-translate="hero.title">Paul-Basthylle MASSE MASSE</h2>
-                <p class="profession" data-translate="hero.profession">Spécialiste en Électronique & Ingénierie</p>
-                <p class="description" data-translate="hero.description">Passionné par l'innovation technologique et l'électronique de pointe</p>
+
+                <div class="hero-photo fade-in stagger-2">
+                    <img src="assets/images/profile/paulo.png"
+                         alt="Paul-Basthylle Masse Masse"
+                         loading="eager"
+                         onerror="this.src='assets/images/profile/ma_photo.png'">
+                    <div class="hero-photo-glow"></div>
+                </div>
+
             </div>
         </section>
 
-        <!-- NOUVEAUX BLOCS INFLUENCEUR STYLE -->
-        <div class="influence-block right-image">
-            <div class="block-content">
-                <div class="block-header development">💻 <span data-translate="blocks.development.title">Développement & Sécurité</span></div>
-                <h3 data-translate="blocks.development.heading">Création Web et Protection avec Technologies Modernes</h3>
-                <p data-translate="blocks.development.text">
-                    Basthylle conçoit des applications web complètes en utilisant HTML5, CSS3 et JavaScript moderne. De la création de sites vitrine aux applications interactives, il maîtrise également pfSense pour sécuriser les infrastructures. Une approche globale alliant créativité web et robustesse sécuritaire.
-                </p>
-                <div class="tech-badges">
-                    <span class="tech-badge html" data-translate="blocks.development.html">HTML5</span>
-                    <span class="tech-badge css" data-translate="blocks.development.css">CSS3</span>
-                    <span class="tech-badge js" data-translate="blocks.development.js">JavaScript</span>
-                    <span class="tech-badge security" data-translate="blocks.development.pfsense">pfSense</span>
-                </div>
-                <a href="projets.html" class="block-link">
-                    <span data-translate="blocks.development.link">Voir mes réalisations</span> <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Bloc Cacao - Image à gauche -->
-        <div class="influence-block left-image">
-            <div class="block-image">
-                <img src="static/cacao.png" alt="Application cacao">
-            </div>
-            <div class="block-content">
-                <div class="block-header cacao">🌱 <span data-translate="blocks.cacao.title">Suivi & Coopérative Cacao</span></div>
-                <h3 data-translate="blocks.cacao.heading">Optimiser la Production & la Gestion</h3>
-                <p data-translate="blocks.cacao.text">
-                    Avec cette application dédiée aux coopératives de cacao, la gestion devient
-                    <b>simple et efficace</b>. Elle permet le <b>suivi de la production</b>,
-                    la <b>gestion des stocks</b>, et la <b>visualisation de l’évolution</b>
-                    en temps réel.
-                    Les cultivateurs peuvent enregistrer leurs récoltes, suivre la qualité des fèves
-                    et surtout <b>effectuer directement des calculs automatiques sur leur ordinateur ou simplement avec leur téléphone (smartphone)</b>
-                    en entrant le prix du cacao. Cela facilite le travail quotidien, optimise
-                    l’organisation de la coopérative et garantit une meilleure transparence pour tous
-                    les membres.
-                </p>
-                <a href="projets.html" class="block-link">
-                    <span data-translate="blocks.cacao.link">Découvrir le projet</span> <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-        
-	<!-- Bloc Bassa Learning - Image à gauche -->
-	<div class="influence-block right-image">
-	    <div class="block-image">
-		<img src="static/ia/marielle.png" alt="Application Bassa Learning - Marielle AI">
-	    </div>
-	    <div class="block-content">
-		<div class="block-header creative">🤖 <span data-translate="blocks.bassa.title">Traduction Bassa - IA Locale</span></div>
-		<h3 data-translate="blocks.bassa.heading">Apprenez le Bassa avec Marielle, votre Assistante IA</h3>
-		<p data-translate="blocks.bassa.text">
-		    Découvrez <b>Bassa Learning</b> et Marielle AI, votre assistante virtuelle intelligente pour l'apprentissage du Bassa. 
-		    L'application intègre un <b>dictionnaire intelligent</b> Bassa-Français avec plus de 50 tables, 
-		    un <b>système de conjugaison complet</b>, et des <b>modules thématiques</b> (vocabulaire, famille, salutations). 
-		    Marielle analyse vos messages, détecte vos intentions et construit des réponses personnalisées. 
-		    Grâce à l'<b>apprentissage automatique</b>, elle s'améliore continuellement. 
-		    Accessible sur <b>ordinateur ou smartphone</b>, cette plateforme préserve la culture Bassa 🇨🇲 
-		    tout en facilitant son apprentissage de manière moderne et interactive.
-		</p>
-		<a href="http://37.60.244.227:5000/" class="block-link">
-		    <span data-translate="blocks.bassa.link">Découvrir Marielle AI</span> <i class="fas fa-arrow-right"></i>
-		</a>
-	    </div>
-	</div>
-
-	<!-- Bloc ChatAnonym - Image à droite -->
-	<div class="influence-block right-image">
-	    <div class="block-image">
-		<img src="static/discussion/discussion1.png" alt="Application ChatAnonym">
-	    </div>
-	    <div class="block-content">
-		<div class="block-header chatanonym">💬 <span data-translate="blocks.chatanonym.title">ChatAnonym - Discussion Anonyme</span></div>
-		<h3 data-translate="blocks.chatanonym.heading">Discutez Librement en Toute Confidentialité</h3>
-		<p data-translate="blocks.chatanonym.text">
-		    <b>ChatAnonym</b> est une plateforme de messagerie qui garantit votre <b>anonymat complet</b>. 
-		    Échangez en <b>privé</b> avec d'autres utilisateurs ou créez des <b>groupes de discussion</b> 
-		    thématiques sans révéler votre identité. Aucune inscription requise, aucune donnée personnelle collectée. 
-		    L'application utilise un <b>système de chiffrement avancé</b> pour protéger vos conversations. 
-		    Idéale pour les discussions sensibles, le partage d'idées libres ou simplement pour échanger 
-		    sans contrainte. Interface <b>simple et intuitive</b>, disponible sur <b>web et mobile</b> 🔒.
-		</p>
-		<a href="projets.html" class="block-link">
-		    <span data-translate="blocks.chatanonym.link">Découvrir ChatAnonym</span> <i class="fas fa-arrow-right"></i>
-		</a>
-	    </div>
-	</div>
-	
-        <!-- Bloc Analyse - Image à gauche -->
-        <div class="influence-block left-image">
-            <div class="block-image">
-                <img src="static/matomo/matomo.png" alt="Paulo - Expert Matomo" />
-            </div>
-            <div class="block-content">
-                <div class="block-header analytic">📊 <span data-translate="blocks.analytics.title">Analyse & Suivi</span></div>
-                <h3 data-translate="blocks.analytics.heading">Optimiser la Compréhension des Données</h3>
-                <p data-translate="blocks.analytics.text">
-                    Avec Matomo Analytics, Paulo offre une analyse précise et respectueuse de la vie privée. Grâce à ses compétences, il transforme les statistiques brutes en décisions stratégiques claires. Compréhension, analyse et visualisation des données deviennent de véritables leviers de performance.
-                </p>
-                <a href="analyse.html" class="block-link">
-                    <span data-translate="blocks.analytics.link">Découvrir mes projets</span> <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Bloc Application Football -->
-        <div class="influence-block right-image">
-            <div class="block-content">
-                <div class="block-header creative">⚽ <span data-translate="blocks.football.title">Application Football</span></div>
-                <h3 data-translate="blocks.football.heading">FootMaster - L'App du Footballeur</h3>
-                <p data-translate="blocks.football.text">
-                    Découvrez FootMaster, l'application mobile révolutionnaire qui transforme votre passion pour le football en expérience interactive complète. Gérez vos équipes, suivez vos statistiques, organisez vos matchs et connectez-vous avec une communauté de passionnés. Une interface intuitive pensée pour les amateurs comme les professionnels du ballon rond.
-                </p>
-                <a href="http://37.60.244.227:5000/" class="block-link">
-                    <span data-translate="blocks.football.link">Visitez l'app</span> <i class="fas fa-external-link-alt"></i>
-                </a>
-            </div>
-            <div class="block-image">
-                <img src="static/foot/foot6.png" alt="Application Football FootMaster" />
-            </div>
-        </div>
-
-        <!-- Galerie des Captures d'Écran -->
-        <div class="gallery-header">
-            <h2 class="gallery-title" data-translate="gallery.title">Captures d'Écran de l'Application</h2>
-            <p class="gallery-subtitle" data-translate="gallery.subtitle">Explorez l'interface intuitive et les fonctionnalités avancées de FootMaster à travers ces aperçus exclusifs</p>
-        </div>
-        <div class="screenshots-container">
-            <div class="screenshot-item">
-                <div class="screenshot-frame">
-                    <img src="static/foot/foot1.png" alt="Écran d'accueil FootMaster" />
-                    <div class="screenshot-label" data-translate="gallery.screens.1">Écran d'accueil</div>
-                </div>
-            </div>
-
-            <div class="screenshot-item">
-                <div class="screenshot-frame">
-                    <img src="static/foot/foot7.png" alt="Écran d'accueil FootMaster" />
-                    <div class="screenshot-label" data-translate="gallery.screens.2">Écran d'accueil</div>
-                </div>
-            </div>
-
-            <div class="screenshot-item">
-                <div class="screenshot-frame">
-                    <img src="static/foot/foot4.png" alt="Gestion des équipes" />
-                    <div class="screenshot-label" data-translate="gallery.screens.3">Gestion des matchs</div>
-                </div>
-            </div>
-
-            <div class="screenshot-item">
-                <div class="screenshot-frame">
-                    <img src="static/foot/foot3.png" alt="Statistiques de match" />
-                    <div class="screenshot-label" data-translate="gallery.screens.4">Statistiques live</div>
-                </div>
-            </div>
-        </div>
-
-
-        <!-- Bloc Sécurité - Image à droite -->
-        <div class="influence-block right-image">
-            <div class="block-image">
-                <img src="static/pfsense/pfsense.png" alt="Paulo - Sécurité Réseau avec pfSense" />
-            </div>
-            <div class="block-content">
-                <div class="block-header security">🛡️ <span data-translate="blocks.security.title">Sécurité & Réseau</span></div>
-                <h3 data-translate="blocks.security.heading">Fiabilité et Protection avec pfSense</h3>
-                <p data-translate="blocks.security.text">
-                    Paulo met en œuvre pfSense pour renforcer la sécurité des infrastructures réseau. Surveillance, pare-feu et VPN : il conçoit des solutions robustes, adaptées aux besoins des organisations, alliant performance et tranquillité d’esprit.
-                </p>
-                <a href="analyse.html" class="block-link">
-                    <span data-translate="blocks.security.link">Explorer mes solutions</span> <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Bloc Sport & Business - Image à gauche -->
-        <div class="influence-block left-image">
-            <div class="block-image">
-                <img src="static/foot1.jpeg" alt="Paul Bastille Massé" />
-            </div>
-            <div class="block-content">
-                <div class="block-header sport">⚽ <span data-translate="blocks.sport.title">Sport & Vision Business</span></div>
-                <h3 data-translate="blocks.sport.heading">Du Terrain au Bureau</h3>
-                <p data-translate="blocks.sport.text">
-                    Bien que Paulo soit un passionné du football depuis 2016, il a su transformer cette passion en vision entrepreneuriale. L'esprit d'équipe, la stratégie et la persévérance acquis sur le terrain nourrissent aujourd'hui ses projets tech et ses collaborations professionnelles.
-                </p>
-                <a href="sport.html" class="block-link">
-                    <span data-translate="blocks.sport.link">Découvrir mon parcours</span> <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Bloc Tech & Innovation - Image à droite -->
-        <div class="influence-block right-image">
-            <div class="block-image">
-                [Photo : Paulo devant un ordinateur ou travaillant sur un projet]
-            </div>
-            <div class="block-content">
-                <div class="block-header tech">💻 <span data-translate="blocks.tech.title">Innovation & Développement</span></div>
-                <h3 data-translate="blocks.tech.heading">Créateur de Solutions Digitales</h3>
-                <p data-translate="blocks.tech.text">
-                    Avec sa Licence en Informatique et sa spécialisation en Ingénierie Électronique, Paul-Basthylle conçoit des applications web modernes, gère des systèmes multi-OS et développe des solutions IoT innovantes qui répondent aux défis de demain.
-                </p>
-                <a href="projets.html" class="block-link">
-                    <span data-translate="blocks.tech.link">Voir mes créations</span> <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Bloc Créativité - Image à gauche -->
-        <div class="influence-block left-image">
-            <div class="block-image">
-                <img src="static/Moun.png" alt="Paul Bastille Massé - Créativité" />
-            </div>
-            <div class="block-content">
-                <div class="block-header creative">🎨 <span data-translate="blocks.creativity.title">Design & Créativité</span></div>
-                <h3 data-translate="blocks.creativity.heading">L'Art de l'Innovation Visuelle</h3>
-                <p data-translate="blocks.creativity.text">
-                    Expert Canva et passionné de design, Paulo transforme chaque idée en expérience visuelle captivante. Son approche créative, nourrie par sa formation technique, donne naissance à des designs qui marquent et inspirent.
-                </p>
-                <a href="competences.html" class="block-link">
-                    <span data-translate="blocks.creativity.link">Voir mes designs</span> <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Bloc Entrepreneuriat - Image à droite -->
-        <div class="influence-block right-image">
-            <div class="block-image">
-               <img src="static/paulo.png" alt="Paul Bastille Massé - Entrepeneur" />
-            </div>
-            <div class="block-content">
-                <div class="block-header entrepreneur">🚀 <span data-translate="blocks.entrepreneur.title">Esprit Entrepreneurial</span></div>
-                <h3 data-translate="blocks.entrepreneur.heading">Transformer les Idées en Réalité</h3>
-                <p data-translate="blocks.entrepreneur.text">
-                    Né avec un esprit curieux et déterminé, Paul-Basthylle combine sa passion pour la technologie avec une vision entrepreneuriale. Chaque projet est une opportunité de créer quelque chose d'unique et d'impactant pour la communauté tech.
-                </p>
-                <a href="contact.html" class="block-link">
-                    <span data-translate="blocks.entrepreneur.link">Collaborons ensemble</span> <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Bloc unique - Electronics & IoT -->
-        <div class="single-block">
-            <div class="block-header">🤖 <span data-translate="blocks.electronics.title">Maître de l'Électronique & IoT</span></div>
-            <h3 data-translate="blocks.electronics.heading">Quand les Circuits Prennent Vie</h3>
-            <div class="block-image">
-                <img src="static/projet.png" alt="Paul Bastille Massé - iot" />
-            </div>
-            <p data-translate="blocks.electronics.text">
-                De la conception de systèmes domotiques intelligents aux projets Arduino innovants, Paul-Basthylle donne vie aux idées les plus audacieuses. Son expertise en électronique avancée lui permet de créer des solutions IoT qui simplifient et enrichissent notre quotidien.
-            </p>
-            <a href="electronique.html" class="block-link">
-                <span data-translate="blocks.electronics.link">Découvrir mes innovations</span> <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-
-        <!-- Liens sociaux ORIGINAUX -->
-        <div class="social-section">
-            <h3 data-translate="social.title">Retrouvez-moi sur</h3>
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/paul-bastille-masse" class="social-link linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="https://github.com/massepaul19" class="social-link github" target="_blank" rel="noopener noreferrer" title="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.facebook.com/paul.bastille.masse" class="social-link facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
-                    <i class="fab fa-facebook"></i>
-                </a>
-                <a href="https://wa.me/237673485193" class="social-link whatsapp" target="_blank" rel="noopener noreferrer" title="WhatsApp">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
-                <a href="https://forum.arduino.cc/u/paul-basthylle" class="social-link arduino" target="_blank" rel="noopener noreferrer" title="Arduino Community">
-                    <i class="fas fa-microchip"></i>
-                </a>
-                <a href="https://www.tinkercad.com/users/f2qljlxgGAM" class="social-link tinkercad" target="_blank" rel="noopener noreferrer" title="Tinkercad">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                    </svg>
-                </a>
-                <a href="https://worwi.com/profile/paul-bastille-masse" class="social-link worwi" target="_blank" rel="noopener noreferrer" title="Worwi">
-                    <i class="fas fa-network-wired"></i>
-                </a>
-                <a href="https://forum.matomo.org/u/paul-basthylle" class="social-link matomo" target="_blank" rel="noopener noreferrer" title="Matomo Analytics">
-                    <i class="fas fa-chart-pie"></i>
-                </a>
-
-                <!-- Nouveaux liens ajoutés -->
-                <a href="https://m.me/paul.bastille.masse" class="social-link messenger" target="_blank" rel="noopener noreferrer" title="Messenger">
-                    <i class="fab fa-facebook-messenger"></i>
-                </a>
-                <a href="mailto:votre-email@gmail.com" class="social-link gmail" target="_blank" rel="noopener noreferrer" title="Gmail">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.428l10.136 7.596 10.136-7.596h.428c.904 0 1.636.732 1.636 1.636z"/>
-                    </svg>
-                </a>
-                <a href="https://t.me/votre-username" class="social-link telegram" target="_blank" rel="noopener noreferrer" title="Telegram">
-                    <i class="fab fa-telegram"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Contact rapide ORIGINAL -->
-        <div class="contact-quick">
-            <div class="contact-info">
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <a href="mailto:paolocisse6@gmail.com" data-translate="contact.email">paolocisse6@gmail.com</a>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <a href="tel:+237673485193" data-translate="contact.phone">+237 673 485 193</a>
-                </div>
-            </div>
-
-            <!-- Boutons d'action -->
-            <div class="contact-actions">
-                <a href="https://wa.me/237673485193?text=Bonjour%20Paul,%20je%20vous%20contacte%20depuis%20votre%20site%20web." class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i>
-                    <span data-translate="contact.whatsapp">Message WhatsApp rapide</span>
-                </a>
-
-                <a href="contact.html" class="contact-page-cta">
-                    <i class="fas fa-paper-plane"></i>
-                    <span data-translate="contact.form">Formulaire de contact</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- Section Activités/Domaines d'expertise ORIGINALE -->
-        <div class="activities-section">
-            <h2 data-translate="activities.title">Mes Activités</h2>
-            <div class="activities-grid">
-                <div class="activity-card">
-                    <div class="activity-icon">💻</div>
-                    <h3 data-translate="activities.web">Développement Web</h3>
-                    <p data-translate="activities.web_desc">Création d'applications web modernes avec React, Node.js et bases de données</p>
-                </div>
-                <div class="activity-card">
-                    <div class="activity-icon">🎨</div>
-                    <h3 data-translate="activities.design">Design Graphique</h3>
-                    <p data-translate="activities.design_desc">Création de visuels, logos et supports marketing avec Canva et outils design</p>
-                </div>
-                <div class="activity-card">
-                    <div class="activity-icon">🖥️</div>
-                    <h3 data-translate="activities.admin">Administration Système</h3>
-                    <p data-translate="activities.admin_desc">Expertise Linux et Windows, gestion serveurs et environnements multi-OS</p>
-                </div>
-                <div class="activity-card">
-                    <div class="activity-icon">🤖</div>
-                    <h3 data-translate="activities.iot">Systèmes Embarqués</h3>
-                    <p data-translate="activities.iot_desc">Conception de projets IoT avec Arduino, capteurs et automatisation</p>
-                </div>
-                <div class="activity-card">
-                    <div class="activity-icon">🎯</div>
-                    <h3 data-translate="activities.consulting">Conseil & Formation</h3>
-                    <p data-translate="activities.consulting_desc">Accompagnement d'entreprises dans leur transformation digitale</p>
-                </div>
-                <div class="activity-card">
-                    <div class="activity-icon">🚀</div>
-                    <h3 data-translate="activities.innovation">Innovation Tech</h3>
-                    <p data-translate="activities.innovation_desc">Recherche et développement de solutions technologiques innovantes</p>
-                </div>
-                <div class="activity-card">
-                    <div class="activity-icon">📊</div>
-                    <h3 data-translate="activities.analytics">Analyse de Données</h3>
-                    <p data-translate="activities.analytics_desc">Implémentation de solutions d'analytics et de tracking (Matomo)</p>
-                </div>
-                <div class="activity-card">
-                    <div class="activity-icon">🌐</div>
-                    <h3 data-translate="activities.community">Communauté Tech</h3>
-                    <p data-translate="activities.community_desc">Partage de connaissances sur forums Arduino, GitHub et plateformes tech</p>
-                </div>
-                <div class="activity-card">
-                    <div class="activity-icon">⚡</div>
-                    <h3 data-translate="activities.multi_os">Solutions Multi-OS</h3>
-                    <p data-translate="activities.multi_os_desc">Développement cross-platform et optimisation pour Windows/Linux</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Timeline Interactive ORIGINALE -->
-        <div class="biography-section">
-            <h3><i class="fas fa-user-circle"></i> <span data-translate="timeline.title">Mon Parcours</span></h3>
-            <div class="timeline-container">
-                <div class="timeline-track"></div>
-
-                <!-- Naissance -->
-                <div class="timeline-block" data-year="2003">
-                    <div class="timeline-marker birth">
-                        <i class="fas fa-baby"></i>
+        <!-- ══════════════════════════════════════════════════
+             STATS
+        ══════════════════════════════════════════════════════ -->
+        <section class="section section-stats">
+            <div class="section-inner">
+                <div class="stats-grid">
+                    <div class="stat-card fade-in-up stagger-1">
+                        <div class="stat-number" data-count="15" data-suffix="+">0+</div>
+                        <div class="stat-label" data-translate="stats.apps">Apps en production</div>
                     </div>
-                    <div class="timeline-content">
-                        <div class="timeline-date" data-translate="timeline.birth.date">20 Mai 2003</div>
-                        <h4 data-translate="timeline.birth.title">Naissance</h4>
-                        <p data-translate="timeline.birth.text">Né à BOBOG 1 à 07h30, Centre, Cameroun</p>
-                        <div class="timeline-tag birth-tag" data-translate="timeline.birth.tag">Début de l'aventure</div>
+                    <div class="stat-card fade-in-up stagger-2">
+                        <div class="stat-number" data-count="30" data-suffix="+">0+</div>
+                        <div class="stat-label" data-translate="stats.tech">Technologies maîtrisées</div>
                     </div>
-                </div>
-
-                <!-- Maternelle -->
-                <div class="timeline-block" data-year="2006-2009">
-                    <div class="timeline-marker education">
-                        <i class="fas fa-child"></i>
+                    <div class="stat-card fade-in-up stagger-3">
+                        <div class="stat-number" data-count="3">0</div>
+                        <div class="stat-label">Contabo · OVH · o2switch</div>
                     </div>
-                    <div class="timeline-content">
-                        <div class="timeline-date" data-translate="timeline.kindergarten.date">2006 - 2009</div>
-                        <h4 data-translate="timeline.kindergarten.title">Éducation Maternelle</h4>
-                        <p data-translate="timeline.kindergarten.text">Premières années d'apprentissage et de découverte</p>
-                        <div class="timeline-tag education-tag" data-translate="timeline.kindergarten.tag">Formation</div>
-                    </div>
-                </div>
-
-                <!-- École Primaire -->
-                <div class="timeline-block" data-year="2009-2014">
-                    <div class="timeline-marker education">
-                        <i class="fas fa-school"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-date" data-translate="timeline.primary.date">2009 - 2014</div>
-                        <h4 data-translate="timeline.primary.title">École Couronne d'Or</h4>
-                        <p data-translate="timeline.primary.text">5 années d'école primaire, obtention du CEP en 2014</p>
-                        <div class="timeline-tag education-tag" data-translate="timeline.primary.tag">Primaire</div>
-                    </div>
-                </div>
-
-                <!-- Collège 1-->
-                <div class="timeline-block" data-year="2014-2015">
-                    <div class="timeline-marker education">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-date" data-translate="timeline.middle1.date">2014 - 2015</div>
-                        <h4 data-translate="timeline.middle1.title">Collège - École La Référence</h4>
-                        <p data-translate="timeline.middle1.text">Entrée directe en 4ème, obtention du BEPC en 2017</p>
-                        <div class="timeline-tag education-tag" data-translate="timeline.middle1.tag">Collège</div>
-                    </div>
-                </div>
-
-                <!-- Collège 2 -->
-                <div class="timeline-block" data-year="2015-2017">
-                    <div class="timeline-marker education">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-date" data-translate="timeline.middle2.date">2015 - 2017</div>
-                        <h4 data-translate="timeline.middle2.title">CES de Bobog 1</h4>
-                        <p data-translate="timeline.middle2.text">Entrée directe en 4ème, obtention du BEPC en 2017</p>
-                        <div class="timeline-tag education-tag" data-translate="timeline.middle2.tag">Collège</div>
-                    </div>
-                </div>
-
-                <!-- Début Football -->
-                <div class="timeline-block" data-year="2016">
-                    <div class="timeline-marker sport">
-                        <i class="fas fa-futbol"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-date" data-translate="timeline.football.date">2016</div>
-                        <h4 data-translate="timeline.football.title">Passion Football</h4>
-                        <p data-translate="timeline.football.text">Début dans le football en classe de 3ème, formation en académie</p>
-                        <div class="timeline-tag sport-tag" data-translate="timeline.football.tag">Sport</div>
-                    </div>
-                </div>
-
-                <!-- Lycée -->
-                <div class="timeline-block" data-year="2017-2020">
-                    <div class="timeline-marker education">
-                        <i class="fas fa-university"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-date" data-translate="timeline.highschool.date">2017 - 2022</div>
-                        <h4 data-translate="timeline.highschool.title">Lycée de Bot-Makak</h4>
-                        <p data-translate="timeline.highschool.text">Participation aux jeux inter-lycées (Seconde C, 1ère et Terminale). Obtention du Baccalauréat en 2022</p>
-                        <div class="timeline-tag education-tag" data-translate="timeline.highschool.tag">Lycée</div>
-                    </div>
-                </div>
-
-                <!-- Université -->
-                <div class="timeline-block" data-year="2020-2024">
-                    <div class="timeline-marker university">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-date" data-translate="timeline.university.date">2022 - Présent</div>
-                        <h4 data-translate="timeline.university.title">Université de Yaoundé 1</h4>
-                        <p data-translate="timeline.university.text">Licence en Informatique obtenue. Orientation vers l'Ingénierie Électronique</p>
-                        <div class="timeline-tag university-tag" data-translate="timeline.university.tag">Supérieur</div>
-                    </div>
-                </div>
-
-                <!-- Avenir -->
-                <div class="timeline-block" data-year="2024+">
-                    <div class="timeline-marker future">
-                        <i class="fas fa-rocket"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-date" data-translate="timeline.future.date">2025 et plus</div>
-                        <h4 data-translate="timeline.future.title">Ingénieur en Électronique</h4>
-                        <p data-translate="timeline.future.text">Spécialisation en électronique avancée, innovation technologique et design</p>
-                        <div class="timeline-tag future-tag" data-translate="timeline.future.tag">Futur</div>
+                    <div class="stat-card fade-in-up stagger-4">
+                        <div class="stat-number" data-count="8">0</div>
+                        <div class="stat-label" data-translate="stats.domains">Domaines d'expertise</div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Statistiques rapides -->
-            <div class="quick-stats">
-                <div class="stat-card">
-                    <div class="stat-number" data-translate="stats.years">3+</div>
-                    <div class="stat-label" data-translate="stats.years_label">Années Université</div>
+        <!-- ══════════════════════════════════════════════════
+             SECTION OUTILS & PLATEFORMES
+        ══════════════════════════════════════════════════════ -->
+        <section class="section section-tools">
+            <div class="section-inner">
+                <div class="section-header">
+                    <div class="section-tag" data-translate="section.tools_tag">🛠 STACK</div>
+                    <h2 class="fade-in" data-translate="section.tools_title">Outils &amp; Plateformes</h2>
+                    <p class="fade-in stagger-1" style="color:var(--text-secondary)">
+                        Les technologies, hébergeurs et plateformes que j'utilise au quotidien
+                    </p>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-translate="stats.football">7+</div>
-                    <div class="stat-label" data-translate="stats.football_label">Années Football</div>
+
+                <!-- ── Groupe 1 : Développement ──────────── -->
+                <div class="social-section">
+                    <h3><i class="fas fa-code" style="color:var(--color-primary)"></i> Développement</h3>
+                    <div class="social-links">
+
+                        <a href="https://github.com/paul-basthylle"
+                           class="social-link github fade-in-up stagger-1"
+                           title="GitHub" target="_blank" rel="noopener">
+                            <i class="fab fa-github"></i>
+                        </a>
+
+                        <a href="https://code.visualstudio.com/"
+                           class="logo-link fade-in-up stagger-2"
+                           title="VS Code" target="_blank" rel="noopener">
+                            <img src="assets/images/brands/vscode.png" alt="VS Code">
+                        </a>
+
+                        <a href="https://platformio.org"
+                           class="logo-link fade-in-up stagger-3"
+                           title="PlatformIO" target="_blank" rel="noopener">
+                            <img src="assets/images/brands/platformio.png" alt="PlatformIO">
+                        </a>
+
+                        <a href="https://tinkercad.com"
+                           class="logo-link fade-in-up stagger-4"
+                           title="Tinkercad" target="_blank" rel="noopener">
+                            <img src="assets/images/brands/tinkercad.png" alt="Tinkercad">
+                        </a>
+
+                        <a href="https://www.arduino.cc"
+                           class="logo-link fade-in-up stagger-5"
+                           title="Arduino" target="_blank" rel="noopener">
+                            <img src="assets/images/brands/arduino.png" alt="Arduino">
+                        </a>
+
+                        <a href="https://forum.arduino.cc/u/paul-basthylle"
+                           class="social-link arduino fade-in-up stagger-6"
+                           title="Arduino Community" target="_blank" rel="noopener">
+                            <i class="fas fa-microchip"></i>
+                        </a>
+
+                        <a href="https://wokwi.com/makers/paul-bastille-masse"
+                           class="logo-link fade-in-up stagger-7"
+                           title="Wokwi" target="_blank" rel="noopener">
+                            <img src="assets/images/brands/wokwi.png" alt="Wokwi">
+                        </a>
+
+                        <a href="https://www.python.org"
+                           class="social-link python fade-in-up stagger-8"
+                           title="Python" target="_blank" rel="noopener">
+                            <i class="fab fa-python"></i>
+                        </a>
+
+                        <a href="https://nodejs.org"
+                           class="social-link nodejs fade-in-up stagger-1"
+                           title="Node.js" target="_blank" rel="noopener">
+                            <i class="fab fa-node-js"></i>
+                        </a>
+
+                        <a href="https://www.php.net"
+                           class="social-link php fade-in-up stagger-2"
+                           title="PHP" target="_blank" rel="noopener">
+                            <i class="fab fa-php"></i>
+                        </a>
+
+                        <a href="https://git-scm.com"
+                           class="social-link git fade-in-up stagger-3"
+                           title="Git" target="_blank" rel="noopener">
+                            <i class="fab fa-git-alt"></i>
+                        </a>
+
+                        <a href="https://www.linux.org"
+                           class="social-link linux fade-in-up stagger-4"
+                           title="Linux" target="_blank" rel="noopener">
+                            <i class="fab fa-linux"></i>
+                        </a>
+
+                    </div>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-translate="stats.passion">∞</div>
-                    <div class="stat-label" data-translate="stats.passion_label">Passion Tech</div>
+
+                <!-- ── Groupe 2 : IoT & Embarqué ─────────── -->
+                <div class="social-section">
+                    <h3><i class="fas fa-microchip" style="color:var(--color-primary)"></i> IoT &amp; Embarqué</h3>
+                    <div class="social-links">
+
+                        <a href="https://www.espressif.com"
+                           class="logo-link fade-in-up stagger-1"
+                           title="Espressif (ESP32/ESP8266)" target="_blank" rel="noopener">
+                            <img src="assets/images/brands/espressif.png" alt="Espressif">
+                        </a>
+
+                        <a href="https://www.freertos.org"
+                           class="logo-link fade-in-up stagger-2"
+                           title="FreeRTOS" target="_blank" rel="noopener">
+                            <img src="assets/images/brands/freertos.png" alt="FreeRTOS">
+                        </a>
+
+                        <a href="https://mqtt.org"
+                           class="social-link mqtt fade-in-up stagger-3"
+                           title="MQTT Protocol" target="_blank" rel="noopener">
+                            <i class="fas fa-broadcast-tower"></i>
+                        </a>
+
+                        <a href="https://webrtc.org"
+                           class="social-link webrtc fade-in-up stagger-4"
+                           title="WebRTC" target="_blank" rel="noopener">
+                            <i class="fas fa-video"></i>
+                        </a>
+
+                        <a href="https://www.raspberrypi.org"
+                           class="social-link raspberry fade-in-up stagger-5"
+                           title="Raspberry Pi" target="_blank" rel="noopener">
+                            <i class="fab fa-raspberry-pi"></i>
+                        </a>
+
+                    </div>
                 </div>
+
+                <!-- ── Groupe 3 : Backend & DevOps ───────── -->
+                <div class="social-section">
+                    <h3><i class="fas fa-server" style="color:var(--color-primary)"></i> Backend &amp; DevOps</h3>
+                    <div class="social-links">
+
+                        <a href="https://www.docker.com"
+                           class="social-link docker fade-in-up stagger-1"
+                           title="Docker" target="_blank" rel="noopener">
+                            <i class="fab fa-docker"></i>
+                        </a>
+
+                        <a href="https://nginx.org"
+                           class="social-link nginx fade-in-up stagger-2"
+                           title="Nginx" target="_blank" rel="noopener">
+                            <i class="fas fa-network-wired"></i>
+                        </a>
+
+                        <a href="https://www.mysql.com"
+                           class="social-link mysql fade-in-up stagger-3"
+                           title="MySQL / MariaDB" target="_blank" rel="noopener">
+                            <i class="fas fa-database"></i>
+                        </a>
+
+                        <a href="https://redis.io"
+                           class="social-link redis fade-in-up stagger-4"
+                           title="Redis" target="_blank" rel="noopener">
+                            <i class="fas fa-bolt"></i>
+                        </a>
+
+                        <a href="https://www.apachefriends.org"
+                           class="social-link apache fade-in-up stagger-5"
+                           title="Apache / XAMPP" target="_blank" rel="noopener">
+                            <i class="fas fa-feather-alt"></i>
+                        </a>
+
+                        <a href="https://www.postman.com"
+                           class="social-link postman fade-in-up stagger-6"
+                           title="Postman" target="_blank" rel="noopener">
+                            <i class="fas fa-paper-plane"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- ── Groupe 4 : Hébergement & Infra ──────── -->
+                <div class="social-section">
+                    <h3><i class="fas fa-cloud" style="color:var(--color-primary)"></i> Hébergement &amp; Infra</h3>
+                    <div class="social-links">
+
+                        <a href="https://contabo.com"
+                           class="logo-link fade-in-up stagger-1"
+                           title="Contabo VPS" target="_blank" rel="noopener">
+                            <img src="assets/images/brands/contabo.png" alt="Contabo">
+                        </a>
+
+                        <a href="https://ovh.com"
+                           class="logo-link fade-in-up stagger-2"
+                           title="OVH Cloud" target="_blank" rel="noopener">
+                            <img src="assets/images/brands/ovh.png" alt="OVH">
+                        </a>
+
+                        <a href="https://www.o2switch.fr"
+                           class="logo-link fade-in-up stagger-3"
+                           title="o2switch" target="_blank" rel="noopener">
+                            <img src="assets/images/brands/o2switch.png" alt="o2switch">
+                        </a>
+
+                        <a href="https://matomo.services-ztf.com"
+                           class="logo-link fade-in-up stagger-4"
+                           title="Matomo Analytics" target="_blank" rel="noopener">
+                            <img src="assets/images/brands/matomo.png" alt="Matomo">
+                        </a>
+
+                        <a href="https://letsencrypt.org"
+                           class="social-link letsencrypt fade-in-up stagger-5"
+                           title="Let's Encrypt SSL" target="_blank" rel="noopener">
+                            <i class="fas fa-lock"></i>
+                        </a>
+
+                        <a href="https://www.cloudflare.com"
+                           class="social-link cloudflare fade-in-up stagger-6"
+                           title="Cloudflare" target="_blank" rel="noopener">
+                            <i class="fas fa-shield-alt"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- ── Groupe 5 : Réseaux & Contact ──────── -->
+                <div class="social-section">
+                    <h3><i class="fas fa-share-alt" style="color:var(--color-primary)"></i> Réseaux &amp; Contact</h3>
+                    <div class="social-links">
+
+                        <a href="https://linkedin.com/in/"
+                           class="social-link linkedin fade-in-up stagger-1"
+                           title="LinkedIn" target="_blank" rel="noopener">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://wa.me/237673485193"
+                           class="social-link whatsapp fade-in-up stagger-2"
+                           title="WhatsApp" target="_blank" rel="noopener">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+
+                        <a href="https://t.me/"
+                           class="social-link telegram fade-in-up stagger-3"
+                           title="Telegram" target="_blank" rel="noopener">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+
+                        <a href="https://m.me/"
+                           class="social-link messenger fade-in-up stagger-4"
+                           title="Messenger" target="_blank" rel="noopener">
+                            <i class="fab fa-facebook-messenger"></i>
+                        </a>
+
+                        <a href="https://facebook.com/"
+                           class="social-link facebook fade-in-up stagger-5"
+                           title="Facebook" target="_blank" rel="noopener">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="mailto:paulbasthylle@gmail.com"
+                           class="social-link gmail fade-in-up stagger-6"
+                           title="Gmail">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+
+                        <a href="https://youtube.com/"
+                           class="social-link youtube fade-in-up stagger-7"
+                           title="YouTube" target="_blank" rel="noopener">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+
+                        <a href="https://twitter.com/"
+                           class="social-link twitter fade-in-up stagger-8"
+                           title="Twitter / X" target="_blank" rel="noopener">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+
+                    </div>
+                </div>
+
             </div>
-        </div>
+        </section>
 
-        <div class="hero-stats">
-            <div class="stat">
-                <i class="fas fa-trophy"></i>
-                <span data-translate="stats.academic">Parcours académique solide</span>
-            </div>
-            <div class="stat">
-                <i class="fas fa-lightbulb"></i>
-                <span data-translate="stats.innovation">Innovation technique</span>
-            </div>
-            <div class="stat">
-                <i class="fas fa-medal"></i>
-                <span data-translate="stats.performance">Performance sportive</span>
-            </div>
-        </div>
+        <!-- ══════════════════════════════════════════════════
+             BLOCS DYNAMIQUES (home.js → #home-dynamic)
+        ══════════════════════════════════════════════════════ -->
+        <div id="home-dynamic"></div>
 
-        <!-- Liens rapides vers les sections ORIGINAUX -->
-        <div class="quick-links">
-            <a href="electronique.html" class="quick-link">
-                <div class="icon-container">
-                    <i class="fas fa-microchip"></i>
-                </div>
-                <span data-translate="quicklinks.electronics">Mes projets électronique</span>
-            </a>
-
-            <a href="competences.html" class="quick-link">
-                <div class="icon-container">
-                    <i class="fas fa-tools"></i>
-                </div>
-                <span data-translate="quicklinks.skills">Mes compétences</span>
-            </a>
-
-            <a href="projets.html" class="quick-link">
-                <div class="icon-container">
-                    <i class="fas fa-project-diagram"></i>
-                </div>
-                <span data-translate="quicklinks.projects">Portfolio projets</span>
-            </a>
-
-            <a href="contact.html" class="quick-link">
-                <div class="icon-container">
-                    <i class="fas fa-envelope"></i>
-                </div>
-                <span data-translate="quicklinks.contact">Me contacter directement à partir du site</span>
-            </a>
-        </div>
     </main>
 
-    <footer>
-        <div class="footer-content">
-            <p data-translate="footer.copyright">&copy; 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.</p>
-            <p data-translate="footer.developed">Développé avec passion ❤️</p>
-        </div>
-    </footer>
+    <!-- FOOTER -->
+    <div id="footer-container"></div>
 
-    <script src="static/translator.js"></script>
-    <script>
-        // Traductions spécifiques à la page d'accueil
-        const homeTranslations = {
-            fr: {
-                "title": "Paul-Basthylle Massé - Portfolio",
-                "logo": "PBM Portfolio",
-                "nav.home": "Accueil", "nav.electronics": "Électronique", "nav.license": "Permis", "nav.education": "Cursus",
-                "nav.skills": "Compétences", "nav.sports": "Sport", "nav.languages": "Langues", "nav.analytics": "Analytics",
-                "nav.projects": "Projets", "nav.contact": "Contact", "nav.hobbies": "Loisirs", "nav.about": "À Propos",
+    <!-- JS — ordre obligatoire -->
+    <script src="js/core/translator.js"></script>
 
-                "header.name": "Paul-Basthylle MASSE MASSE",
-                "header.title": "Développeur & Créateur Tech",
-                "header.tags.entrepreneur": "🚀 Entrepreneur",
-                "header.tags.developer": "💻 Développeur Web",
-                "header.tags.iot": "🤖 IoT & Arduino",
-                "header.tags.designer": "🎨 Designer Canva et Gimp",
-                "header.tags.os": "🐧 Linux & Windows",
-                "header.tags.consultant": "🎯 Consultant Tech",
+    <!-- Données -->
+    <script src="js/data/translations/fr.js"></script>
+    <script src="js/data/translations/en.js"></script>
+    <script src="js/data/translations/ru.js"></script>
+    <script src="js/data/translations/de.js"></script>
 
-                "hero.title": "Paul-Basthylle MASSE MASSE",
-                "hero.profession": "Spécialiste en Électronique & Ingénierie",
-                "hero.description": "Passionné par l'innovation technologique et l'électronique de pointe",
+    <script src="js/data/domains.js"></script>
+    <script src="js/data/projects.js"></script>
+    <script src="js/data/skills.js"></script>
 
-                "blocks.development.title": "Développement & Sécurité",
-                "blocks.development.heading": "Création Web et Protection avec Technologies Modernes",
-                "blocks.development.text": "Bastille conçoit des applications web complètes en utilisant HTML5, CSS3 et JavaScript moderne. De la création de sites vitrine aux applications interactives, il maîtrise également pfSense pour sécuriser les infrastructures. Une approche globale alliant créativité web et robustesse sécuritaire.",
-                "blocks.development.html": "HTML5",
-                "blocks.development.css": "CSS3",
-                "blocks.development.js": "JavaScript",
-                "blocks.development.pfsense": "pfSense",
-                "blocks.development.link": "Voir mes réalisations",
-                
-                "blocks.cacao.title": "Suivi & Coopérative Cacao",
-                "blocks.cacao.heading": "Optimiser la Production & la Gestion",
-                "blocks.cacao.text": "Avec cette application dédiée aux coopératives de cacao, la gestion devient simple et efficace. Elle permet le suivi de la production, la gestion des stocks, et la visualisation de l’évolution en temps réel. Les cultivateurs peuvent enregistrer leurs récoltes, suivre la qualité des fèves et surtout effectuer directement des calculs automatiques sur leur ordinateur ou simplement avec leur téléphone (smartphone) en entrant le prix du cacao. Cela facilite le travail quotidien, optimise l’organisation de la coopérative et garantit une meilleure transparence pour tous les membres.",
-                "blocks.cacao.link": "Découvrir le projet",
+    <!-- Core -->
+    <script src="js/core/navbar.js"></script>
+    <script src="js/core/main.js"></script>
 
-                "blocks.analytics.title": "Analyse & Suivi",
-                "blocks.analytics.heading": "Optimiser la Compréhension des Données",
-                "blocks.analytics.text": "Avec Matomo Analytics, Paulo offre une analyse précise et respectueuse de la vie privée. Grâce à ses compétences, il transforme les statistiques brutes en décisions stratégiques claires. Compréhension, analyse et visualisation des données deviennent de véritables leviers de performance.",
-                "blocks.analytics.link": "Découvrir mes projets",
+    <!-- Composants -->
+    <script src="js/components/footer.js"></script>
+    <script src="js/components/animations.js"></script>
+    <script src="js/components/modal.js"></script>
 
-                "blocks.security.title": "Sécurité & Réseau",
-                "blocks.security.heading": "Fiabilité et Protection avec pfSense",
-                "blocks.security.text": "Paulo met en œuvre pfSense pour renforcer la sécurité des infrastructures réseau. Surveillance, pare-feu et VPN : il conçoit des solutions robustes, adaptées aux besoins des organisations, alliant performance et tranquillité d’esprit.",
-                "blocks.security.link": "Explorer mes solutions",
+    <!-- Page -->
+    <script src="js/pages/home.js"></script>
 
-                "blocks.sport.title": "Sport & Vision Business",
-                "blocks.sport.heading": "Du Terrain au Bureau",
-                "blocks.sport.text": "Bien que Paulo soit un passionné du football depuis 2016, il a su transformer cette passion en vision entrepreneuriale. L'esprit d'équipe, la stratégie et la persévérance acquis sur le terrain nourrissent aujourd'hui ses projets tech et ses collaborations professionnelles.",
-                "blocks.sport.link": "Découvrir mon parcours",
-
-                "blocks.tech.title": "Innovation & Développement",
-                "blocks.tech.heading": "Créateur de Solutions Digitales",
-                "blocks.tech.text": "Avec sa Licence en Informatique et sa spécialisation en Ingénierie Électronique, Paul-Basthylle conçoit des applications web modernes, gère des systèmes multi-OS et développe des solutions IoT innovantes qui répondent aux défis de demain.",
-                "blocks.tech.link": "Voir mes créations",
-
-                "blocks.football.title": "Application Football",
-                "blocks.football.heading": "FootMaster - L'App du Footballeur",
-                "blocks.football.text": "Découvrez FootMaster, l'application mobile révolutionnaire qui transforme votre passion pour le football en expérience interactive complète. Gérez vos équipes, suivez vos statistiques, organisez vos matchs et connectez-vous avec une communauté de passionnés. Une interface intuitive pensée pour les amateurs comme les professionnels du ballon rond.",
-                "blocks.football.link": "Visitez l'app",
-
-                "gallery.title": "Captures d'Écran de l'Application",
-                "gallery.subtitle": "Explorez l'interface intuitive et les fonctionnalités avancées de FootMaster à travers ces aperçus exclusifs",
-                "gallery.screens.1": "Écran d'accueil",
-                "gallery.screens.2": "Écran d'accueil",
-                "gallery.screens.3": "Gestion des matchs",
-                "gallery.screens.4": "Statistiques live",
-
-                "blocks.creativity.title": "Design & Créativité",
-                "blocks.creativity.heading": "L'Art de l'Innovation Visuelle",
-                "blocks.creativity.text": "Expert Canva et passionné de design, Paulo transforme chaque idée en expérience visuelle captivante. Son approche créative, nourrie par sa formation technique, donne naissance à des designs qui marquent et inspirent.",
-                "blocks.creativity.link": "Voir mes designs",
-
-                "blocks.entrepreneur.title": "Esprit Entrepreneurial",
-                "blocks.entrepreneur.heading": "Transformer les Idées en Réalité",
-                "blocks.entrepreneur.text": "Né avec un esprit curieux et déterminé, Paul-Basthylle combine sa passion pour la technologie avec une vision entrepreneuriale. Chaque projet est une opportunité de créer quelque chose d'unique et d'impactant pour la communauté tech.",
-                "blocks.entrepreneur.link": "Collaborons ensemble",
-
-                "blocks.electronics.title": "Maître de l'Électronique & IoT",
-                "blocks.electronics.heading": "Quand les Circuits Prennent Vie",
-                "blocks.electronics.text": "De la conception de systèmes domotiques intelligents aux projets Arduino innovants, Paul-Basthylle donne vie aux idées les plus audacieuses. Son expertise en électronique avancée lui permet de créer des solutions IoT qui simplifient et enrichissent notre quotidien.",
-                "blocks.electronics.link": "Découvrir mes innovations",
-
-                "social.title": "Retrouvez-moi sur",
-
-                "contact.email": "paolocisse6@gmail.com",
-                "contact.phone": "+237 673 485 193",
-                "contact.whatsapp": "Message WhatsApp rapide",
-                "contact.form": "Formulaire de contact",
-
-                "activities.title": "Mes Activités",
-                "activities.web": "Développement Web",
-                "activities.web_desc": "Création d'applications web modernes avec React, Node.js et bases de données",
-                "activities.design": "Design Graphique",
-                "activities.design_desc": "Création de visuels, logos et supports marketing avec Canva et outils design",
-                "activities.admin": "Administration Système",
-                "activities.admin_desc": "Expertise Linux et Windows, gestion serveurs et environnements multi-OS",
-                "activities.iot": "Systèmes Embarqués",
-                "activities.iot_desc": "Conception de projets IoT avec Arduino, capteurs et automatisation",
-                "activities.consulting": "Conseil & Formation",
-                "activities.consulting_desc": "Accompagnement d'entreprises dans leur transformation digitale",
-                "activities.innovation": "Innovation Tech",
-                "activities.innovation_desc": "Recherche et développement de solutions technologiques innovantes",
-                "activities.analytics": "Analyse de Données",
-                "activities.analytics_desc": "Implémentation de solutions d'analytics et de tracking (Matomo)",
-                "activities.community": "Communauté Tech",
-                "activities.community_desc": "Partage de connaissances sur forums Arduino, GitHub et plateformes tech",
-                "activities.multi_os": "Solutions Multi-OS",
-                "activities.multi_os_desc": "Développement cross-platform et optimisation pour Windows/Linux",
-
-                "timeline.title": "Mon Parcours",
-                "timeline.birth.date": "20 Mai 2003",
-                "timeline.birth.title": "Naissance",
-                "timeline.birth.text": "Né à BOBOG 1 à 07h30, Centre, Cameroun",
-                "timeline.birth.tag": "Début de l'aventure",
-
-                "timeline.kindergarten.date": "2006 - 2009",
-                "timeline.kindergarten.title": "Éducation Maternelle",
-                "timeline.kindergarten.text": "Premières années d'apprentissage et de découverte",
-                "timeline.kindergarten.tag": "Formation",
-
-                "timeline.primary.date": "2009 - 2014",
-                "timeline.primary.title": "École Couronne d'Or",
-                "timeline.primary.text": "5 années d'école primaire, obtention du CEP en 2014",
-                "timeline.primary.tag": "Primaire",
-
-                "timeline.middle1.date": "2014 - 2015",
-                "timeline.middle1.title": "Collège - École La Référence",
-                "timeline.middle1.text": "Entrée directe en 4ème, obtention du BEPC en 2017",
-                "timeline.middle1.tag": "Collège",
-
-                "timeline.middle2.date": "2015 - 2017",
-                "timeline.middle2.title": "CES de Bobog 1",
-                "timeline.middle2.text": "Entrée directe en 4ème, obtention du BEPC en 2017",
-                "timeline.middle2.tag": "Collège",
-
-                "timeline.football.date": "2016",
-                "timeline.football.title": "Passion Football",
-                "timeline.football.text": "Début dans le football en classe de 3ème, formation en académie",
-                "timeline.football.tag": "Sport",
-
-                "timeline.highschool.date": "2017 - 2022",
-                "timeline.highschool.title": "Lycée de Bot-Makak",
-                "timeline.highschool.text": "Participation aux jeux inter-lycées (Seconde C, 1ère et Terminale). Obtention du Baccalauréat en 2022",
-                "timeline.highschool.tag": "Lycée",
-
-                "timeline.university.date": "2022 - Présent",
-                "timeline.university.title": "Université de Yaoundé 1",
-                "timeline.university.text": "Licence en Informatique obtenue. Orientation vers l'Ingénierie Électronique",
-                "timeline.university.tag": "Supérieur",
-
-                "timeline.future.date": "2025 et plus",
-                "timeline.future.title": "Ingénieur en Électronique",
-                "timeline.future.text": "Spécialisation en électronique avancée, innovation technologique et design",
-                "timeline.future.tag": "Futur",
-
-                "stats.years": "3+",
-                "stats.years_label": "Années Université",
-                "stats.football": "7+",
-                "stats.football_label": "Années Football",
-                "stats.passion": "∞",
-                "stats.passion_label": "Passion Tech",
-
-                "stats.academic": "Parcours académique solide",
-                "stats.innovation": "Innovation technique",
-                "stats.performance": "Performance sportive",
-
-                "quicklinks.electronics": "Mes projets électronique",
-                "quicklinks.skills": "Mes compétences",
-                "quicklinks.projects": "Portfolio projets",
-                "quicklinks.contact": "Me contacter directement à partir du site",
-
-                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Tous droits réservés.",
-                "footer.developed": "Développé avec passion ❤️",
-                "blocks.bassa.title": "Traduction Bassa - IA Locale",
-"blocks.bassa.heading": "Apprenez le Bassa avec Marielle, votre Assistante IA",
-"blocks.bassa.text": "Découvrez Bassa Learning et Marielle AI, votre assistante virtuelle intelligente pour l'apprentissage du Bassa. L'application intègre un dictionnaire intelligent Bassa-Français avec plus de 50 tables, un système de conjugaison complet, et des modules thématiques (vocabulaire, famille, salutations). Marielle analyse vos messages, détecte vos intentions et construit des réponses personnalisées. Grâce à l'apprentissage automatique, elle s'améliore continuellement. Accessible sur ordinateur ou smartphone, cette plateforme préserve la culture Bassa 🇨🇲 tout en facilitant son apprentissage de manière moderne et interactive.",
-"blocks.bassa.link": "Découvrir Marielle AI",
-            },
-
-            en: {
-                "title": "Paul-Basthylle Massé - Portfolio",
-                "logo": "PBM Portfolio",
-                "nav.home": "Home", "nav.electronics": "Electronics", "nav.license": "License", "nav.education": "Education",
-                "nav.skills": "Skills", "nav.sports": "Sports", "nav.languages": "Languages", "nav.analytics": "Analytics",
-                "nav.projects": "Projects", "nav.contact": "Contact", "nav.hobbies": "Hobbies", "nav.about": "About",
-
-                "header.name": "Paul-Basthylle MASSE MASSE",
-                "header.title": "Developer & Tech Creator",
-                "header.tags.entrepreneur": "🚀 Entrepreneur",
-                "header.tags.developer": "💻 Web Developer",
-                "header.tags.iot": "🤖 IoT & Arduino",
-                "header.tags.designer": "🎨 Canva & Gimp Designer",
-                "header.tags.os": "🐧 Linux & Windows",
-                "header.tags.consultant": "🎯 Tech Consultant",
-
-                "hero.title": "Paul-Basthylle MASSE MASSE",
-                "hero.profession": "Electronics & Engineering Specialist",
-                "hero.description": "Passionate about technological innovation and cutting-edge electronics",
-
-                "blocks.development.title": "Development & Security",
-                "blocks.development.heading": "Web Creation and Protection with Modern Technologies",
-                "blocks.development.text": "Bastille designs complete web applications using HTML5, CSS3, and modern JavaScript. From creating showcase sites to interactive applications, he also masters pfSense to secure infrastructures. A global approach combining web creativity and robust security.",
-                "blocks.development.html": "HTML5",
-                "blocks.development.css": "CSS3",
-                "blocks.development.js": "JavaScript",
-                "blocks.development.pfsense": "pfSense",
-                "blocks.development.link": "See my achievements",
-
-                "blocks.cacao.title": "Cocoa Tracking & Cooperative",
-                "blocks.cacao.heading": "Optimize Production & Management",
-                "blocks.cacao.text": "With this application dedicated to cocoa cooperatives, management becomes simple and effective. It allows production tracking, stock management, and real-time evolution visualization. Farmers can record their harvests, track bean quality, and especially perform direct automatic calculations on their computer or simply with their smartphone by entering the price of cocoa. This facilitates daily work, optimizes cooperative organization, and ensures better transparency for all members.",
-                "blocks.cacao.link": "Discover the project",
-
-                "blocks.analytics.title": "Analysis & Tracking",
-                "blocks.analytics.heading": "Optimize Data Understanding",
-                "blocks.analytics.text": "With Matomo Analytics, Paulo offers precise and privacy-respecting analysis. Thanks to his skills, he transforms raw statistics into clear strategic decisions. Understanding, analysis, and data visualization become true performance levers.",
-                "blocks.analytics.link": "Discover my projects",
-
-                "blocks.security.title": "Security & Network",
-                "blocks.security.heading": "Reliability and Protection with pfSense",
-                "blocks.security.text": "Paulo implements pfSense to strengthen the security of network infrastructures. Monitoring, firewall, and VPN: he designs robust solutions, tailored to the needs of organizations, combining performance and peace of mind.",
-                "blocks.security.link": "Explore my solutions",
-
-                "blocks.sport.title": "Sports & Business Vision",
-                "blocks.sport.heading": "From the Field to the Office",
-                "blocks.sport.text": "Although Paulo has been passionate about football since 2016, he has managed to transform this passion into an entrepreneurial vision. The team spirit, strategy, and perseverance acquired on the field now fuel his tech projects and professional collaborations.",
-                "blocks.sport.link": "Discover my journey",
-
-                "blocks.tech.title": "Innovation & Development",
-                "blocks.tech.heading": "Creator of Digital Solutions",
-                "blocks.tech.text": "With his degree in Computer Science and specialization in Electronic Engineering, Paul-Basthylle designs modern web applications, manages multi-OS systems, and develops innovative IoT solutions that meet tomorrow's challenges.",
-                "blocks.tech.link": "See my creations",
-
-                "blocks.football.title": "Football Application",
-                "blocks.football.heading": "FootMaster - The Footballer's App",
-                "blocks.football.text": "Discover FootMaster, the revolutionary mobile application that transforms your passion for football into a complete interactive experience. Manage your teams, track your statistics, organize your matches, and connect with a community of enthusiasts. An intuitive interface designed for both amateurs and professionals of the beautiful game.",
-                "blocks.football.link": "Visit the app",
-
-                "gallery.title": "Application Screenshots",
-                "gallery.subtitle": "Explore the intuitive interface and advanced features of FootMaster through these exclusive previews",
-                "gallery.screens.1": "Home Screen",
-                "gallery.screens.2": "Home Screen",
-                "gallery.screens.3": "Match Management",
-                "gallery.screens.4": "Live Statistics",
-
-                "blocks.creativity.title": "Design & Creativity",
-                "blocks.creativity.heading": "The Art of Visual Innovation",
-                "blocks.creativity.text": "Canva expert and passionate about design, Paulo transforms every idea into a captivating visual experience. His creative approach, nourished by his technical training, gives birth to designs that make an impact and inspire.",
-                "blocks.creativity.link": "See my designs",
-
-                "blocks.entrepreneur.title": "Entrepreneurial Spirit",
-                "blocks.entrepreneur.heading": "Turning Ideas into Reality",
-                "blocks.entrepreneur.text": "Born with a curious and determined spirit, Paul-Basthylle combines his passion for technology with an entrepreneurial vision. Each project is an opportunity to create something unique and impactful for the tech community.",
-                "blocks.entrepreneur.link": "Let's collaborate",
-
-                "blocks.electronics.title": "Master of Electronics & IoT",
-                "blocks.electronics.heading": "When Circuits Come to Life",
-                "blocks.electronics.text": "From designing smart home automation systems to innovative Arduino projects, Paul-Basthylle brings the boldest ideas to life. His expertise in advanced electronics allows him to create IoT solutions that simplify and enrich our daily lives.",
-                "blocks.electronics.link": "Discover my innovations",
-
-                "social.title": "Find me on",
-
-                "contact.email": "paolocisse6@gmail.com",
-                "contact.phone": "+237 673 485 193",
-                "contact.whatsapp": "Quick WhatsApp Message",
-                "contact.form": "Contact Form",
-
-                "activities.title": "My Activities",
-                "activities.web": "Web Development",
-                "activities.web_desc": "Creating modern web applications with React, Node.js, and databases",
-                "activities.design": "Graphic Design",
-                "activities.design_desc": "Creating visuals, logos, and marketing materials with Canva and design tools",
-                "activities.admin": "System Administration",
-                "activities.admin_desc": "Linux and Windows expertise, server management, and multi-OS environments",
-                "activities.iot": "Embedded Systems",
-                "activities.iot_desc": "Designing IoT projects with Arduino, sensors, and automation",
-                "activities.consulting": "Consulting & Training",
-                "activities.consulting_desc": "Supporting companies in their digital transformation",
-                "activities.innovation": "Tech Innovation",
-                "activities.innovation_desc": "Research and development of innovative technological solutions",
-                "activities.analytics": "Data Analysis",
-                "activities.analytics_desc": "Implementation of analytics and tracking solutions (Matomo)",
-                "activities.community": "Tech Community",
-                "activities.community_desc": "Sharing knowledge on Arduino forums, GitHub, and tech platforms",
-                "activities.multi_os": "Multi-OS Solutions",
-                "activities.multi_os_desc": "Cross-platform development and optimization for Windows/Linux",
-
-                "timeline.title": "My Journey",
-                "timeline.birth.date": "May 20, 2003",
-                "timeline.birth.title": "Birth",
-                "timeline.birth.text": "Born in BOBOG 1 at 07:30 AM, Center, Cameroon",
-                "timeline.birth.tag": "Beginning of the adventure",
-
-                "timeline.kindergarten.date": "2006 - 2009",
-                "timeline.kindergarten.title": "Kindergarten Education",
-                "timeline.kindergarten.text": "First years of learning and discovery",
-                "timeline.kindergarten.tag": "Education",
-
-                "timeline.primary.date": "2009 - 2014",
-                "timeline.primary.title": "École Couronne d'Or",
-                "timeline.primary.text": "5 years of primary school, obtained CEP in 2014",
-                "timeline.primary.tag": "Primary",
-
-                "timeline.middle1.date": "2014 - 2015",
-                "timeline.middle1.title": "Middle School - École La Référence",
-                "timeline.middle1.text": "Direct entry into 8th grade, obtained BEPC in 2017",
-                "timeline.middle1.tag": "Middle School",
-
-                "timeline.middle2.date": "2015 - 2017",
-                "timeline.middle2.title": "CES de Bobog 1",
-                "timeline.middle2.text": "Direct entry into 8th grade, obtained BEPC in 2017",
-                "timeline.middle2.tag": "Middle School",
-
-                "timeline.football.date": "2016",
-                "timeline.football.title": "Football Passion",
-                "timeline.football.text": "Began football in 9th grade, academy training",
-                "timeline.football.tag": "Sports",
-
-                "timeline.highschool.date": "2017 - 2022",
-                "timeline.highschool.title": "Lycée de Bot-Makak",
-                "timeline.highschool.text": "Participation in inter-high school games (Seconde C, Première, and Terminale). Obtained Baccalauréat in 2022",
-                "timeline.highschool.tag": "High School",
-
-                "timeline.university.date": "2022 - Present",
-                "timeline.university.title": "University of Yaoundé 1",
-                "timeline.university.text": "Obtained Bachelor's degree in Computer Science. Orientation towards Electronic Engineering",
-                "timeline.university.tag": "Higher Education",
-
-                "timeline.future.date": "2025 and beyond",
-                "timeline.future.title": "Electronic Engineer",
-                "timeline.future.text": "Specialization in advanced electronics, technological innovation, and design",
-                "timeline.future.tag": "Future",
-
-                "stats.years": "3+",
-                "stats.years_label": "University Years",
-                "stats.football": "7+",
-                "stats.football_label": "Football Years",
-                "stats.passion": "∞",
-                "stats.passion_label": "Tech Passion",
-
-                "stats.academic": "Solid academic background",
-                "stats.innovation": "Technical innovation",
-                "stats.performance": "Sports performance",
-
-                "quicklinks.electronics": "My electronics projects",
-                "quicklinks.skills": "My skills",
-                "quicklinks.projects": "Project portfolio",
-                "quicklinks.contact": "Contact me directly from the site",
-
-                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. All rights reserved.",
-                "footer.developed": "Developed with passion ❤️",
-                "blocks.bassa.title": "Bassa-French Translation AI",
-"blocks.bassa.heading": "Learn Bassa with Marielle, your AI Assistant",
-"blocks.bassa.text": "Discover Bassa Learning and Marielle AI, your intelligent virtual assistant for learning Bassa. The application integrates a smart Bassa-French dictionary with over 50 tables, a complete conjugation system, and thematic modules (vocabulary, family, greetings). Marielle analyzes your messages, detects your intentions and builds personalized responses. Thanks to machine learning, she continuously improves. Accessible on computer or smartphone, this platform preserves Bassa culture 🇨🇲 while facilitating its learning in a modern and interactive way.",
-"blocks.bassa.link": "Discover Marielle AI",
-            },
-
-            ru: {
-                "title": "Портфолио Поля-Бастиля Массе",
-                "logo": "Портфолио PBM",
-                "nav.home": "Главная", "nav.electronics": "Электроника", "nav.license": "Лицензия", "nav.education": "Образование",
-                "nav.skills": "Навыки", "nav.sports": "Спорт", "nav.languages": "Языки", "nav.analytics": "Аналитика",
-                "nav.projects": "Проекты", "nav.contact": "Контакты", "nav.hobbies": "Хобби", "nav.about": "Обо мне",
-
-                "header.name": "Поль-Бастиль МАССЕ МАССЕ",
-                "header.title": "Разработчик и технический создатель",
-                "header.tags.entrepreneur": "🚀 Предприниматель",
-                "header.tags.developer": "💻 Веб-разработчик",
-                "header.tags.iot": "🤖 IoT и Arduino",
-                "header.tags.designer": "🎨 Дизайнер Canva и Gimp",
-                "header.tags.os": "🐧 Linux и Windows",
-                "header.tags.consultant": "🎯 Технический консультант",
-
-                "hero.title": "Поль-Бастиль МАССЕ МАССЕ",
-                "hero.profession": "Специалист по электроники и инженерии",
-                "hero.description": "Увлечен технологическими инновациями и передовыми электронными решениями",
-
-                "blocks.development.title": "Разработка и безопасность",
-                "blocks.development.heading": "Создание веб-сайтов и защита с помощью современных технологий",
-                "blocks.development.text": "Бастиль разрабатывает полноценные веб-приложения с использованием HTML5, CSS3 и современного JavaScript. От создания витринных сайтов до интерактивных приложений, он также владеет pfSense для защиты инфраструктуры. Подход, сочетающий веб-креативность и надежную безопасность.",
-                "blocks.development.html": "HTML5",
-                "blocks.development.css": "CSS3",
-                "blocks.development.js": "JavaScript",
-                "blocks.development.pfsense": "pfSense",
-                "blocks.development.link": "Посмотреть мои достижения",
-
-                "blocks.cacao.title": "Отслеживание и кооператив какао",
-                "blocks.cacao.heading": "Оптимизация производства и управления",
-                "blocks.cacao.text": "С этим приложением для кооперативов какао управление становится простым и эффективным. Оно позволяет отслеживать производство, управлять запасами и визуализировать развитие в реальном времени. Фермеры могут регистрировать свои урожаи, отслеживать качество бобов и, что самое главное, выполнять прямые автоматические расчеты на своем компьютере или просто с помощью телефона (смартфона), вводя цену на какао. Это облегчает повседневную работу, оптимизирует организацию кооператива и обеспечивает лучшую прозрачность для всех членов.",
-
-                "blocks.cacao.link": "Узнать о проекте",
-
-                "blocks.analytics.title": "Анализ и отслеживание",
-                "blocks.analytics.heading": "Оптимизация понимания данных",
-                "blocks.analytics.text": "С Matomo Analytics Пауло предлагает точный и уважительный к конфиденциальности анализ. Благодаря своим навыкам он преобразует сырые статистические данные в четкие стратегические решения. Понимание, анализ и визуализация данных становятся настоящими рычагами производительности.",
-                "blocks.analytics.link": "Узнать о моих проектах",
-
-                "blocks.security.title": "Безопасность и сеть",
-                "blocks.security.heading": "Надежность и защита с pfSense",
-                "blocks.security.text": "Пауло внедряет pfSense для укрепления безопасности сетевой инфраструктуры. Мониторинг, межсетевой экран и VPN: он разрабатывает надежные решения, адаптированные к потребностям организаций, сочетающие производительность и спокойствие.",
-                "blocks.security.link": "Исследовать мои решения",
-
-                "blocks.sport.title": "Спорт и бизнес-видение",
-                "blocks.sport.heading": "С поля в офис",
-                "blocks.sport.text": "Хотя Пауло увлечен футболом с 2016 года, ему удалось превратить эту страсть в предпринимательское видение. Командный дух, стратегия и настойчивость, приобретенные на поле, сегодня питают его технические проекты и профессиональное сотрудничество.",
-                "blocks.sport.link": "Узнать о моем пути",
-
-                "blocks.tech.title": "Инновации и разработка",
-                "blocks.tech.heading": "Создатель цифровых решений",
-                "blocks.tech.text": "Имея степень бакалавра в области информатики и специализацию в области электронной инженерии, Поль-Бастиль разрабатывает современные веб-приложения, управляет мульти-ОС системами и создает инновационные IoT-решения, которые отвечают вызовам завтрашнего дня.",
-                "blocks.tech.link": "Посмотреть мои работы",
-
-                "blocks.football.title": "Футбольное приложение",
-                "blocks.football.heading": "FootMaster - Приложение футболиста",
-                "blocks.football.text": "Откройте для себя FootMaster, революционное мобильное приложение, которое превращает вашу страсть к футболу в полноценный интерактивный опыт. Управляйте своими командами, отслеживайте статистику, организуйте матчи и общайтесь с сообществом единомышленников. Интуитивно понятный интерфейс, разработанный как для любителей, так и для профессионалов футбола.",
-                "blocks.football.link": "Посетить приложение",
-
-                "gallery.title": "Скриншоты приложения",
-                "gallery.subtitle": "Исследуйте интуитивно понятный интерфейс и расширенные функции FootMaster через эти эксклюзивные превью",
-                "gallery.screens.1": "Главный экран",
-                "gallery.screens.2": "Главный экран",
-                "gallery.screens.3": "Управление матчами",
-                "gallery.screens.4": "Статистика в реальном времени",
-
-                "blocks.creativity.title": "Дизайн и креативность",
-                "blocks.creativity.heading": "Искусство визуальных инноваций",
-                "blocks.creativity.text": "Эксперт Canva и увлеченный дизайном, Пауло превращает каждую идею в захватывающий визуальный опыт. Его творческий подход, подкрепленный техническим образованием, рождает дизайны, которые впечатляют и вдохновляют.",
-                "blocks.creativity.link": "Посмотреть мои дизайны",
-
-                "blocks.entrepreneur.title": "Предпринимательский дух",
-                "blocks.entrepreneur.heading": "Превращение идей в реальность",
-                "blocks.entrepreneur.text": "Родившись с любопытным и решительным характером, Поль-Бастиль сочетает свою страсть к технологиям с предпринимательским видением. Каждый проект - это возможность создать что-то уникальное и значимое для технического сообщества.",
-                "blocks.entrepreneur.link": "Давайте сотрудничать",
-
-                "blocks.electronics.title": "Мастер электроники и IoT",
-                "blocks.electronics.heading": "Когда схемы оживают",
-                "blocks.electronics.text": "От разработки интеллектуальных систем домашней автоматизации до инновационных проектов Arduino Поль-Бастиль воплощает в жизнь самые смелые идеи. Его экспертиза в области передовых электронных технологий позволяет создавать IoT-решения, которые упрощают и обогащают нашу повседневную жизнь.",
-                "blocks.electronics.link": "Узнать о моих инновациях",
-
-                "social.title": "Найдите меня в",
-
-                "contact.email": "paolocisse6@gmail.com",
-                "contact.phone": "+237 673 485 193",
-                "contact.whatsapp": "Быстрое сообщение в WhatsApp",
-                "contact.form": "Форма обратной связи",
-
-                "activities.title": "Мои занятия",
-                "activities.web": "Веб-разработка",
-                "activities.web_desc": "Создание современных веб-приложений с использованием React, Node.js и баз данных",
-                "activities.design": "Графический дизайн",
-                "activities.design_desc": "Создание визуальных материалов, логотипов и маркетинговых материалов с помощью Canva и инструментов дизайна",
-                "activities.admin": "Администрирование систем",
-                "activities.admin_desc": "Экспертиза в Linux и Windows, управление серверами и мульти-ОС средами",
-                "activities.iot": "Встраиваемые системы",
-                "activities.iot_desc": "Разработка IoT-проектов с использованием Arduino, датчиков и автоматизации",
-                "activities.consulting": "Консалтинг и обучение",
-                "activities.consulting_desc": "Сопровождение компаний в их цифровой трансформации",
-                "activities.innovation": "Технические инновации",
-                "activities.innovation_desc": "Исследования и разработка инновационных технологических решений",
-                "activities.analytics": "Анализ данных",
-                "activities.analytics_desc": "Внедрение решений для аналитики и отслеживания (Matomo)",
-                "activities.community": "Техническое сообщество",
-                "activities.community_desc": "Обмен знаниями на форумах Arduino, GitHub и технических платформах",
-                "activities.multi_os": "Мульти-ОС решения",
-                "activities.multi_os_desc": "Кросс-платформенная разработка и оптимизация для Windows/Linux",
-
-                "timeline.title": "Мой путь",
-                "timeline.birth.date": "20 мая 2003",
-                "timeline.birth.title": "Рождение",
-                "timeline.birth.text": "Родился в БОБОГ 1 в 07:30, Центр, Камерун",
-                "timeline.birth.tag": "Начало приключения",
-
-                "timeline.kindergarten.date": "2006 - 2009",
-                "timeline.kindergarten.title": "Дошкольное образование",
-                "timeline.kindergarten.text": "Первые годы обучения и открытий",
-                "timeline.kindergarten.tag": "Образование",
-
-                "timeline.primary.date": "2009 - 2014",
-                "timeline.primary.title": "Школа Couronne d'Or",
-                "timeline.primary.text": "5 лет начальной школы, получение CEP в 2014 году",
-                "timeline.primary.tag": "Начальная",
-
-                "timeline.middle1.date": "2014 - 2015",
-                "timeline.middle1.title": "Колледж - École La Référence",
-                "timeline.middle1.text": "Прямое поступление в 8 класс, получение BEPC в 2017 году",
-                "timeline.middle1.tag": "Колледж",
-
-                "timeline.middle2.date": "2015 - 2017",
-                "timeline.middle2.title": "CES de Bobog 1",
-                "timeline.middle2.text": "Прямое поступление в 8 класс, получение BEPC в 2017 году",
-                "timeline.middle2.tag": "Колледж",
-
-                "timeline.football.date": "2016",
-                "timeline.football.title": "Страсть к футболу",
-                "timeline.football.text": "Начало занятий футболом в 9 классе, обучение в академии",
-                "timeline.football.tag": "Спорт",
-
-                "timeline.highschool.date": "2017 - 2022",
-                "timeline.highschool.title": "Лицей Бот-Макак",
-                "timeline.highschool.text": "Участие в межлицейских играх (Seconde C, Première и Terminale). Получение Бакалавриата в 2022 году",
-                "timeline.highschool.tag": "Лицей",
-
-                "timeline.university.date": "2022 - Настоящее время",
-                "timeline.university.title": "Университет Яунде 1",
-                "timeline.university.text": "Получил степень бакалавра в области информатики. Ориентация на электронную инженерию",
-                "timeline.university.tag": "Высшее образование",
-
-                "timeline.future.date": "2025 и далее",
-                "timeline.future.title": "Инженер-электроник",
-                "timeline.future.text": "Специализация в области передовых электронных технологий, технологические инновации и дизайн",
-                "timeline.future.tag": "Будущее",
-
-                "stats.years": "3+",
-                "stats.years_label": "Года в университете",
-                "stats.football": "7+",
-                "stats.football_label": "Лет в футболе",
-                "stats.passion": "∞",
-                "stats.passion_label": "Страсть к технологиям",
-
-                "stats.academic": "Прочная академическая база",
-                "stats.innovation": "Технические инновации",
-                "stats.performance": "Спортивные достижения",
-
-                "quicklinks.electronics": "Мои электронные проекты",
-                "quicklinks.skills": "Мои навыки",
-                "quicklinks.projects": "Портфолио проектов",
-                "quicklinks.contact": "Связаться со мной напрямую с сайта",
-
-                "footer.copyright": "© 2025 Поль-Бастиль МАССЕ МАССЕ. Все права защищены.",
-                "footer.developed": "Разработано с любовью ❤️",
-                "blocks.bassa.title": "Перевод басса - Локальный ИИ",
-"blocks.bassa.heading": "Изучайте басса с Мариэль, вашим ИИ-ассистентом",
-"blocks.bassa.text": "Откройте для себя Bassa Learning и Marielle AI, вашего интеллектуального виртуального ассистента для изучения языка басса. Приложение включает интеллектуальный словарь басса-французский с более чем 50 таблицами, полную систему спряжения и тематические модули (словарь, семья, приветствия). Мариэль анализирует ваши сообщения, определяет намерения и создает персонализированные ответы. Благодаря машинному обучению она постоянно совершенствуется. Доступная на компьютере или смартфоне, эта платформа сохраняет культуру басса 🇨🇲, облегчая ее изучение современным и интерактивным способом.",
-"blocks.bassa.link": "Узнать о Marielle AI",
-            },
-
-            de: {
-                "title": "Paul-Basthylle Massé - Portfolio",
-                "logo": "PBM Portfolio",
-                "nav.home": "Startseite", "nav.electronics": "Elektronik", "nav.license": "Führerschein", "nav.education": "Bildung",
-                "nav.skills": "Fähigkeiten", "nav.sports": "Sport", "nav.languages": "Sprachen", "nav.analytics": "Analysen",
-                "nav.projects": "Projekte", "nav.contact": "Kontakt", "nav.hobbies": "Hobbys", "nav.about": "Über mich",
-
-                "header.name": "Paul-Basthylle MASSE MASSE",
-                "header.title": "Entwickler & Tech-Schöpfer",
-                "header.tags.entrepreneur": "🚀 Unternehmer",
-                "header.tags.developer": "💻 Webentwickler",
-                "header.tags.iot": "🤖 IoT & Arduino",
-                "header.tags.designer": "🎨 Canva & Gimp Designer",
-                "header.tags.os": "🐧 Linux & Windows",
-                "header.tags.consultant": "🎯 Tech-Berater",
-
-                "hero.title": "Paul-Basthylle MASSE MASSE",
-                "hero.profession": "Spezialist für Elektronik & Ingenieurwesen",
-                "hero.description": "Leidenschaftlich für technologische Innovation und Spitzen-Elektronik",
-
-                "blocks.development.title": "Entwicklung & Sicherheit",
-                "blocks.development.heading": "Web-Erstellung und Schutz mit modernen Technologien",
-                "blocks.development.text": "Bastille entwirft vollständige Webanwendungen mit HTML5, CSS3 und modernem JavaScript. Von der Erstellung von Schaufensterseiten bis hin zu interaktiven Anwendungen beherrscht er auch pfSense zur Sicherung von Infrastrukturen. Ein ganzheitlicher Ansatz, der Web-Kreativität und robuste Sicherheit verbindet.",
-                "blocks.development.html": "HTML5",
-                "blocks.development.css": "CSS3",
-                "blocks.development.js": "JavaScript",
-                "blocks.development.pfsense": "pfSense",
-                "blocks.development.link": "Meine Leistungen ansehen",
-
-                "blocks.cacao.title": "Verfolgung & Kakaogenossenschaft",
-                "blocks.cacao.heading": "Produktion & Management optimieren",
-                "blocks.cacao.text": "Mit dieser Anwendung für Kakaogenossenschaften wird das Management einfach und effektiv. Sie ermöglicht Produktionsverfolgung, Bestandsmanagement und Echtzeit-Visualisierung der Entwicklung. Bauern können ihre Ernten registrieren, die Qualität der Bohnen verfolgen und vor allem direkt automatische Berechnungen auf ihrem Computer oder einfach mit ihrem Telefon (Smartphone) durchführen, indem sie den Kakaopreis eingeben. Dies erleichtert die tägliche Arbeit, optimiert die Organisation der Genossenschaft und garantiert bessere Transparenz für alle Mitglieder.",
-                "blocks.cacao.link": "Projekt entdecken",
-
-                "blocks.analytics.title": "Analyse & Tracking",
-                "blocks.analytics.heading": "Datenverständnis optimieren",
-                "blocks.analytics.text": "Mit Matomo Analytics bietet Paulo präzise und datenschutzfreundliche Analysen. Dank seiner Fähigkeiten verwandelt er Rohstatistiken in klare strategische Entscheidungen. Verständnis, Analyse und Datenvisualisierung werden zu echten Leistungshebeln.",
-                "blocks.analytics.link": "Meine Projekte entdecken",
-
-                "blocks.security.title": "Sicherheit & Netzwerk",
-                "blocks.security.heading": "Zuverlässigkeit und Schutz mit pfSense",
-                "blocks.security.text": "Paulo setzt pfSense ein, um die Sicherheit von Netzwerkinfrastrukturen zu stärken. Überwachung, Firewall und VPN: Er entwickelt robuste Lösungen, die auf die Bedürfnisse von Organisationen zugeschnitten sind und Leistung mit Sicherheit verbinden.",
-                "blocks.security.link": "Meine Lösungen erkunden",
-
-                "blocks.sport.title": "Sport & Business-Vision",
-                "blocks.sport.heading": "Vom Spielfeld ins Büro",
-                "blocks.sport.text": "Obwohl Paulo seit 2016 leidenschaftlicher Fußballfan ist, hat er es geschafft, diese Leidenschaft in eine unternehmerische Vision umzuwandeln. Teamgeist, Strategie und Durchhaltevermögen, die er auf dem Platz erworben hat, prägen heute seine Tech-Projekte und professionellen Kollaborationen.",
-                "blocks.sport.link": "Meinen Weg entdecken",
-
-                "blocks.tech.title": "Innovation & Entwicklung",
-                "blocks.tech.heading": "Schöpfer digitaler Lösungen",
-                "blocks.tech.text": "Mit seinem Informatik-Abschluss und seiner Spezialisierung auf Elektrotechnik entwickelt Paul-Basthylle moderne Webanwendungen, verwaltet Multi-OS-Systeme und schafft innovative IoT-Lösungen, die den Herausforderungen von morgen gerecht werden.",
-                "blocks.tech.link": "Meine Kreationen ansehen",
-
-                "blocks.football.title": "Fußball-Anwendung",
-                "blocks.football.heading": "FootMaster - Die App für Fußballer",
-                "blocks.football.text": "Entdecken Sie FootMaster, die revolutionäre Mobile App, die Ihre Leidenschaft für Fußball in ein vollständiges interaktives Erlebnis verwandelt. Verwalten Sie Ihre Teams, verfolgen Sie Ihre Statistiken, organisieren Sie Ihre Spiele und verbinden Sie sich mit einer Gemeinschaft von Enthusiasten. Eine intuitive Oberfläche, die für Amateure und Profis des runden Leders gedacht ist.",
-                "blocks.football.link": "App besuchen",
-
-                "gallery.title": "App-Screenshots",
-                "gallery.subtitle": "Erkunden Sie die intuitive Benutzeroberfläche und die erweiterten Funktionen von FootMaster durch diese exklusiven Vorschauen",
-                "gallery.screens.1": "Startbildschirm",
-                "gallery.screens.2": "Startbildschirm",
-                "gallery.screens.3": "Spielverwaltung",
-                                "gallery.screens.4": "Live-Statistiken",
-
-                "blocks.creativity.title": "Design & Kreativität",
-                "blocks.creativity.heading": "Die Kunst der visuellen Innovation",
-                "blocks.creativity.text": "Canva-Experte und designbegeistert, verwandelt Paulo jede Idee in ein fesselndes visuelles Erlebnis. Sein kreativer Ansatz, genährt durch seine technische Ausbildung, bringt Designs hervor, die beeindrucken und inspirieren.",
-                "blocks.creativity.link": "Meine Designs ansehen",
-
-                "blocks.entrepreneur.title": "Unternehmergeist",
-                "blocks.entrepreneur.heading": "Ideen in Realität verwandeln",
-                "blocks.entrepreneur.text": "Mit einem neugierigen und entschlossenen Geist kombiniert Paul-Basthylle seine Leidenschaft für Technologie mit einer unternehmerischen Vision. Jedes Projekt ist eine Gelegenheit, etwas Einzigartiges und Wirkungsvolles für die Tech-Community zu schaffen.",
-                "blocks.entrepreneur.link": "Lasst uns zusammenarbeiten",
-
-                "blocks.electronics.title": "Meister der Elektronik & IoT",
-                "blocks.electronics.heading": "Wenn Schaltkreise lebendig werden",
-                "blocks.electronics.text": "Von der Entwicklung intelligenter Hausautomationssysteme bis hin zu innovativen Arduino-Projekten verleiht Paul-Basthylle den kühnsten Ideen Leben. Seine Expertise in fortschrittlicher Elektronik ermöglicht es ihm, IoT-Lösungen zu schaffen, die unseren Alltag vereinfachen und bereichern.",
-                "blocks.electronics.link": "Meine Innovationen entdecken",
-
-                "social.title": "Finden Sie mich auf",
-
-                "contact.email": "paolocisse6@gmail.com",
-                "contact.phone": "+237 673 485 193",
-                "contact.whatsapp": "Schnelle WhatsApp-Nachricht",
-                "contact.form": "Kontaktformular",
-
-                "activities.title": "Meine Aktivitäten",
-                "activities.web": "Webentwicklung",
-                "activities.web_desc": "Erstellung moderner Webanwendungen mit React, Node.js und Datenbanken",
-                "activities.design": "Grafikdesign",
-                "activities.design_desc": "Erstellung von Visuals, Logos und Marketingmaterialien mit Canva und Design-Tools",
-                "activities.admin": "Systemadministration",
-                "activities.admin_desc": "Expertise in Linux und Windows, Serververwaltung und Multi-OS-Umgebungen",
-                "activities.iot": "Eingebettete Systeme",
-                "activities.iot_desc": "Entwicklung von IoT-Projekten mit Arduino, Sensoren und Automatisierung",
-                "activities.consulting": "Beratung & Schulung",
-                "activities.consulting_desc": "Unterstützung von Unternehmen bei ihrer digitalen Transformation",
-                "activities.innovation": "Technische Innovation",
-                "activities.innovation_desc": "Forschung und Entwicklung innovativer technologischer Lösungen",
-                "activities.analytics": "Datenanalyse",
-                "activities.analytics_desc": "Implementierung von Analyse- und Tracking-Lösungen (Matomo)",
-                "activities.community": "Tech-Community",
-                "activities.community_desc": "Wissensaustausch auf Arduino-Foren, GitHub und Tech-Plattformen",
-                "activities.multi_os": "Multi-OS-Lösungen",
-                "activities.multi_os_desc": "Cross-Plattform-Entwicklung und Optimierung für Windows/Linux",
-
-                "timeline.title": "Mein Weg",
-                "timeline.birth.date": "20. Mai 2003",
-                "timeline.birth.title": "Geburt",
-                "timeline.birth.text": "Geboren in BOBOG 1 um 07:30 Uhr, Zentrum, Kamerun",
-                "timeline.birth.tag": "Beginn des Abenteuers",
-
-                "timeline.kindergarten.date": "2006 - 2009",
-                "timeline.kindergarten.title": "Kindergartenbildung",
-                "timeline.kindergarten.text": "Erste Lern- und Entdeckungsjahre",
-                "timeline.kindergarten.tag": "Bildung",
-
-                "timeline.primary.date": "2009 - 2014",
-                "timeline.primary.title": "École Couronne d'Or",
-                "timeline.primary.text": "5 Jahre Grundschule, Erhalt des CEP im Jahr 2014",
-                "timeline.primary.tag": "Grundschule",
-
-                "timeline.middle1.date": "2014 - 2015",
-                "timeline.middle1.title": "Mittelschule - École La Référence",
-                "timeline.middle1.text": "Direkter Eintritt in die 8. Klasse, Erhalt des BEPC im Jahr 2017",
-                "timeline.middle1.tag": "Mittelschule",
-
-                "timeline.middle2.date": "2015 - 2017",
-                "timeline.middle2.title": "CES de Bobog 1",
-                "timeline.middle2.text": "Direkter Eintritt in die 8. Klasse, Erhalt des BEPC im Jahr 2017",
-                "timeline.middle2.tag": "Mittelschule",
-
-                "timeline.football.date": "2016",
-                "timeline.football.title": "Fußballleidenschaft",
-                "timeline.football.text": "Beginn des Fußballs in der 9. Klasse, Ausbildung in der Akademie",
-                "timeline.football.tag": "Sport",
-
-                "timeline.highschool.date": "2017 - 2022",
-                "timeline.highschool.title": "Lycée de Bot-Makak",
-                "timeline.highschool.text": "Teilnahme an Inter-Lyzeum-Spielen (Seconde C, Première und Terminale). Erhalt des Baccalauréat im Jahr 2022",
-                "timeline.highschool.tag": "Gymnasium",
-
-                "timeline.university.date": "2022 - Gegenwart",
-                "timeline.university.title": "Universität Yaoundé 1",
-                "timeline.university.text": "Bachelor in Informatik erhalten. Orientierung zur Elektrotechnik",
-                "timeline.university.tag": "Hochschule",
-
-                "timeline.future.date": "2025 und darüber hinaus",
-                "timeline.future.title": "Elektroingenieur",
-                "timeline.future.text": "Spezialisierung auf fortschrittliche Elektronik, technologische Innovation und Design",
-                "timeline.future.tag": "Zukunft",
-
-                "stats.years": "3+",
-                "stats.years_label": "Universitätsjahre",
-                "stats.football": "7+",
-                "stats.football_label": "Fußballjahre",
-                "stats.passion": "∞",
-                "stats.passion_label": "Technikleidenschaft",
-
-                "stats.academic": "Solide akademischer Hintergrund",
-                "stats.innovation": "Technische Innovation",
-                "stats.performance": "Sportliche Leistung",
-
-                "quicklinks.electronics": "Meine Elektronikprojekte",
-                "quicklinks.skills": "Meine Fähigkeiten",
-                "quicklinks.projects": "Projektportfolio",
-                "quicklinks.contact": "Kontaktieren Sie mich direkt von der Website",
-
-                "footer.copyright": "© 2025 Paul Basthylle MASSE MASSE. Alle Rechte vorbehalten.",
-                "footer.developed": "Mit Leidenschaft entwickelt ❤️",
-                "blocks.bassa.title": "Bassa-Übersetzung - Lokale KI",
-"blocks.bassa.heading": "Lernen Sie Bassa mit Marielle, Ihrer KI-Assistentin",
-"blocks.bassa.text": "Entdecken Sie Bassa Learning und Marielle AI, Ihre intelligente virtuelle Assistentin zum Lernen von Bassa. Die Anwendung integriert ein intelligentes Bassa-Französisch-Wörterbuch mit über 50 Tabellen, ein vollständiges Konjugationssystem und thematische Module (Vokabular, Familie, Grüße). Marielle analysiert Ihre Nachrichten, erkennt Ihre Absichten und erstellt personalisierte Antworten. Dank maschinellem Lernen verbessert sie sich kontinuierlich. Zugänglich auf Computer oder Smartphone, bewahrt diese Plattform die Bassa-Kultur 🇨🇲 und erleichtert ihr Lernen auf moderne und interaktive Weise.",
-"blocks.bassa.link": "Marielle AI entdecken",
-            }
-        };
-
-        // Enregistrer les traductions spécifiques à cette page
-        window.translator.registerPageTranslations(homeTranslations);
-    </script>
-
-    <!-- Scripts d'animation -->
-    <script src="static/script.js"></script>
-    <script>
-        // Animation d'entrée pour les éléments
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateX(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Observer tous les éléments de blocs
-        document.querySelectorAll('.influence-block, .single-block').forEach((el, index) => {
-            el.style.opacity = '0';
-            el.style.transform = index % 2 === 0 ? 'translateX(-50px)' : 'translateX(50px)';
-            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-            observer.observe(el);
-        });
-
-        // Animation pour les cartes de la galerie
-        document.querySelectorAll('.screenshot-item').forEach((card, index) => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
-            observer.observe(card);
-        });
-
-        // Animation pour les cartes d'activités
-        document.querySelectorAll('.activity-card').forEach((card, index) => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
-            observer.observe(card);
-        });
-
-        // Animation pour les éléments de la timeline
-        document.querySelectorAll('.timeline-block').forEach((block, index) => {
-            block.style.opacity = '0';
-            block.style.transform = 'translateY(30px)';
-            block.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
-            observer.observe(block);
-        });
-
-        // Animation pour les statistiques rapides
-        document.querySelectorAll('.stat-card').forEach((card, index) => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
-            observer.observe(card);
-        });
-
-        // Animation pour les liens rapides
-        document.querySelectorAll('.quick-link').forEach((link, index) => {
-            link.style.opacity = '0';
-            link.style.transform = 'translateY(30px)';
-            link.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
-            observer.observe(link);
-        });
-
-        // Effet parallaxe léger pour le header
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const header = document.querySelector('.header');
-            if (header) {
-                header.style.transform = `translateY(${scrolled * 0.5}px)`;
-            }
-        });
-
-        // Animation de rotation pour l'icône de graduation
-        const graduationIcon = document.querySelector('.cursus-hero-icon');
-        let rotation = 0;
-        setInterval(() => {
-            rotation += 0.5;
-            if (graduationIcon) {
-                graduationIcon.style.transform = `translateY(${Math.sin(rotation * 0.1) * 5}px) rotate(${Math.sin(rotation * 0.05) * 5}deg)`;
-            }
-        }, 50);
-
-        // Gestion des images - fallback si image non trouvée
-        document.querySelectorAll('.document-image, .block-image img, .screenshot-frame img').forEach(img => {
-            img.addEventListener('error', function() {
-                this.style.display = 'none';
-                const parent = this.closest('.block-image, .screenshot-frame, .document-card');
-                if (parent) {
-                    parent.innerHTML = `
-                        <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #888; font-style: italic;">
-                            <i class="fas fa-image" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
-                            <p>Image non disponible</p>
-                        </div>
-                    `;
-                }
-            });
-        });
-    </script>
 </body>
 </html>
-
-

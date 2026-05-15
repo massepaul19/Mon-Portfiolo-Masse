@@ -1,0 +1,550 @@
+/* ============================================================
+   css/pages/about/loisirs.css
+   Styles spécifiques — Page "Mes Loisirs & Activités"
+   S'appuie sur : variables.css, about.css
+   ============================================================ */
+
+/* ════════════════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════════════════ */
+.loisirs-hero-wrap {
+    background: linear-gradient(135deg,
+        var(--color-primary, #667eea) 0%,
+        var(--color-secondary, #764ba2) 100%);
+    color: #fff;
+    padding: 4.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Motif décoratif en arrière-plan */
+.loisirs-hero-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 20%, rgba(255,255,255,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(255,255,255,.06) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.loisirs-hero-text {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.loisirs-hero-text h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+/* Cœur animé */
+.heart-pulse {
+    display: inline-block;
+    animation: heartBeat 1.4s ease infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1);   }
+    14%       { transform: scale(1.25); }
+    28%       { transform: scale(1);   }
+    42%       { transform: scale(1.15); }
+    70%       { transform: scale(1);   }
+}
+
+.loisirs-hero-text > p {
+    font-size: 1.1rem;
+    opacity: .9;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+/* ── Stat counters ── */
+.loisirs-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.lhs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 14px;
+    padding: .9rem 1.4rem;
+    min-width: 110px;
+    transition: transform .25s ease, background .25s ease;
+}
+
+.lhs:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.22);
+}
+
+.lhs-icon { font-size: 1.5rem; margin-bottom: .3rem; }
+
+.lhs-val {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.lhs-lbl {
+    font-size: .75rem;
+    opacity: .85;
+    text-align: center;
+    margin-top: .3rem;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SECTION HEADERS (partagé via about.css ; redéfini si besoin)
+════════════════════════════════════════════════════════════ */
+.about-section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.about-section-header .section-tag {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .3rem .9rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg,
+        var(--color-primary, #667eea),
+        var(--color-secondary, #764ba2));
+    color: #fff;
+    margin-bottom: .9rem;
+}
+
+.about-section-header h2 {
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    font-weight: 800;
+    color: var(--color-text, #1e293b);
+    margin-bottom: .5rem;
+}
+
+.section-sub {
+    color: var(--color-text-muted, #64748b);
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ════════════════════════════════════════════════════════════
+   LOISIRS BLOCS ALTERNÉS
+════════════════════════════════════════════════════════════ */
+.loisirs-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 1rem;
+}
+
+.loisir-block {
+    display: flex;
+    align-items: stretch;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--color-surface, #fff);
+    box-shadow: 0 4px 24px rgba(0,0,0,.07);
+    border: 1px solid var(--color-border, #e2e8f0);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.loisir-block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 36px rgba(0,0,0,.12);
+}
+
+/* Côté icône */
+.loisir-block-icon-side {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    max-width: 130px;
+    border-right: 3px solid transparent;
+    padding: 2rem 1rem;
+    transition: background .3s ease;
+}
+
+.block-rtl .loisir-block-icon-side {
+    border-right: none;
+    border-left: 3px solid transparent;
+    order: 1; /* icône à droite */
+}
+
+/* Contenu bloc */
+.loisir-block-content {
+    flex: 1;
+    padding: 2rem 2.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.loisir-block-content h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin: 0;
+}
+
+.loisir-block-content h4 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-text, #1e293b);
+    margin: 0;
+}
+
+.loisir-block-content p {
+    color: var(--color-text-muted, #64748b);
+    line-height: 1.65;
+    margin: 0;
+    font-size: .95rem;
+}
+
+/* Verset biblique / citation */
+.loisir-verse {
+    border-left: 4px solid;
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.4rem;
+    margin: .6rem 0;
+    font-style: italic;
+}
+
+.verse-text {
+    font-size: 1rem !important;
+    color: var(--color-text, #1e293b) !important;
+    font-weight: 600;
+    margin-bottom: .3rem !important;
+}
+
+.verse-ref {
+    font-size: .85rem !important;
+    text-align: right;
+    opacity: .7;
+}
+
+/* Tags */
+.loisir-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .4rem;
+}
+
+.loisir-tag {
+    font-size: .78rem;
+    font-weight: 600;
+    padding: .28rem .75rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    transition: opacity .2s ease;
+}
+
+.loisir-tag:hover { opacity: .75; }
+
+/* ════════════════════════════════════════════════════════════
+   ÉQUILIBRE GRID
+════════════════════════════════════════════════════════════ */
+.loisirs-equil-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.equil-card {
+    background: var(--color-surface, #fff);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 16px;
+    padding: 1.8rem 1.4rem;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(0,0,0,.06);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.equil-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.1);
+}
+
+.equil-icon {
+    font-size: 2.6rem;
+    margin-bottom: .8rem;
+    display: block;
+}
+
+.equil-card h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: .5rem;
+}
+
+.equil-card p {
+    color: var(--color-text-muted, #64748b);
+    font-size: .9rem;
+    line-height: 1.55;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SECTION PHILOSOPHIE
+════════════════════════════════════════════════════════════ */
+.loisirs-thoughts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.thought-card {
+    padding: 1.8rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.15);
+    transition: transform .3s ease, box-shadow .3s ease;
+    color: #fff;
+}
+
+.thought-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.22);
+}
+
+.thought-icon {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: .8rem;
+}
+
+.thought-card h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: .7rem;
+    color: #fff;
+}
+
+.thought-card p {
+    font-size: .9rem;
+    text-align: center;
+    line-height: 1.6;
+    color: rgba(255,255,255,.92);
+    font-style: italic;
+}
+
+/* ════════════════════════════════════════════════════════════
+   PHILOSOPHIE DE VIE
+════════════════════════════════════════════════════════════ */
+.loisirs-life-quote {
+    background: linear-gradient(135deg,
+        var(--color-primary, #667eea) 0%,
+        var(--color-secondary, #764ba2) 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 2.8rem 2.5rem;
+    text-align: center;
+    margin: 2.5rem 0;
+    box-shadow: 0 8px 32px rgba(102,126,234,.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.loisirs-life-quote::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-size: 10rem;
+    opacity: .08;
+    font-family: Georgia, serif;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.life-quote-icon {
+    font-size: 2.5rem;
+    margin-bottom: .8rem;
+}
+
+.loisirs-life-quote h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.life-quote-text {
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.7;
+    max-width: 680px;
+    margin: 0 auto .8rem;
+    opacity: .95;
+}
+
+.life-quote-author {
+    font-size: .9rem;
+    font-weight: 700;
+    opacity: .8;
+    letter-spacing: .04em;
+}
+
+/* ════════════════════════════════════════════════════════════
+   LIENS RAPIDES
+════════════════════════════════════════════════════════════ */
+.loisirs-quick-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.loisir-quick-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--color-surface, #fff);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 14px;
+    padding: 1.1rem 1.4rem;
+    text-decoration: none;
+    color: var(--color-text, #1e293b);
+    font-weight: 600;
+    font-size: .95rem;
+    box-shadow: 0 3px 14px rgba(0,0,0,.06);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    position: relative;
+}
+
+.loisir-quick-link:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 24px rgba(102,126,234,.18);
+    border-color: var(--color-primary, #667eea);
+    color: var(--color-primary, #667eea);
+}
+
+.ql-icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg,
+        var(--color-primary, #667eea),
+        var(--color-secondary, #764ba2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.loisir-quick-link span {
+    flex: 1;
+}
+
+.ql-arrow {
+    font-size: .8rem;
+    opacity: .4;
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+.loisir-quick-link:hover .ql-arrow {
+    opacity: .9;
+    transform: translateX(3px);
+}
+
+/* ════════════════════════════════════════════════════════════
+   ANIMATIONS (fade-in-up + stagger)
+════════════════════════════════════════════════════════════ */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .55s ease, transform .55s ease;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: .05s; }
+.stagger-2 { transition-delay: .15s; }
+.stagger-3 { transition-delay: .25s; }
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+
+    .loisirs-hero-wrap { padding: 3rem 1.2rem 2rem; }
+
+    .loisirs-hero-stats { gap: .8rem; }
+
+    .lhs { min-width: 90px; padding: .7rem 1rem; }
+
+    .lhs-val { font-size: 1.5rem; }
+
+    /* Blocs : empilés verticalement */
+    .loisir-block,
+    .block-ltr,
+    .block-rtl {
+        flex-direction: column !important;
+    }
+
+    .block-rtl .loisir-block-icon-side {
+        order: 0; /* icône remonte en haut sur mobile */
+    }
+
+    .loisir-block-icon-side {
+        min-width: unset;
+        max-width: unset;
+        width: 100%;
+        min-height: 100px;
+        border-right: none !important;
+        border-left: none !important;
+        border-bottom: 3px solid transparent;
+        padding: 1.5rem;
+    }
+
+    .loisir-block-content { padding: 1.5rem; }
+
+    .loisirs-thoughts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .loisirs-quick-links {
+        grid-template-columns: 1fr;
+    }
+
+    .loisirs-life-quote {
+        padding: 2rem 1.5rem;
+    }
+
+    .life-quote-text { font-size: .95rem; }
+}
+
+@media (max-width: 480px) {
+    .loisirs-hero-text h1 { font-size: 1.6rem; }
+    .lhs-val { font-size: 1.3rem; }
+    .loisirs-equil-grid { grid-template-columns: 1fr 1fr; }
+}

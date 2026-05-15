@@ -3,472 +3,313 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="title">Contact - Paul Basthylle Massé</title>
-    <link rel="stylesheet" href="static/style.css">
-    <link rel="stylesheet" href="static/style_contact.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <!-- EmailJS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <meta name="description" content="Contactez Paul-Basthylle Masse Masse — Ingénieur Logiciel Backend, IoT, DevOps. Yaoundé, Cameroun.">
+    <meta name="author" content="Paul-Basthylle Masse Masse">
+    <title>Contact — Paul-Basthylle Masse Masse</title>
+
+    <!-- ① theme.js EN PREMIER — avant tout CSS
+         Il lit localStorage et pose data-theme sur <html>
+         AVANT que le navigateur applique les variables CSS.
+         Sans ça : flash du thème par défaut à chaque chargement. -->
+    <script src="js/core/theme.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/base/variables.css">
+    <link rel="stylesheet" href="css/base/reset.css">
+    <link rel="stylesheet" href="css/base/typography.css">
+    <link rel="stylesheet" href="css/base/global.css">
+    <link rel="stylesheet" href="css/components/navbar.css">
+    <link rel="stylesheet" href="css/components/footer.css">
+    <link rel="stylesheet" href="css/components/cards.css">
+    <link rel="stylesheet" href="css/components/badges.css">
+    <link rel="stylesheet" href="css/components/modal.css">
+    <link rel="stylesheet" href="css/components/animations.css">
+    <link rel="stylesheet" href="css/pages/contact.css">
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
-    <!-- Navigation avec contrôles de traduction -->
-    <nav>
-        <div class="nav-container">
-            <div class="nav-left">
-                <div class="logo">
-                    <a href="index.html" data-translate="logo">PBM Portfolio</a>
-                </div>
-                <div class="translation-controls">
-                    <button class="lang-btn active" data-lang="fr">
-                        <span class="flag-icon">🇫🇷</span>
-                        <span>FR</span>
-                    </button>
-                    <button class="lang-btn" data-lang="en">
-                        <span class="flag-icon">🇬🇧</span>
-                        <span>EN</span>
-                    </button>
-                    <button class="lang-btn" data-lang="ru">
-                        <span class="flag-icon">🇷🇺</span>
-                        <span>RU</span>
-                    </button>
-                    <button class="lang-btn" data-lang="de">
-                        <span class="flag-icon">🇩🇪</span>
-                        <span>DE</span>
-                    </button>
-                </div>
-            </div>
-            <button class="mobile-toggle" id="mobile-toggle">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="index.html"><i class="fas fa-home"></i> <span data-translate="nav.home">Accueil</span></a></li>
-                <li><a href="electronique.html"><i class="fas fa-microchip"></i> <span data-translate="nav.electronics">Électronique</span></a></li>
-                <li><a href="permis.html"><i class="fas fa-car"></i> <span data-translate="nav.license">Permis</span></a></li>
-                <li><a href="securite.html"><i class="fas fa-graduation-cap"></i> <span data-translate="nav.education">Cursus</span></a></li>
-                <li><a href="competences.html"><i class="fas fa-tools"></i> <span data-translate="nav.skills">Compétences</span></a></li>
-                <li><a href="sport.html"><i class="fas fa-running"></i> <span data-translate="nav.sports">Sport</span></a></li>
-                <li><a href="langues.html"><i class="fas fa-language"></i> <span data-translate="nav.languages">Langues</span></a></li>
-                <li><a href="analyse.html"><i class="fas fa-chart-line"></i> <span data-translate="nav.analytics">Analytics</span></a></li>
-                <li><a href="projets.html"><i class="fas fa-project-diagram"></i> <span data-translate="nav.projects">Projets</span></a></li>
-                <li><a href="contact.html" class="active"><i class="fas fa-envelope"></i> <span data-translate="nav.contact">Contact</span></a></li>
-                <li><a href="loisirs.html"><i class="fas fa-heart"></i> <span data-translate="nav.hobbies">Loisirs</span></a></li>
-                <li><a href="propos.html"><i class="fas fa-user"></i> <span data-translate="nav.about">À Propos</span></a></li>
-            </ul>
-        </div>
-    </nav>
 
-    <!-- Section Contact -->
-    <section id="contact" class="main-content">
-        <div class="header">
-            <h1>💬 <span data-translate="contact.header">Me Contacter</span></h1>
-            <p>Paul-Basthylle Masse</p>
-        </div>
+    <!-- NAVBAR injectée par navbar.js -->
+    <div id="navbar-container"></div>
 
-        <div class="contact-container">
-            <div class="contact-info fade-in">
-                <h3 data-translate="contact.info.title">Informations de contact</h3>
+    <main id="main-content">
+
+        <!-- ══════════════════════════════════════════════════
+             HERO
+        ══════════════════════════════════════════════════════ -->
+        <section class="contact-hero">
+            <div class="section-tag" data-translate="contact.tag">Contact</div>
+            <h1 data-translate="contact.title">Travaillons ensemble</h1>
+            <p data-translate="contact.subtitle">Une idée de projet ? Une collaboration ? Écrivez-moi.</p>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════
+             GRILLE PRINCIPALE — sidebar + formulaire
+        ══════════════════════════════════════════════════════ -->
+        <div class="contact-wrap">
+
+            <!-- ── SIDEBAR GAUCHE ──────────────────────────── -->
+            <aside class="contact-sidebar">
+
+                <p class="contact-sidebar-title" data-translate="contact.info_title">Coordonnées</p>
+
+                <!-- WhatsApp -->
                 <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>paolocisse6@gmail.com</span>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <span>+237 673 485 193</span>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span data-translate="contact.location">Etoug-Ebe, Yaoundé, Cameroun</span>
+                    <div class="contact-item-icon wa"><i class="fab fa-whatsapp"></i></div>
+                    <div class="contact-item-info">
+                        <strong>WhatsApp</strong>
+                        <a href="https://wa.me/237673485193" target="_blank" rel="noopener">+237 673 485 193</a>
+                    </div>
                 </div>
 
-                <!-- Contact rapide WhatsApp -->
-                <a href="https://wa.me/237673485193?text=Bonjour%20Paul,%20je%20vous%20contacte%20depuis%20votre%20site%20web." class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
+                <!-- Localisation -->
+                <div class="contact-item">
+                    <div class="contact-item-icon location"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-item-info">
+                        <strong data-translate="contact.label_loc">Localisation</strong>
+                        <span data-translate="contact.val_loc">Etoug-Ebe, Yaoundé, Cameroun</span>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="contact-item">
+                    <div class="contact-item-icon mail"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-item-info">
+                        <strong>Email</strong>
+                        <a href="mailto:paulbasthylle@gmail.com">paulbasthylle@gmail.com</a>
+                    </div>
+                </div>
+
+                <!-- Disponibilité -->
+                <div class="availability-card">
+                    <span class="availability-dot"></span>
+                    <span class="availability-text" data-translate="contact.availability">Disponible pour nouveaux projets</span>
+                </div>
+
+                <!-- Bouton WhatsApp principal -->
+                <a href="https://wa.me/237673485193?text=Bonjour%20Paul%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio."
+                   class="btn-whatsapp" target="_blank" rel="noopener">
                     <i class="fab fa-whatsapp"></i>
-                    <span data-translate="contact.whatsapp">Message WhatsApp rapide</span>
+                    <span data-translate="contact.btn_wa">Contacter sur WhatsApp</span>
                 </a>
 
-                <!-- Liens sociaux (inchangés) -->
+                <!-- Réseaux sociaux -->
                 <div class="social-section">
-                    <h3 data-translate="contact.social.title">Retrouvez-moi sur</h3>
+                    <p class="social-title" data-translate="contact.social_title">Retrouvez-moi sur</p>
                     <div class="social-links">
-                        <a href="https://www.linkedin.com/in/paul-bastille-masse" class="social-link linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="https://github.com/massepaul19" class="social-link github" target="_blank" rel="noopener noreferrer" title="GitHub">
+                        <a href="https://github.com/paul-basthylle"
+                           class="social-link" title="GitHub" target="_blank" rel="noopener">
                             <i class="fab fa-github"></i>
                         </a>
-                        <a href="https://www.facebook.com/paul.bastille.masse" class="social-link facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
-                            <i class="fab fa-facebook"></i>
+                        <a href="https://linkedin.com/in/"
+                           class="social-link" title="LinkedIn" target="_blank" rel="noopener">
+                            <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://wa.me/237673485193" class="social-link whatsapp" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+                        <a href="https://wa.me/237673485193"
+                           class="social-link social-wa" title="WhatsApp" target="_blank" rel="noopener">
                             <i class="fab fa-whatsapp"></i>
                         </a>
-                        <a href="https://forum.arduino.cc/u/paul-basthylle" class="social-link arduino" target="_blank" rel="noopener noreferrer" title="Arduino Community">
-                            <i class="fas fa-microchip"></i>
+                        <a href="https://t.me/"
+                           class="social-link" title="Telegram" target="_blank" rel="noopener">
+                            <i class="fab fa-telegram-plane"></i>
                         </a>
-                        <a href="https://www.tinkercad.com/users/f2qljlxgGAM" class="social-link tinkercad" target="_blank" rel="noopener noreferrer" title="Tinkercad">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                            </svg>
-                        </a>
-                        <a href="https://worwi.com/profile/paul-bastille-masse" class="social-link worwi" target="_blank" rel="noopener noreferrer" title="Worwi">
-                            <i class="fas fa-network-wired"></i>
-                        </a>
-                        <a href="https://forum.matomo.org/u/paul-basthylle" class="social-link matomo" target="_blank" rel="noopener noreferrer" title="Matomo Analytics">
-                            <i class="fas fa-chart-pie"></i>
-                        </a>
-                        <a href="https://m.me/paul.bastille.masse" class="social-link messenger" target="_blank" rel="noopener noreferrer" title="Messenger">
+                        <a href="https://m.me/"
+                           class="social-link" title="Messenger" target="_blank" rel="noopener">
                             <i class="fab fa-facebook-messenger"></i>
                         </a>
-                        <a href="mailto:paolocisse6@gmail.com" class="social-link gmail" target="_blank" rel="noopener noreferrer" title="Gmail">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.428l10.136 7.596 10.136-7.596h.428c.904 0 1.636.732 1.636 1.636z"/>
-                            </svg>
+                        <a href="https://facebook.com/"
+                           class="social-link" title="Facebook" target="_blank" rel="noopener">
+                            <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="https://t.me/votre-username" class="social-link telegram" target="_blank" rel="noopener noreferrer" title="Telegram">
-                            <i class="fab fa-telegram"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="availability-status">
-                    <div class="status-indicator">
-                        <div class="status-dot available"></div>
-                        <span data-translate="contact.availability">Disponible pour nouveaux projets</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Formulaire de contact -->
-            <div class="contact-form fade-in">
-                <h3 data-translate="contact.form.title">Envoyez-moi un message</h3>
-                <form id="contactForm">
-                    <div class="form-group">
-                        <label for="from_name">
-                            <i class="fas fa-user"></i>
-                            <span data-translate="contact.form.name">Nom complet *</span>
-                        </label>
-                        <input type="text" id="from_name" name="from_name" required placeholder="Votre nom complet">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="from_email">
+                        <a href="mailto:paulbasthylle@gmail.com"
+                           class="social-link" title="Gmail">
                             <i class="fas fa-envelope"></i>
-                            <span data-translate="contact.form.email">Email *</span>
-                        </label>
-                        <input type="email" id="from_email" name="from_email" required placeholder="votre.email@exemple.com">
+                        </a>
+                        <a href="https://wokwi.com/makers/paul-bastille-masse"
+                           class="social-link" title="Wokwi" target="_blank" rel="noopener">
+                            <i class="fas fa-network-wired"></i>
+                        </a>
+                        <a href="https://forum.arduino.cc/u/paul-basthylle"
+                           class="social-link" title="Arduino Community" target="_blank" rel="noopener">
+                            <i class="fas fa-microchip"></i>
+                        </a>
+                        <a href="https://matomo.services-ztf.com"
+                           class="social-link" title="Matomo Analytics" target="_blank" rel="noopener">
+                            <i class="fas fa-chart-bar"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Carte Google Maps -->
+                <div class="map-block">
+                    <div class="map-placeholder" id="mapPlaceholder">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p data-translate="contact.map_loc">Etoug-Ebe, Yaoundé, Cameroun</p>
+                        <button class="map-load-btn" onclick="loadGoogleMap()">
+                            <i class="fas fa-map"></i>
+                            <span data-translate="contact.map_load">Charger la carte</span>
+                        </button>
+                    </div>
+                    <div id="map"></div>
+                    <div class="map-actions">
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Etoug-Ebe,+Yaound%C3%A9,+Cameroon"
+                           class="map-btn" target="_blank" rel="noopener">
+                            <i class="fas fa-route"></i>
+                            <span data-translate="contact.map_route">Itinéraire</span>
+                        </a>
+                        <a href="https://www.google.com/maps/search/Etoug-Ebe,+Yaound%C3%A9,+Cameroon"
+                           class="map-btn" target="_blank" rel="noopener">
+                            <i class="fab fa-google"></i>
+                            <span data-translate="contact.map_view">Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- ── FORMULAIRE DROITE ───────────────────────── -->
+            <div class="contact-form-box">
+
+                <h2 class="contact-form-title" data-translate="contact.form_title">Envoyer un message</h2>
+                <p class="contact-form-subtitle" data-translate="contact.form_subtitle">Remplissez le formulaire, je vous répondrai sous 24h.</p>
+
+                <!-- Feedback -->
+                <div id="formError"   class="form-feedback form-feedback-error"></div>
+                <div id="formSuccess" class="form-feedback form-feedback-success"></div>
+
+                <form id="contactForm" novalidate>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="from_name">
+                                <i class="fas fa-user"></i>
+                                <span data-translate="contact.label_name">Nom complet *</span>
+                            </label>
+                            <input type="text" id="from_name" name="from_name"
+                                   placeholder="Paul Dupont" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="from_email">
+                                <i class="fas fa-envelope"></i>
+                                <span data-translate="contact.label_email">Email *</span>
+                            </label>
+                            <input type="email" id="from_email" name="from_email"
+                                   placeholder="vous@email.com" autocomplete="email" required>
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="phone">
-                            <i class="fas fa-phone"></i>
-                            <span data-translate="contact.form.phone">Téléphone</span>
-                        </label>
-                        <input type="tel" id="phone" name="phone" placeholder="+237 673 485 193">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="subject">
-                            <i class="fas fa-tag"></i>
-                            <span data-translate="contact.form.subject">Sujet *</span>
-                        </label>
-                        <select id="subject" name="subject" required>
-                            <option value="" data-translate="contact.form.subject.placeholder">Choisissez un sujet</option>
-                            <option value="collaboration" data-translate="contact.form.subject.collaboration">Proposition de collaboration</option>
-                            <option value="emploi" data-translate="contact.form.subject.job">Opportunité d'emploi</option>
-                            <option value="projet" data-translate="contact.form.subject.project">Discussion de projet</option>
-                            <option value="consultation" data-translate="contact.form.subject.consultation">Consultation technique</option>
-                            <option value="formation" data-translate="contact.form.subject.training">Formation/Enseignement</option>
-                            <option value="electronique" data-translate="contact.form.subject.electronics">Projet électronique</option>
-                            <option value="arduino" data-translate="contact.form.subject.arduino">Projet Arduino</option>
-                            <option value="autre" data-translate="contact.form.subject.other">Autre</option>
-                        </select>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">
+                                <i class="fas fa-phone"></i>
+                                <span data-translate="contact.label_phone">Téléphone</span>
+                            </label>
+                            <input type="tel" id="phone" name="phone"
+                                   placeholder="+237 6XX XXX XXX" autocomplete="tel">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">
+                                <i class="fas fa-tag"></i>
+                                <span data-translate="contact.label_subject">Sujet *</span>
+                            </label>
+                            <select id="subject" name="subject" required>
+                                <option value=""             data-translate="contact.opt_default" >Choisissez un sujet</option>
+                                <option value="collaboration" data-translate="contact.opt_collab" >Proposition de collaboration</option>
+                                <option value="emploi"        data-translate="contact.opt_job"    >Opportunité d'emploi</option>
+                                <option value="projet"        data-translate="contact.opt_project">Discussion de projet</option>
+                                <option value="technique"     data-translate="contact.opt_tech"   >Consultation technique</option>
+                                <option value="formation"     data-translate="contact.opt_training">Formation / Enseignement</option>
+                                <option value="arduino"       data-translate="contact.opt_arduino">Projet Arduino / IoT</option>
+                                <option value="autre"         data-translate="contact.opt_other"  >Autre</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div class="form-group">
                         <label for="message">
-                            <i class="fas fa-comment"></i>
-                            <span data-translate="contact.form.message">Message *</span>
+                            <i class="fas fa-comment-alt"></i>
+                            <span data-translate="contact.label_message">Message *</span>
                         </label>
-                        <textarea id="message" name="message" required placeholder="Décrivez votre demande, projet ou toute question que vous pourriez avoir..."></textarea>
+                        <textarea id="message" name="message" rows="6"
+                                  placeholder="Décrivez votre projet ou votre demande..." required></textarea>
                     </div>
 
-                    <div class="form-group checkbox-group">
-                        <label class="checkbox-label">
-                            <input type="checkbox" id="newsletter" name="newsletter">
-                            <span data-translate="contact.form.newsletter">J'aimerais recevoir des nouvelles de vos projets</span>
+                    <div class="form-check">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter" data-translate="contact.newsletter">
+                            Je souhaite recevoir des nouvelles sur les projets
                         </label>
                     </div>
 
-                    <button type="submit" class="btn-submit" id="submitBtn">
+                    <button type="submit" id="submitBtn">
                         <i class="fas fa-paper-plane"></i>
-                        <span data-translate="contact.form.submit">Envoyer le message</span>
+                        <span data-translate="contact.btn_send">Envoyer le message</span>
                     </button>
+
+                    <div class="contact-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong data-translate="contact.hours_label">Disponibilité</strong>
+                                <span data-translate="contact.hours">Lun – Ven : 8h – 18h</span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-reply"></i>
+                            <div>
+                                <strong data-translate="contact.reply_label">Délai de réponse</strong>
+                                <span data-translate="contact.reply">Sous 24h en général</span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-language"></i>
+                            <div>
+                                <strong data-translate="contact.langs_label">Langues</strong>
+                                <span data-translate="contact.langs">FR · EN · RU · DE</span>
+                            </div>
+                        </div>
+                    </div>
+
                 </form>
             </div>
-        </div>
 
-        <!-- Section Carte Google Maps -->
-        <div class="map-section fade-in">
-            <div class="map-header">
-                <h3><i class="fas fa-map-marker-alt"></i> <span data-translate="contact.map.title">Ma Localisation</span></h3>
-                <p data-translate="contact.map.subtitle">Retrouvez-moi à Etoug-Ebe, Yaoundé</p>
-            </div>
+        </div><!-- /.contact-wrap -->
 
-            <div class="map-container" id="map">
-                <div class="map-placeholder" id="map-placeholder">
-                    <i class="fas fa-map-marked-alt"></i>
-                    <h4 data-translate="contact.map.placeholder.title">Carte de localisation</h4>
-                    <p data-translate="contact.map.placeholder.text">Etoug-Ebe, Yaoundé, Cameroun</p>
-                    <button class="directions-btn" onclick="loadGoogleMap()">
-                        <i class="fas fa-map"></i>
-                        <span data-translate="contact.map.load">Charger la carte</span>
-                    </button>
-                </div>
-            </div>
+    </main>
 
-            <div class="map-info">
-                <div class="map-details">
-                    <div class="detail-item">
-                        <i class="fas fa-home"></i>
-                        <div>
-                            <strong data-translate="contact.map.neighborhood">Quartier</strong><br>
-                            Etoug-Ebe, Yaoundé
-                        </div>
-                    </div>
-                    <div class="detail-item">
-                        <i class="fas fa-clock"></i>
-                        <div>
-                            <strong data-translate="contact.map.availability">Disponibilité</strong><br>
-                            <span data-translate="contact.map.hours">Lun - Ven : 8h - 18h</span>
-                        </div>
-                    </div>
-                    <div class="detail-item">
-                        <i class="fas fa-car"></i>
-                        <div>
-                            <strong data-translate="contact.map.transport">Transport</strong><br>
-                            <span data-translate="contact.map.transport.detail">Accessible en voiture/taxi</span>
-                        </div>
-                    </div>
-                    <div class="detail-item">
-                        <i class="fas fa-coffee"></i>
-                        <div>
-                            <strong data-translate="contact.map.appointment">Rendez-vous</strong><br>
-                            <span data-translate="contact.map.appointment.detail">Sur demande uniquement</span>
-                        </div>
-                    </div>
-                </div>
+    <!-- FOOTER injecté par footer.js -->
+    <div id="footer-container"></div>
 
-                <div style="margin-top: 20px; text-align: center;">
-		    <a href="https://www.google.com/maps/dir//Etoug-Ebe,+Yaoundé,+Cameroon" target="_blank" rel="noopener noreferrer" class="directions-btn">
-			<i class="fas fa-route"></i>
-			<span data-translate="contact.map.route">Obtenir l'itinéraire</span>
-		    </a>
-		    <a href="https://www.google.com/maps/place/Etoug-Ebe,+Yaoundé,+Cameroon" target="_blank" rel="noopener noreferrer" class="directions-btn" style="margin-left: 10px;">
-			<i class="fas fa-external-link-alt"></i>
-			<span data-translate="contact.map.view">Voir sur Google Maps</span>
-		    </a>
-		</div>
-            </div>
-        </div>
-    </section>
+    <!-- ② Traductions — avant translator.js et navbar.js
+         pour que les clés soient disponibles dès l'instanciation -->
+    <script src="js/data/translations/fr.js"></script>
+    <script src="js/data/translations/en.js"></script>
+    <script src="js/data/translations/ru.js"></script>
+    <script src="js/data/translations/de.js"></script>
 
-    <footer>
-        <div class="footer-content">
-            <p data-translate="footer.copyright">&copy; 2025 Paul-Basthylle MASSE MASSE. Tous droits réservés.</p>
-        </div>
-    </footer>
+    <!-- ③ translator.js — lit localStorage et applique la langue -->
+    <script src="js/core/translator.js"></script>
 
-    <!-- Scripts -->
-    <script src="static/translator.js"></script>
-    <script>
-        // Traductions spécifiques à la page Contact
-        const contactTranslations = {
-            fr: {
-                "title": "Contact - Paul Basthylle Massé",
-                "logo": "PBM Portfolio",
-                "nav.home": "Accueil", "nav.electronics": "Électronique", "nav.license": "Permis", "nav.education": "Cursus",
-                "nav.skills": "Compétences", "nav.sports": "Sport", "nav.languages": "Langues", "nav.analytics": "Analytics",
-                "nav.projects": "Projets", "nav.contact": "Contact", "nav.hobbies": "Loisirs", "nav.about": "À Propos",
-                "contact.header": "Me Contacter",
-                "contact.info.title": "Informations de contact",
-                "contact.location": "Melen, Yaoundé, Cameroun",
-                "contact.whatsapp": "Message WhatsApp rapide",
-                "contact.social.title": "Retrouvez-moi sur",
-                "contact.availability": "Disponible pour nouveaux projets",
-                "contact.form.title": "Envoyez-moi un message",
-                "contact.form.name": "Nom complet *",
-                "contact.form.email": "Email *",
-                "contact.form.phone": "Téléphone",
-                "contact.form.subject": "Sujet *",
-                "contact.form.subject.placeholder": "Choisissez un sujet",
-                "contact.form.subject.collaboration": "Proposition de collaboration",
-                "contact.form.subject.job": "Opportunité d'emploi",
-                "contact.form.subject.project": "Discussion de projet",
-                "contact.form.subject.consultation": "Consultation technique",
-                "contact.form.subject.training": "Formation/Enseignement",
-                "contact.form.subject.electronics": "Projet électronique",
-                "contact.form.subject.arduino": "Projet Arduino",
-                "contact.form.subject.other": "Autre",
-                "contact.form.message": "Message *",
-                "contact.form.newsletter": "J'aimerais recevoir des nouvelles de vos projets",
-                "contact.form.submit": "Envoyer le message",
-                "contact.map.title": "Ma Localisation",
-                "contact.map.subtitle": "Retrouvez-moi à Melen, Yaoundé",
-                "contact.map.placeholder.title": "Carte de localisation",
-                "contact.map.placeholder.text": "Etoug-Ebe, Yaoundé, Cameroun",
-                "contact.map.load": "Charger la carte",
-                "contact.map.neighborhood": "Quartier",
-                "contact.map.availability": "Disponibilité",
-                "contact.map.hours": "Lun - Ven : 8h - 18h",
-                "contact.map.transport": "Transport",
-                "contact.map.transport.detail": "Accessible en voiture/taxi",
-                "contact.map.appointment": "Rendez-vous",
-                "contact.map.appointment.detail": "Sur demande uniquement",
-                "contact.map.route": "Obtenir l'itinéraire",
-                "contact.map.view": "Voir sur Google Maps",
-                "footer.copyright": "© 2025 Paul-Basthylle MASSE MASSE. Tous droits réservés."
-            },
-            en: {
-                "title": "Contact - Paul Basthylle Massé",
-                "logo": "PBM Portfolio",
-                "nav.home": "Home", "nav.electronics": "Electronics", "nav.license": "License", "nav.education": "Education",
-                "nav.skills": "Skills", "nav.sports": "Sports", "nav.languages": "Languages", "nav.analytics": "Analytics",
-                "nav.projects": "Projects", "nav.contact": "Contact", "nav.hobbies": "Hobbies", "nav.about": "About",
-                "contact.header": "Contact Me",
-                "contact.info.title": "Contact Information",
-                "contact.location": "Melen, Yaoundé, Cameroon",
-                "contact.whatsapp": "Quick WhatsApp Message",
-                "contact.social.title": "Find me on",
-                "contact.availability": "Available for new projects",
-                "contact.form.title": "Send me a message",
-                "contact.form.name": "Full Name *",
-                "contact.form.email": "Email *",
-                "contact.form.phone": "Phone",
-                "contact.form.subject": "Subject *",
-                "contact.form.subject.placeholder": "Choose a subject",
-                "contact.form.subject.collaboration": "Collaboration Proposal",
-                "contact.form.subject.job": "Job Opportunity",
-                "contact.form.subject.project": "Project Discussion",
-                "contact.form.subject.consultation": "Technical Consultation",
-                "contact.form.subject.training": "Training/Education",
-                "contact.form.subject.electronics": "Electronics Project",
-                "contact.form.subject.arduino": "Arduino Project",
-                "contact.form.subject.other": "Other",
-                "contact.form.message": "Message *",
-                "contact.form.newsletter": "I would like to receive news about your projects",
-                "contact.form.submit": "Send Message",
-                "contact.map.title": "My Location",
-                "contact.map.subtitle": "Find me in Etoug-Ebe, Yaoundé",
-                "contact.map.placeholder.title": "Location Map",
-                "contact.map.placeholder.text": "Etoug-Ebe, Yaoundé, Cameroon",
-                "contact.map.load": "Load Map",
-                "contact.map.neighborhood": "Neighborhood",
-                "contact.map.availability": "Availability",
-                "contact.map.hours": "Mon - Fri: 8am - 6pm",
-                "contact.map.transport": "Transport",
-                "contact.map.transport.detail": "Accessible by car/taxi",
-                "contact.map.appointment": "Appointment",
-                "contact.map.appointment.detail": "By request only",
-                "contact.map.route": "Get Directions",
-                "contact.map.view": "View on Google Maps",
-                "footer.copyright": "© 2025 Paul-Basthylle MASSE MASSE. All rights reserved."
-            },
-            ru: {
-                "title": "Контакты - Поль Бастиль Массе",
-                "logo": "Портфолио PBM",
-                "nav.home": "Главная", "nav.electronics": "Электроника", "nav.license": "Лицензия", "nav.education": "Образование",
-                "nav.skills": "Навыки", "nav.sports": "Спорт", "nav.languages": "Языки", "nav.analytics": "Аналитика",
-                "nav.projects": "Проекты", "nav.contact": "Контакты", "nav.hobbies": "Хобби", "nav.about": "Обо мне",
-                "contact.header": "Связаться со мной",
-                "contact.info.title": "Контактная информация",
-                "contact.location": "Мелен, Яунде, Камерун",
-                "contact.whatsapp": "Быстрое сообщение в WhatsApp",
-                "contact.social.title": "Найдите меня в",
-                "contact.availability": "Доступен для новых проектов",
-                "contact.form.title": "Отправьте мне сообщение",
-                "contact.form.name": "Полное имя *",
-                "contact.form.email": "Электронная почта *",
-                "contact.form.phone": "Телефон",
-                "contact.form.subject": "Тема *",
-                "contact.form.subject.placeholder": "Выберите тему",
-                "contact.form.subject.collaboration": "Предложение о сотрудничестве",
-                "contact.form.subject.job": "Вакансия",
-                "contact.form.subject.project": "Обсуждение проекта",
-                "contact.form.subject.consultation": "Техническая консультация",
-                "contact.form.subject.training": "Обучение/Преподавание",
-                "contact.form.subject.electronics": "Проект по электроники",
-                "contact.form.subject.arduino": "Проект Arduino",
-                "contact.form.subject.other": "Другое",
-                "contact.form.message": "Сообщение *",
-                "contact.form.newsletter": "Я хотел бы получать новости о ваших проектах",
-                "contact.form.submit": "Отправить сообщение",
-                "contact.map.title": "Моё местоположение",
-                "contact.map.subtitle": "Найдите меня в Мелене, Яунде",
-                "contact.map.placeholder.title": "Карта местоположения",
-                "contact.map.placeholder.text": "Мелен, Яунде, Камерун",
-                "contact.map.load": "Загрузить карту",
-                "contact.map.neighborhood": "Район",
-                "contact.map.availability": "Доступность",
-                "contact.map.hours": "Пн - Пт: 8:00 - 18:00",
-                "contact.map.transport": "Транспорт",
-                "contact.map.transport.detail": "Доступно на машине/такси",
-                "contact.map.appointment": "Встреча",
-                "contact.map.appointment.detail": "Только по запросу",
-                "contact.map.route": "Получить маршрут",
-                "contact.map.view": "Посмотреть на Google Maps",
-                "footer.copyright": "© 2025 Поль Бастиль МАССЕ. Все права защищены."
-            },
-            de: {
-                "title": "Kontakt - Paul Basthylle Massé",
-                "logo": "PBM Portfolio",
-                "nav.home": "Startseite", "nav.electronics": "Elektronik", "nav.license": "Führerschein", "nav.education": "Werdegang",
-                "nav.skills": "Fähigkeiten", "nav.sports": "Sport", "nav.languages": "Sprachen", "nav.analytics": "Analysen",
-                "nav.projects": "Projekte", "nav.contact": "Kontakt", "nav.hobbies": "Hobbys", "nav.about": "Über mich",
-                "contact.header": "Kontaktieren Sie mich",
-                "contact.info.title": "Kontaktinformationen",
-                "contact.location": "Melen, Yaoundé, Kamerun",
-                "contact.whatsapp": "Schnelle WhatsApp-Nachricht",
-                "contact.social.title": "Finden Sie mich auf",
-                "contact.availability": "Verfügbar für neue Projekte",
-                "contact.form.title": "Schicken Sie mir eine Nachricht",
-                "contact.form.name": "Vollständiger Name *",
-                "contact.form.email": "E-Mail *",
-                "contact.form.phone": "Telefon",
-                "contact.form.subject": "Betreff *",
-                "contact.form.subject.placeholder": "Wählen Sie ein Thema",
-                "contact.form.subject.collaboration": "Zusammenarbeitsvorschlag",
-                "contact.form.subject.job": "Jobangebot",
-                "contact.form.subject.project": "Projektbesprechung",
-                "contact.form.subject.consultation": "Technische Beratung",
-                "contact.form.subject.training": "Schulung/Unterricht",
-                "contact.form.subject.electronics": "Elektronikprojekt",
-                "contact.form.subject.arduino": "Arduino-Projekt",
-                "contact.form.subject.other": "Andere",
-                "contact.form.message": "Nachricht *",
-                "contact.form.newsletter": "Ich möchte Neuigkeiten über Ihre Projekte erhalten",
-                "contact.form.submit": "Nachricht senden",
-                "contact.map.title": "Mein Standort",
-                "contact.map.subtitle": "Finden Sie mich in Etoug-Ebe, Yaoundé",
-                "contact.map.placeholder.title": "Standortkarte",
-                "contact.map.placeholder.text": "Etoug-Ebe, Yaoundé, Kamerun",
-                "contact.map.load": "Karte laden",
-                "contact.map.neighborhood": "Viertel",
-                "contact.map.availability": "Verfügbarkeit",
-                "contact.map.hours": "Mo - Fr: 8:00 - 18:00 Uhr",
-                "contact.map.transport": "Transport",
-                "contact.map.transport.detail": "Mit Auto/Taxi erreichbar",
-                "contact.map.appointment": "Termin",
-                "contact.map.appointment.detail": "Nur auf Anfrage",
-                "contact.map.route": "Route erhalten",
-                "contact.map.view": "Auf Google Maps anzeigen",
-                "footer.copyright": "© 2025 Paul-Basthylle MASSE MASSE. Alle Rechte vorbehalten."
-            }
-        };
-        // Enregistrer les traductions spécifiques à cette page
-        window.translator.registerPageTranslations(contactTranslations);
-    </script>
-    <script src="static/script.js"></script>
-    <script src="static/script_contact.js"></script>
+    <!-- ④ navbar.js — injecte la navbar avec boutons thème/langue -->
+    <script src="js/core/navbar.js"></script>
+
+    <!-- ⑤ Reste des scripts -->
+    <script src="js/core/main.js"></script>
+    <script src="js/components/footer.js"></script>
+    <script src="js/components/animations.js"></script>
+    <script src="js/pages/contact.js"></script>
+
 </body>
 </html>
-

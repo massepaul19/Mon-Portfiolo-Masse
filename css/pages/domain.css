@@ -1,0 +1,33 @@
+/* Domain pages */
+.domain-hero {
+    padding: calc(var(--navbar-height) + var(--space-xl)) 0 var(--space-xl);
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 30%, #667eea 70%, #2196F3 100%);
+    color: white;
+    border-bottom: none;
+}
+
+.domain-hero-inner { max-width: 1400px; margin: 0 auto; padding: 0 var(--space-lg); }
+
+.domain-breadcrumb {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: var(--space-md);
+}
+.domain-breadcrumb a { color: rgba(255,255,255,0.85); }
+.domain-breadcrumb a:hover { color: white; }
+
+.domain-hero-icon { font-size: 3rem; margin-bottom: var(--space-md); }
+.domain-hero h1 { margin-bottom: var(--space-sm); color: white; }
+.domain-hero p  { font-size: 1rem; max-width: 600px; color: rgba(255,255,255,0.88); }
+
+.domain-projects { padding: var(--space-xl) 0; }
+.domain-projects-inner { max-width: 1400px; margin: 0 auto; padding: 0 var(--space-lg); }
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+}
+
+@media (max-width: 1100px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .projects-grid { grid-template-columns: 1fr; } }
