@@ -703,3 +703,22 @@
     }
 }
 
+
+/* ── Fix largeur mobile v2 (inspiré loisirs.css) ── */
+@media (max-width: 900px) {
+    .skills-content,
+    .skills-inner,
+    .section-inner {
+        padding: 0 8px;
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .skills-content,
+    .skills-inner,
+    .section-inner {
+        padding: 0 8px;
+    }
+}

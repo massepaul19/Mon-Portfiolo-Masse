@@ -1333,80 +1333,18 @@ html, body {
 }
 
 
-/* ── Fix largeur mobile blocs v2 ── */
+
+/* ── Fix largeur mobile blocs v2 (inspiré loisirs.css) ── */
 @media (max-width: 900px) {
-    .section-inner {
-        padding: 0 8px !important;
-    }
-    .influence-blocks {
-        padding: 0 8px !important;
-        margin: 0 auto !important;
-    }
-    .influence-bloc {
-        margin-bottom: 1rem !important;
-        border-radius: 8px !important;
-    }
-    .section-blocs {
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-    }
+    .section-inner { padding: 0 8px; }
+    .influence-blocks { padding: 0 8px; margin: 0 auto; width: 100%; max-width: 100%; }
+    .influence-bloc { margin-bottom: 1rem; border-radius: 8px; width: 100%; max-width: 100%; }
+    .section-blocs { padding-left: 8px; padding-right: 8px; }
 }
 
-/* ── Fix largeur mobile blocs ── */
-@media (max-width: 900px) {
-    .section-inner {
-        padding: 0 !important;
-    }
-    .influence-blocks {
-        padding: 0 !important;
-        margin: 0 !important;
-    }
-    .influence-bloc {
-        margin-bottom: 1rem !important;
-        border-left: none !important;
-        border-right: none !important;
-        border-radius: 0 !important;
-    }
-    .section-blocs {
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-    }
-}
-
-/* ── Fix largeur mobile blocs v2 ── */
-@media (max-width: 900px) {
-    .section-inner {
-        padding: 0 8px !important;
-    }
-    .influence-blocks {
-        padding: 0 8px !important;
-        margin: 0 auto !important;
-    }
-    .influence-bloc {
-        margin-bottom: 1rem !important;
-        border-radius: 8px !important;
-    }
-    .section-blocs {
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-    }
-}
-
-/* ── Fix largeur mobile blocs v2 ── */
-@media (max-width: 900px) {
-    .section-inner {
-        padding: 0 8px !important;
-    }
-    .influence-blocks {
-        padding: 0 8px !important;
-        margin: 0 auto !important;
-    }
-    .influence-bloc {
-        margin-bottom: 1rem !important;
-        border-radius: 8px !important;
-    }
-    .section-blocs {
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-    }
+@media (max-width: 640px) {
+    .section-inner { padding: 0 8px; }
+    .influence-blocks { padding: 0; gap: .75rem; }
+    .influence-bloc { border-radius: 0; margin-bottom: .75rem; }
+    .bloc-content { padding: 1.25rem; }
 }
