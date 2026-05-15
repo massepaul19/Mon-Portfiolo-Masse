@@ -1348,3 +1348,8 @@ html, body {
     .influence-bloc { border-radius: 0; margin-bottom: .75rem; }
     .bloc-content { padding: 1.25rem; }
 }
+
+/* ── Fix espacement screenshots ── */
+.bloc-screenshots {
+    margin-top: 1.5rem !important;
+}
