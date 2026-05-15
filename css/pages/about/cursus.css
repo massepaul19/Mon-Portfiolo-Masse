@@ -1,30 +1,55 @@
 /* ============================================================
-   css/pages/about/cursus.css — v4
-   Styles spécifiques cursus.html
+   css/pages/about/cursus.css — v5
+   Styles spécifiques cursus — pattern identique à sport.css
+   Couleur dominante : bleu éducatif (#2563eb / #3b82f6)
    ============================================================ */
 
 /* ══════════════════════════════════════════════════════════════
-   HERO WRAP — dégradé bleu éducatif
+   HERO WRAP — suit le thème via var(--gradient-hero)
 ══════════════════════════════════════════════════════════════ */
 .cursus-hero-wrap {
-    background: linear-gradient(160deg, #1e3a5f 0%, #2563eb 35%, #3b82f6 65%, #60a5fa 100%);
+    background: var(--gradient-hero);
     padding-top: var(--navbar-height, 70px);
     position: relative;
     overflow: hidden;
 }
 
+/* Orbes animés — identiques au contact-hero */
 .cursus-hero-wrap::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.04) 0%, transparent 60%);
+    animation: heroFloat 20s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes heroFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    33%       { transform: translateY(-10px) scale(1.01); }
+    66%       { transform: translateY(6px) scale(0.99); }
+}
+
+/* Orbe décoratif coin haut-droit */
+.cursus-hero-wrap::after {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
     pointer-events: none;
 }
 
 /* ── Texte hero ───────────────────────────────────────────── */
 .cursus-hero-text {
     text-align: center;
-    padding: 60px 24px 48px;
+    padding: 60px 24px 52px;
     color: white;
     max-width: 900px;
     margin: 0 auto;
@@ -59,12 +84,12 @@
 .cursus-hero-text p {
     font-size: clamp(0.95rem, 2vw, 1.15rem);
     opacity: 0.9;
-    margin-bottom: 32px;
+    margin-bottom: 36px;
     text-shadow: 0 1px 4px rgba(0,0,0,0.2);
     line-height: 1.6;
 }
 
-/* Stat counters hero */
+/* ── Stat counters hero ───────────────────────────────────── */
 .cursus-hero-stats {
     display: flex;
     gap: 12px;
@@ -111,7 +136,7 @@
 }
 
 /* ══════════════════════════════════════════════════════════════
-   TIMELINE CURSUS — verticale avec ligne
+   TIMELINE CURSUS — verticale avec ligne colorée
 ══════════════════════════════════════════════════════════════ */
 .cursus-timeline {
     position: relative;
@@ -125,11 +150,12 @@
     top: 0;
     width: 4px;
     height: 100%;
-    background: linear-gradient(to bottom, #3b82f6, #60a5fa);
+    background: var(--gradient-main, linear-gradient(to bottom, #1d4ed8, #3b82f6, #60a5fa, #a855f7));
     border-radius: 2px;
+    opacity: 0.6;
 }
 
-/* ── Période / Carte ────────────────────────────────────── */
+/* ── Carte période ──────────────────────────────────────── */
 .cursus-period {
     margin: 24px 0;
     background: var(--bg-card);
@@ -138,75 +164,90 @@
     overflow: hidden;
     position: relative;
     margin-left: 100px;
-    border-left: 5px solid #3b82f6;
-    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    border-left: 5px solid var(--accent, #3b82f6);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    /* animation fade-in-up */
+    opacity: 0;
+    transform: translateY(24px);
 }
+
+.cursus-period.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.28s ease;
+}
+
+/* Stagger delays */
+.cursus-period.stagger-1 { transition-delay: 0.05s; }
+.cursus-period.stagger-2 { transition-delay: 0.12s; }
+.cursus-period.stagger-3 { transition-delay: 0.19s; }
+.cursus-period.stagger-4 { transition-delay: 0.26s; }
 
 .cursus-period:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-hover, 0 12px 40px rgba(0,0,0,0.2));
 }
 
+/* Connecteur circulaire sur la ligne */
 .cursus-period::before {
     content: '';
     position: absolute;
     left: -85px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 24px;
-    height: 24px;
-    background: #3b82f6;
+    top: 28px;
+    width: 22px;
+    height: 22px;
+    background: var(--accent, #3b82f6);
     border-radius: 50%;
-    border: 4px solid white;
-    box-shadow: 0 0 0 4px #3b82f6;
+    border: 4px solid var(--bg-body, white);
+    box-shadow: 0 0 0 3px var(--accent, #3b82f6);
     z-index: 2;
 }
 
-/* Variantes de couleur par période */
-.cursus-period.period-birth     { border-left-color: #f59e0b; }
-.cursus-period.period-birth::before     { background: #f59e0b; box-shadow: 0 0 0 4px #f59e0b; }
+/* ── Variantes couleur par période ─────────────────────── */
+.cursus-period.period-birth        { border-left-color: #f59e0b; }
+.cursus-period.period-birth::before        { background: #f59e0b; box-shadow: 0 0 0 3px #f59e0b; }
 
 .cursus-period.period-kindergarten { border-left-color: #10b981; }
-.cursus-period.period-kindergarten::before { background: #10b981; box-shadow: 0 0 0 4px #10b981; }
+.cursus-period.period-kindergarten::before { background: #10b981; box-shadow: 0 0 0 3px #10b981; }
 
-.cursus-period.period-primary   { border-left-color: #3b82f6; }
-.cursus-period.period-primary::before   { background: #3b82f6; box-shadow: 0 0 0 4px #3b82f6; }
+.cursus-period.period-primary      { border-left-color: #3b82f6; }
+.cursus-period.period-primary::before      { background: #3b82f6; box-shadow: 0 0 0 3px #3b82f6; }
 
-.cursus-period.period-middle    { border-left-color: #8b5cf6; }
-.cursus-period.period-middle::before    { background: #8b5cf6; box-shadow: 0 0 0 4px #8b5cf6; }
+.cursus-period.period-middle       { border-left-color: #8b5cf6; }
+.cursus-period.period-middle::before       { background: #8b5cf6; box-shadow: 0 0 0 3px #8b5cf6; }
 
-.cursus-period.period-high     { border-left-color: #ec4899; }
-.cursus-period.period-high::before     { background: #ec4899; box-shadow: 0 0 0 4px #ec4899; }
+.cursus-period.period-high         { border-left-color: #ec4899; }
+.cursus-period.period-high::before         { background: #ec4899; box-shadow: 0 0 0 3px #ec4899; }
 
-.cursus-period.period-university { border-left-color: #6366f1; }
-.cursus-period.period-university::before { background: #6366f1; box-shadow: 0 0 0 4px #6366f1; }
+.cursus-period.period-university   { border-left-color: #6366f1; }
+.cursus-period.period-university::before   { background: #6366f1; box-shadow: 0 0 0 3px #6366f1; }
 
-.cursus-period.period-coursera  { border-left-color: #f97316; }
-.cursus-period.period-coursera::before  { background: #f97316; box-shadow: 0 0 0 4px #f97316; }
+.cursus-period.period-coursera     { border-left-color: #f97316; }
+.cursus-period.period-coursera::before     { background: #f97316; box-shadow: 0 0 0 3px #f97316; }
 
-/* ESTLC — vert-jaune */
+/* ESTLC — vert-jaune lime, fond subtil */
 .cursus-period.period-estlc {
     border-left-color: #84cc16;
-    background: linear-gradient(135deg, rgba(132,204,22,0.05), rgba(234,179,8,0.05));
+    background: linear-gradient(135deg, rgba(132,204,22,0.04), rgba(234,179,8,0.04));
 }
 .cursus-period.period-estlc::before {
     background: linear-gradient(135deg, #84cc16, #eab308);
-    box-shadow: 0 0 0 4px #84cc16;
+    box-shadow: 0 0 0 3px #84cc16;
 }
 
+/* Futur — violet dégradé, fond subtil */
 .cursus-period.period-future {
     border-left-color: #a855f7;
-    background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(99,102,241,0.08));
+    background: linear-gradient(135deg, rgba(168,85,247,0.06), rgba(99,102,241,0.06));
 }
 .cursus-period.period-future::before {
     background: linear-gradient(135deg, #a855f7, #6366f1);
-    box-shadow: 0 0 0 4px #a855f7;
+    box-shadow: 0 0 0 3px #a855f7;
 }
 
 /* ── Header de période ──────────────────────────────────── */
 .period-header {
     padding: 20px 24px;
-    position: relative;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -214,57 +255,64 @@
 }
 
 .period-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     flex-shrink: 0;
     background: rgba(59,130,246,0.1);
 }
 
-.period-birth .period-icon     { background: rgba(245,158,11,0.15); }
+/* Couleur fond icône par période */
+.period-birth .period-icon      { background: rgba(245,158,11,0.15); }
 .period-kindergarten .period-icon { background: rgba(16,185,129,0.15); }
-.period-primary .period-icon   { background: rgba(59,130,246,0.15); }
-.period-middle .period-icon    { background: rgba(139,92,246,0.15); }
-.period-high .period-icon      { background: rgba(236,72,153,0.15); }
+.period-primary .period-icon    { background: rgba(59,130,246,0.15); }
+.period-middle .period-icon     { background: rgba(139,92,246,0.15); }
+.period-high .period-icon       { background: rgba(236,72,153,0.15); }
 .period-university .period-icon { background: rgba(99,102,241,0.15); }
 .period-coursera .period-icon   { background: rgba(249,115,22,0.15); }
-.period-estlc .period-icon     { background: rgba(132,204,22,0.15); }
-.period-future .period-icon    { background: rgba(168,85,247,0.15); }
+.period-estlc .period-icon      { background: rgba(132,204,22,0.15); }
+.period-future .period-icon     { background: rgba(168,85,247,0.15); }
+
+.period-meta { flex: 1; min-width: 0; }
 
 .period-meta h3 {
     font-family: var(--font-heading, 'Space Grotesk', sans-serif);
     font-size: 1.15rem;
     font-weight: 700;
-    margin-bottom: 4px;
+    margin: 0 0 4px;
     color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.period-meta .period-years {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    font-weight: 600;
-    letter-spacing: 0.3px;
+.period-years {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    display: block;
+    margin-bottom: 2px;
 }
 
-.period-meta .period-institution {
+.period-institution {
     font-size: 0.80rem;
     color: var(--text-secondary);
-    margin-top: 2px;
+    font-style: italic;
 }
 
 /* ── Contenu de période ─────────────────────────────────── */
 .period-content {
-    padding: 20px 24px;
+    padding: 20px 24px 24px;
 }
 
 .period-description {
     color: var(--text-secondary);
-    line-height: 1.7;
-    margin-bottom: 16px;
+    line-height: 1.75;
+    margin-bottom: 18px;
     font-size: 0.92rem;
 }
 
@@ -276,7 +324,7 @@
 .achievements h4 {
     color: var(--text-primary);
     margin-bottom: 12px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -284,17 +332,17 @@
 }
 
 .achievement-item {
-    background: var(--bg-surface);
-    padding: 12px 16px;
-    margin: 8px 0;
+    background: var(--bg-surface, rgba(0,0,0,0.03));
+    padding: 11px 16px;
+    margin: 7px 0;
     border-radius: 10px;
-    border-left: 4px solid #3b82f6;
+    border-left: 4px solid var(--accent, #3b82f6);
     display: flex;
     align-items: center;
     gap: 12px;
-    transition: transform 0.2s ease, background 0.2s ease;
-    font-size: 0.88rem;
+    font-size: 0.87rem;
     color: var(--text-secondary);
+    transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .achievement-item:hover {
@@ -303,36 +351,52 @@
 }
 
 .achievement-icon {
-    color: #3b82f6;
     font-size: 1rem;
     flex-shrink: 0;
+    color: var(--accent, #3b82f6);
 }
 
-/* Variantes couleur achievements */
-.period-birth .achievement-item     { border-left-color: #f59e0b; }
-.period-birth .achievement-icon     { color: #f59e0b; }
+/* Variantes couleur achievements par période */
+.period-birth .achievement-item      { border-left-color: #f59e0b; }
+.period-birth .achievement-icon      { color: #f59e0b; }
+.period-birth .achievement-item:hover { background: rgba(245,158,11,0.06); }
+
 .period-kindergarten .achievement-item { border-left-color: #10b981; }
 .period-kindergarten .achievement-icon { color: #10b981; }
-.period-primary .achievement-item   { border-left-color: #3b82f6; }
-.period-primary .achievement-icon   { color: #3b82f6; }
-.period-middle .achievement-item    { border-left-color: #8b5cf6; }
-.period-middle .achievement-icon    { color: #8b5cf6; }
-.period-high .achievement-item      { border-left-color: #ec4899; }
-.period-high .achievement-icon      { color: #ec4899; }
+.period-kindergarten .achievement-item:hover { background: rgba(16,185,129,0.06); }
+
+.period-primary .achievement-item    { border-left-color: #3b82f6; }
+.period-primary .achievement-icon    { color: #3b82f6; }
+
+.period-middle .achievement-item     { border-left-color: #8b5cf6; }
+.period-middle .achievement-icon     { color: #8b5cf6; }
+.period-middle .achievement-item:hover { background: rgba(139,92,246,0.06); }
+
+.period-high .achievement-item       { border-left-color: #ec4899; }
+.period-high .achievement-icon       { color: #ec4899; }
+.period-high .achievement-item:hover { background: rgba(236,72,153,0.06); }
+
 .period-university .achievement-item { border-left-color: #6366f1; }
 .period-university .achievement-icon { color: #6366f1; }
-.period-coursera .achievement-item  { border-left-color: #f97316; }
-.period-coursera .achievement-icon  { color: #f97316; }
-.period-estlc .achievement-item     { border-left-color: #84cc16; }
-.period-estlc .achievement-icon     { color: #84cc16; }
-.period-future .achievement-item    { border-left-color: #a855f7; }
-.period-future .achievement-icon    { color: #a855f7; }
+.period-university .achievement-item:hover { background: rgba(99,102,241,0.06); }
+
+.period-coursera .achievement-item   { border-left-color: #f97316; }
+.period-coursera .achievement-icon   { color: #f97316; }
+.period-coursera .achievement-item:hover { background: rgba(249,115,22,0.06); }
+
+.period-estlc .achievement-item      { border-left-color: #84cc16; }
+.period-estlc .achievement-icon      { color: #84cc16; }
+.period-estlc .achievement-item:hover { background: rgba(132,204,22,0.06); }
+
+.period-future .achievement-item     { border-left-color: #a855f7; }
+.period-future .achievement-icon     { color: #a855f7; }
+.period-future .achievement-item:hover { background: rgba(168,85,247,0.06); }
 
 /* ══════════════════════════════════════════════════════════════
-   MENTIONS SPÉCIALES
+   MENTIONS SPÉCIALES — badge ambre
 ══════════════════════════════════════════════════════════════ */
 .special-mentions {
-    background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(249,115,22,0.08));
+    background: linear-gradient(135deg, rgba(245,158,11,0.07), rgba(249,115,22,0.07));
     padding: 16px 20px;
     border-radius: 12px;
     margin: 16px 0;
@@ -342,7 +406,7 @@
 .special-mentions h4 {
     color: #d97706;
     margin-bottom: 12px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -353,36 +417,39 @@
     background: var(--bg-card);
     padding: 10px 14px;
     border-radius: 8px;
-    margin: 8px 0;
+    margin: 7px 0;
     border-left: 3px solid #f59e0b;
     display: flex;
     align-items: center;
     gap: 10px;
     font-size: 0.86rem;
     color: var(--text-secondary);
+    transition: transform 0.2s ease;
 }
+
+.mention-item:hover { transform: translateX(3px); }
 
 .mention-icon {
     color: #f59e0b;
-    font-size: 1rem;
+    font-size: 0.95rem;
     flex-shrink: 0;
 }
 
 /* ══════════════════════════════════════════════════════════════
-   SECTION ESTLC — mise en avant spéciale
+   SECTION ESTLC — mise en avant spéciale vert lime
 ══════════════════════════════════════════════════════════════ */
 .estlc-highlight {
-    background: linear-gradient(135deg, rgba(132,204,22,0.08), rgba(234,179,8,0.08));
-    border: 2px solid rgba(132,204,22,0.3);
+    background: linear-gradient(135deg, rgba(132,204,22,0.08), rgba(234,179,8,0.06));
+    border: 2px solid rgba(132,204,22,0.28);
     border-radius: var(--radius-lg, 16px);
-    padding: 24px;
-    margin: 20px 0;
+    padding: 22px 24px;
+    margin: 18px 0;
 }
 
 .estlc-highlight h4 {
     color: #65a30d;
-    font-size: 1rem;
-    margin-bottom: 14px;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -392,12 +459,13 @@
 .estlc-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
+    gap: 10px;
+    margin-top: 14px;
 }
 
 .estlc-item {
     background: var(--bg-card);
-    padding: 14px 16px;
+    padding: 12px 16px;
     border-radius: 10px;
     border-left: 3px solid #84cc16;
     display: flex;
@@ -405,35 +473,33 @@
     gap: 10px;
     font-size: 0.86rem;
     color: var(--text-secondary);
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .estlc-item:hover {
     transform: translateX(4px);
+    background: rgba(132,204,22,0.06);
 }
 
 .estlc-item i {
     color: #84cc16;
-    font-size: 1.1rem;
+    font-size: 1rem;
     flex-shrink: 0;
 }
 
-.estlc-item strong {
-    color: var(--text-primary);
-    font-weight: 600;
-}
+.estlc-item strong { color: var(--text-primary); font-weight: 600; }
 
 /* ══════════════════════════════════════════════════════════════
-   DOCUMENTS
+   DOCUMENTS / CERTIFICATS
 ══════════════════════════════════════════════════════════════ */
 .documents-section {
-    margin: 20px 0;
+    margin: 20px 0 0;
 }
 
 .documents-section h4 {
     color: var(--text-primary);
     margin-bottom: 14px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -442,77 +508,86 @@
 
 .documents-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
 }
 
 .document-card {
     background: var(--bg-card);
     border: 2px solid var(--border-color);
     border-radius: 12px;
-    padding: 16px;
+    padding: 14px;
     text-align: center;
-    transition: all 0.3s ease;
+    transition: all 0.28s ease;
     position: relative;
     cursor: zoom-in;
     overflow: hidden;
 }
 
 .document-card:hover {
-    border-color: #3b82f6;
-    transform: scale(1.02);
-    box-shadow: 0 8px 24px rgba(59,130,246,0.15);
+    border-color: var(--accent, #3b82f6);
+    transform: scale(1.03) translateY(-2px);
+    box-shadow: 0 8px 28px rgba(59,130,246,0.16);
 }
 
 .document-card img {
     width: 100%;
-    height: 140px;
+    height: 130px;
     object-fit: cover;
     border-radius: 8px;
     margin-bottom: 10px;
     display: block;
     transition: transform 0.3s ease;
+    background: var(--bg-surface, #f5f5f5);
 }
 
-.document-card:hover img {
-    transform: scale(1.05);
+.document-card:hover img { transform: scale(1.04); }
+
+/* Fallback quand image absente */
+.document-card.img-error img { display: none; }
+.document-card.img-error .document-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: block;
 }
 
 .document-icon {
-    font-size: 2rem;
-    color: #3b82f6;
-    margin-bottom: 8px;
+    font-size: 1.8rem;
+    color: var(--accent, #3b82f6);
+    margin-bottom: 6px;
+    /* masqué si image présente */
+    display: none;
 }
+
+/* Si l'image charge bien, on n'affiche pas l'icône fallback */
+.document-card img + .document-icon { display: none; }
 
 .document-title {
     font-weight: 600;
     color: var(--text-primary);
     margin-bottom: 4px;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
+    line-height: 1.3;
 }
 
 .document-status {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
     font-style: italic;
 }
 
-.document-card.img-error .document-icon,
-.document-card.img-error .document-title,
-.document-card.img-error .document-status {
-    display: block;
-}
-
-.document-card.img-error img {
-    display: none;
-}
+/* Couleur hover document par période */
+.period-coursera .document-card:hover  { border-color: #f97316; box-shadow: 0 8px 28px rgba(249,115,22,0.16); }
+.period-estlc .document-card:hover     { border-color: #84cc16; box-shadow: 0 8px 28px rgba(132,204,22,0.16); }
+.period-university .document-card:hover { border-color: #6366f1; box-shadow: 0 8px 28px rgba(99,102,241,0.16); }
+.period-high .document-card:hover      { border-color: #ec4899; box-shadow: 0 8px 28px rgba(236,72,153,0.16); }
 
 /* ══════════════════════════════════════════════════════════════
    BILAN / RÉSUMÉ
 ══════════════════════════════════════════════════════════════ */
 .cursus-summary {
-    background: linear-gradient(135deg, rgba(59,130,246,0.06), rgba(99,102,241,0.06));
-    border: 1px solid rgba(59,130,246,0.15);
+    background: var(--bg-surface, rgba(37,99,235,0.05));
+    border: 1px solid var(--border-color, rgba(37,99,235,0.15));
     border-radius: var(--radius-xl, 20px);
     padding: 2.5rem 2rem;
     margin-top: 3rem;
@@ -533,7 +608,7 @@
 
 .summary-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
     gap: 14px;
     margin: 24px 0;
 }
@@ -541,11 +616,11 @@
 .summary-stat-card {
     background: var(--bg-card);
     padding: 18px 14px;
-    border-radius: 12px;
+    border-radius: 14px;
     text-align: center;
     box-shadow: var(--shadow);
-    border-top: 4px solid #3b82f6;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid var(--accent, #2563eb);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 
 .summary-stat-card:hover {
@@ -555,9 +630,8 @@
 
 .summary-stat-card .stat-number {
     font-family: var(--font-heading, 'Space Grotesk', sans-serif);
-    font-size: 2rem;
+    font-size: 1.9rem;
     font-weight: 800;
-    color: #3b82f6;
     margin-bottom: 6px;
     line-height: 1;
 }
@@ -565,9 +639,11 @@
 .summary-stat-card .stat-label {
     color: var(--text-secondary);
     font-weight: 500;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+    line-height: 1.3;
 }
 
+/* Citation philosophique */
 .philosophy-box {
     background: var(--bg-card);
     padding: 24px;
@@ -575,12 +651,13 @@
     box-shadow: var(--shadow);
     margin-top: 24px;
     text-align: center;
+    border-left: 4px solid var(--accent, #2563eb);
 }
 
 .philosophy-box h4 {
     color: var(--text-primary);
     margin-bottom: 14px;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -591,14 +668,14 @@
 .philosophy-box p {
     color: var(--text-secondary);
     font-style: italic;
-    line-height: 1.7;
-    font-size: 0.95rem;
+    line-height: 1.75;
+    font-size: 0.93rem;
     max-width: 700px;
     margin: 0 auto;
 }
 
 /* ══════════════════════════════════════════════════════════════
-   CTA CONTACT
+   CTA CONTACT — identique à sport-cta
 ══════════════════════════════════════════════════════════════ */
 .cursus-cta {
     text-align: center;
@@ -626,8 +703,39 @@
     margin: 0 auto 28px;
 }
 
+/* Boutons CTA — partagés avec sport (déjà dans sport.css)
+   Si sport.css est chargé avant, ces règles sont redondantes
+   mais inoffensives — on les garde pour autonomie */
+.sport-cta-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 28px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: white;
+    transition: all 0.25s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+.cta-whatsapp { background: #25D366; }
+.cta-email    { background: var(--accent, #2563eb); }
+.cta-form     { background: var(--gradient-main, linear-gradient(135deg, #1d4ed8, #3b82f6)); }
+
 /* ══════════════════════════════════════════════════════════════
-   LIGHTBOX
+   LIGHTBOX CURSUS
 ══════════════════════════════════════════════════════════════ */
 .cursus-lightbox {
     position: fixed;
@@ -681,7 +789,9 @@
     transition: all 0.2s ease;
 }
 
-.clb-close:hover, .clb-prev:hover, .clb-next:hover { background: rgba(255,255,255,0.25); transform: scale(1.1); }
+.clb-close:hover,
+.clb-prev:hover,
+.clb-next:hover { background: rgba(255,255,255,0.25); transform: scale(1.1); }
 
 .clb-close { top: 20px; right: 20px; }
 .clb-prev  { left: 20px;  top: 50%; transform: translateY(-50%); }
@@ -690,45 +800,79 @@
 .clb-next:hover { transform: translateY(-50%) scale(1.1); }
 
 /* ══════════════════════════════════════════════════════════════
+   ANIMATIONS FADE-IN (partagé avec .fade-in-up de animations.css)
+══════════════════════════════════════════════════════════════ */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ══════════════════════════════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+    .cursus-timeline::before { left: 36px; }
+    .cursus-period { margin-left: 80px; }
+    .cursus-period::before { left: -68px; }
+}
+
 @media (max-width: 768px) {
-    .cursus-hero-text { padding: 36px 16px 32px; }
+    .cursus-hero-text { padding: 36px 16px 36px; }
     .cursus-hero-text h1 { font-size: 1.6rem; gap: 10px; }
     .cursus-hero-stats { gap: 8px; }
     .chs { min-width: 90px; padding: 10px 12px; }
     .chs-val { font-size: 1.5rem; }
 
-    .cursus-timeline::before { left: 20px; }
+    .cursus-timeline::before { left: 18px; }
     .cursus-period {
-        margin-left: 50px;
-        margin-right: 8px;
+        margin-left: 46px;
+        margin-right: 6px;
     }
     .cursus-period::before {
-        left: -55px;
+        left: -51px;
         width: 18px;
         height: 18px;
         border-width: 3px;
+        top: 22px;
     }
 
-    .period-header { padding: 16px 18px; gap: 10px; }
-    .period-icon { width: 40px; height: 40px; font-size: 1.2rem; }
-    .period-meta h3 { font-size: 1rem; }
+    .period-header { padding: 14px 16px; gap: 10px; }
+    .period-icon { width: 42px; height: 42px; font-size: 1.2rem; border-radius: 10px; }
+    .period-meta h3 { font-size: 1rem; white-space: normal; }
 
-    .period-content { padding: 16px 18px; }
-    .documents-grid { grid-template-columns: 1fr; }
+    .period-content { padding: 14px 16px 18px; }
+
+    .documents-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
     .estlc-grid { grid-template-columns: 1fr; }
     .summary-stats { grid-template-columns: repeat(2, 1fr); }
 
     .cursus-summary { padding: 1.8rem 1.2rem; }
     .cursus-cta { padding: 2rem 1.4rem; }
+    .cursus-cta h3 { font-size: 1.25rem; }
 }
 
 @media (max-width: 480px) {
-    .cursus-hero-text h1 { font-size: 1.3rem; flex-direction: column; gap: 6px; }
-    .chs { min-width: 80px; padding: 8px 10px; }
+    .cursus-hero-text h1 { font-size: 1.35rem; flex-direction: column; gap: 6px; }
+    .chs { min-width: 78px; padding: 8px 10px; }
     .chs-val { font-size: 1.3rem; }
-    .summary-stats { grid-template-columns: 1fr; }
-    .cursus-period { margin-left: 40px; }
-    .cursus-period::before { left: -45px; }
+    .chs-icon { font-size: 1.2rem; }
+
+    .cursus-timeline::before { left: 14px; }
+    .cursus-period { margin-left: 38px; }
+    .cursus-period::before { left: -44px; width: 16px; height: 16px; }
+
+    .documents-grid { grid-template-columns: 1fr 1fr; }
+    .document-card img { height: 100px; }
+
+    .summary-stats { grid-template-columns: 1fr 1fr; }
+    .summary-stat-card .stat-number { font-size: 1.5rem; }
+
+    .philosophy-box { padding: 18px 16px; }
+    .sport-cta-btns { flex-direction: column; align-items: center; }
 }

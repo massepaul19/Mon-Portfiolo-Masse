@@ -1,152 +1,668 @@
 /* ============================================================
-   css/pages/about/permis.css
-   Styles pour "Mon Permis" — À Propos
+   css/pages/about/permis.css — v2
+   Styles "Mon Permis de Conduire"
+   Hero : var(--gradient-hero) — suit le thème actif
+   Accent : orange #ff6b35 / #f7931e (couleur fixe permis)
    ============================================================ */
 
-/* ── Hero Spécifique ────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════
+   HERO — thème via var(--gradient-hero)
+══════════════════════════════════════════════════════════════ */
 .permis-hero-wrap {
-    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
-    padding: 6rem 2rem 4rem;
-    text-align: center;
-    color: #fff;
+    background: var(--gradient-hero);
+    padding-top: var(--navbar-height, 70px);
     position: relative;
     overflow: hidden;
 }
 
+/* Motif grille en fond */
+.permis-hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.10) 0%, transparent 50%),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    animation: heroFloat 20s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes heroFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    33%       { transform: translateY(-8px) scale(1.01); }
+    66%       { transform: translateY(5px) scale(0.99); }
+}
+
+/* ── Texte hero ───────────────────────────────────────────── */
+.permis-hero-text {
+    text-align: center;
+    padding: 60px 24px 52px;
+    color: white;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
 .permis-hero-icon {
-    font-size: 4rem;
-    margin-bottom: 1.5rem;
-    animation: carBounce 2s infinite;
-    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+    font-size: 3.8rem;
+    margin-bottom: 20px;
+    display: block;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.25));
+    animation: carBounce 2.5s ease-in-out infinite;
 }
 
 @keyframes carBounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50%       { transform: translateY(-14px) rotate(2deg); }
 }
 
-/* ── Auto-École Card ────────────────────────────────────── */
-.auto-ecole-card {
+.permis-hero-text h1 {
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.permis-hero-text p {
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    opacity: 0.9;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+/* Badge "Catégories A & B" */
+.permis-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: rgba(0,0,0,0.22);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 32px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    backdrop-filter: blur(10px);
+    margin-bottom: 32px;
+    transition: all 0.25s ease;
+}
+
+.permis-hero-badge:hover {
+    background: rgba(0,0,0,0.35);
+    transform: translateY(-2px);
+}
+
+/* ── Stat counters hero ───────────────────────────────────── */
+.permis-hero-stats {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.phs {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    padding: 14px 18px;
+    text-align: center;
+    min-width: 110px;
+    transition: all 0.28s ease;
+}
+
+.phs:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-4px);
+}
+
+.phs-icon { font-size: 1.5rem; display: block; margin-bottom: 4px; line-height: 1; }
+
+.phs-val {
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: 1.8rem;
+    font-weight: 800;
+    display: block;
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.phs-lbl {
+    font-size: 0.66rem;
+    color: rgba(255,255,255,0.82);
+    font-weight: 500;
+    display: block;
+    max-width: 88px;
+    margin: 0 auto;
+    line-height: 1.3;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BLOCS ALTERNÉS — IMPACTS & AVANTAGES
+══════════════════════════════════════════════════════════════ */
+.permis-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md, 16px);
+    margin-top: var(--space-md, 16px);
+}
+
+.permis-block {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 0;
     background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg, 16px);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    /* fade-in-up */
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.permis-block.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.28s ease;
+}
+
+.permis-block.stagger-1 { transition-delay: 0.05s; }
+.permis-block.stagger-2 { transition-delay: 0.12s; }
+.permis-block.stagger-3 { transition-delay: 0.19s; }
+
+.permis-block:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover, 0 12px 40px rgba(0,0,0,0.2));
+    border-color: var(--border-hover, rgba(255,107,53,0.3));
+}
+
+/* Colonne icône — RTL : icône à droite */
+.permis-block.block-rtl {
+    grid-template-columns: 1fr 140px;
+}
+
+.permis-block.block-rtl .permis-block-icon-side {
+    order: 2;
+    border-left: 1px solid var(--border-color);
+    border-right: none;
+}
+
+.permis-block-icon-side {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    border-right: 1px solid var(--border-color);
+    flex-direction: column;
+    gap: 8px;
+    transition: background 0.28s ease;
+}
+
+.permis-block:hover .permis-block-icon-side {
+    filter: brightness(1.08);
+}
+
+.permis-block-content {
+    padding: 1.8rem 2rem;
+}
+
+.permis-block-content h3 {
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.25;
+}
+
+.permis-block-content p {
+    font-size: 0.90rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   AUTO-ÉCOLE — Carte glassmorphism
+══════════════════════════════════════════════════════════════ */
+.auto-ecole-section {
+    margin: 3rem 0;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.auto-ecole-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.ae-glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-left: 6px solid #ff6b35;
-    padding: 2.5rem;
-    border-radius: 20px;
-    box-shadow: var(--shadow-md);
-    margin-bottom: 3rem;
+    border-radius: var(--radius-lg, 16px);
+    padding: 2rem 2.4rem;
+    box-shadow: var(--shadow);
     position: relative;
+    overflow: hidden;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.ae-glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,53,0.06), transparent 70%);
+    pointer-events: none;
+}
+
+.ae-glass-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover, 0 12px 40px rgba(0,0,0,0.18));
 }
 
 .ae-header {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 1rem;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
 }
 
-.ae-header i { font-size: 2rem; color: #ff6b35; }
-.ae-header h3 { font-size: 1.5rem; font-weight: 800; margin: 0; }
+.ae-icon {
+    font-size: 2.8rem;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+    flex-shrink: 0;
+}
 
-.ae-features {
+.ae-header h3 {
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 4px;
+}
+
+.ae-header p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.ae-features-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+    gap: 14px;
 }
 
-.ae-features span {
+.ae-f-item {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 8px;
+    background: rgba(255,107,53,0.07);
+    border: 1px solid rgba(255,107,53,0.18);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 0.85rem;
     font-weight: 600;
-    color: var(--text-secondary);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
 }
 
-.ae-features i { color: #10B981; }
+.ae-f-item:hover {
+    background: rgba(255,107,53,0.14);
+    transform: translateY(-2px);
+}
 
-/* ── Success Banner ─────────────────────────────────────── */
-.success-banner {
-    background: linear-gradient(135deg, #ff8c42, #ff6b35);
+.ae-f-item i {
+    color: #ff6b35;
+    font-size: 0.9rem;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TIMELINE — parcours vers le permis
+══════════════════════════════════════════════════════════════ */
+.about-timeline {
+    position: relative;
+    margin: 32px 0;
+    padding-left: 32px;
+}
+
+/* Ligne verticale */
+.about-timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, #ff6b35, #f7931e, #10B981, #3B82F6);
+    border-radius: 2px;
+    opacity: 0.5;
+}
+
+/* Item de timeline */
+.at-item {
+    position: relative;
+    margin: 0 0 28px;
+    padding-left: 48px;
+    opacity: 0;
+    transform: translateX(-16px);
+}
+
+.at-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.at-item.stagger-1 { transition-delay: 0.05s; }
+.at-item.stagger-2 { transition-delay: 0.14s; }
+.at-item.stagger-3 { transition-delay: 0.23s; }
+.at-item.stagger-4 { transition-delay: 0.32s; }
+.at-item.stagger-5 { transition-delay: 0.41s; }
+
+/* Pastille / dot */
+.at-dot {
+    position: absolute;
+    left: -18px;
+    top: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 3px solid #ff6b35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    z-index: 2;
+    box-shadow: 0 0 0 4px var(--bg-body, white);
+    transition: transform 0.25s ease;
+}
+
+.at-item:hover .at-dot { transform: scale(1.15); }
+
+/* Carte de timeline */
+.at-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md, 12px);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.at-item:hover .at-card {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover, 0 8px 30px rgba(0,0,0,0.15));
+    border-color: rgba(255,107,53,0.25);
+}
+
+.at-year {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+    font-family: var(--font-mono, monospace);
+}
+
+.at-title {
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.at-body {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 12px;
+}
+
+.at-tag-box { }
+
+/* ══════════════════════════════════════════════════════════════
+   BANNER SUCCÈS
+══════════════════════════════════════════════════════════════ */
+.permis-success-banner {
+    background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 50%, #f7931e 100%);
     color: white;
-    padding: 3rem;
-    border-radius: 24px;
+    padding: 2.8rem 2rem;
+    border-radius: var(--radius-xl, 20px);
     text-align: center;
-    margin: 4rem 0;
+    margin: 3rem 0;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 15px 35px rgba(255, 107, 53, 0.3);
+    box-shadow: 0 15px 40px rgba(255,107,53,0.35);
+    opacity: 0;
+    transform: translateY(20px);
 }
 
-.success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
-.success-banner h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+.permis-success-banner.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
 
-/* ── Benefits Grid ──────────────────────────────────────── */
-.benefits-grid {
+.permis-success-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.psb-icon {
+    font-size: 3.2rem;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+    animation: trophyPop 1.5s ease-out;
+}
+
+@keyframes trophyPop {
+    0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+    70%  { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.permis-success-banner h2 {
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 800;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.permis-success-banner p {
+    font-size: 0.95rem;
+    opacity: 0.88;
+    position: relative;
+    z-index: 1;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GALERIE DOCUMENTS — cert-grid
+══════════════════════════════════════════════════════════════ */
+.cert-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0 40px;
 }
 
-.benefit-card {
+.cert-card {
     background: var(--bg-card);
-    padding: 2rem;
-    border-radius: 20px;
-    text-align: center;
-    border: 1px solid var(--border-color);
-    transition: all 0.3s ease;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md, 12px);
+    overflow: hidden;
+    transition: all 0.28s ease;
+    opacity: 0;
+    transform: translateY(18px);
 }
 
-.benefit-card:hover {
-    transform: translateY(-10px);
+.cert-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.cert-card.stagger-1 { transition-delay: 0.05s; }
+.cert-card.stagger-2 { transition-delay: 0.14s; }
+.cert-card.stagger-3 { transition-delay: 0.23s; }
+
+.cert-card:hover {
     border-color: #ff6b35;
-    box-shadow: var(--shadow-lg);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 32px rgba(255,107,53,0.18);
 }
 
-.benefit-card i {
-    font-size: 2.5rem;
-    color: #ff6b35;
-    margin-bottom: 1.2rem;
+.cert-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
     display: block;
+    transition: transform 0.35s ease;
+    background: var(--bg-surface, #f5f5f5);
 }
 
-.benefit-card p {
-    font-weight: 700;
-    line-height: 1.4;
+.cert-card:hover img { transform: scale(1.06); }
+
+.cert-info {
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
     color: var(--text-primary);
-    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid var(--border-color);
 }
 
-/* ── Simple Lightbox ────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════
+   LIGHTBOX
+══════════════════════════════════════════════════════════════ */
 .p-lightbox {
     display: none;
     position: fixed;
+    inset: 0;
     z-index: 9999;
-    left: 0; top: 0;
-    width: 100%; height: 100%;
-    background-color: rgba(0,0,0,0.9);
+    background: rgba(0,0,0,0.93);
+    backdrop-filter: blur(10px);
     justify-content: center;
     align-items: center;
-    backdrop-filter: blur(8px);
 }
 
+.p-lightbox.open { display: flex; }
+
 .p-content {
-    max-width: 90%;
-    max-height: 85%;
+    max-width: 90vw;
+    max-height: 85vh;
     border-radius: 12px;
-    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+    object-fit: contain;
 }
 
 .p-close {
     position: absolute;
-    top: 30px; right: 35px;
-    color: #f1f1f1;
-    font-size: 40px;
-    font-weight: bold;
+    top: 20px;
+    right: 28px;
+    color: rgba(255,255,255,0.85);
+    font-size: 2.4rem;
+    font-weight: 700;
     cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s ease, transform 0.2s ease;
+    background: none;
+    border: none;
 }
 
+.p-close:hover { color: white; transform: scale(1.15) rotate(10deg); }
+
+/* ══════════════════════════════════════════════════════════════
+   ANIMATIONS FADE-IN
+══════════════════════════════════════════════════════════════ */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
-    .ae-features { flex-direction: column; gap: 0.5rem; }
-    .success-banner { padding: 2rem 1.5rem; }
-    .success-banner h2 { font-size: 1.5rem; }
+    .permis-hero-text { padding: 40px 16px 36px; }
+    .permis-hero-text h1 { font-size: 1.6rem; }
+    .permis-hero-badge { font-size: 0.82rem; padding: 8px 18px; }
+    .permis-hero-stats { gap: 8px; }
+    .phs { min-width: 88px; padding: 10px 12px; }
+    .phs-val { font-size: 1.5rem; }
+
+    /* Blocs alternés → colonne unique */
+    .permis-block,
+    .permis-block.block-rtl {
+        grid-template-columns: 1fr;
+    }
+    .permis-block-icon-side {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 1.4rem;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+    }
+    .permis-block.block-rtl .permis-block-icon-side {
+        order: 0;
+        border-left: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .permis-block-content { padding: 1.4rem; }
+
+    .ae-glass-card { padding: 1.6rem 1.4rem; }
+    .ae-features-grid { gap: 8px; }
+
+    .about-timeline { padding-left: 20px; }
+    .about-timeline::before { left: 10px; }
+    .at-item { padding-left: 36px; }
+    .at-dot { left: -26px; width: 30px; height: 30px; font-size: 0.85rem; }
+
+    .permis-success-banner { padding: 2rem 1.4rem; }
+    .permis-success-banner h2 { font-size: 1.4rem; }
+
+    .cert-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+    .permis-hero-text h1 { font-size: 1.35rem; }
+    .permis-hero-icon { font-size: 2.8rem; }
+    .phs { min-width: 76px; padding: 8px 10px; }
+    .phs-val { font-size: 1.3rem; }
+    .phs-icon { font-size: 1.2rem; }
+
+    .cert-grid { grid-template-columns: 1fr; }
+    .at-card { padding: 14px 16px; }
 }
