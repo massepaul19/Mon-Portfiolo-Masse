@@ -1,0 +1,152 @@
+/* ============================================================
+   css/pages/about/permis.css
+   Styles pour "Mon Permis" — À Propos
+   ============================================================ */
+
+/* ── Hero Spécifique ────────────────────────────────────── */
+.permis-hero-wrap {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.permis-hero-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: carBounce 2s infinite;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+}
+
+@keyframes carBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ── Auto-École Card ────────────────────────────────────── */
+.auto-ecole-card {
+    background: var(--bg-card);
+    border-left: 6px solid #ff6b35;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.ae-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.ae-header i { font-size: 2rem; color: #ff6b35; }
+.ae-header h3 { font-size: 1.5rem; font-weight: 800; margin: 0; }
+
+.ae-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.ae-features span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.ae-features i { color: #10B981; }
+
+/* ── Success Banner ─────────────────────────────────────── */
+.success-banner {
+    background: linear-gradient(135deg, #ff8c42, #ff6b35);
+    color: white;
+    padding: 3rem;
+    border-radius: 24px;
+    text-align: center;
+    margin: 4rem 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(255, 107, 53, 0.3);
+}
+
+.success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+.success-banner h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+
+/* ── Benefits Grid ──────────────────────────────────────── */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.benefit-card {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-10px);
+    border-color: #ff6b35;
+    box-shadow: var(--shadow-lg);
+}
+
+.benefit-card i {
+    font-size: 2.5rem;
+    color: #ff6b35;
+    margin-bottom: 1.2rem;
+    display: block;
+}
+
+.benefit-card p {
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* ── Simple Lightbox ────────────────────────────────────── */
+.p-lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+}
+
+.p-content {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 12px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+}
+
+.p-close {
+    position: absolute;
+    top: 30px; right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .ae-features { flex-direction: column; gap: 0.5rem; }
+    .success-banner { padding: 2rem 1.5rem; }
+    .success-banner h2 { font-size: 1.5rem; }
+}

@@ -1,19 +1,27 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="bleu">
+<html lang="fr" data-theme="">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio de Paul-Basthylle Masse Masse — Mon Cursus">
+    <meta name="description" content="Portfolio de Paul-Basthylle Masse Masse — Cursus Scolaire & Formation">
     <meta name="author" content="Paul-Basthylle Masse Masse">
-    <title>Mon Cursus — Paul-Basthylle Masse Masse</title>
+    <title>Cursus Scolaire — Paul-Basthylle Masse Masse</title>
 
+    <!-- Thème (appliqué immédiatement avant tout rendu) -->
+    <script src="../js/core/theme.js"></script>
+
+    <!-- Font Awesome 6 -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
           crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+          rel="stylesheet">
 
+    <!-- CSS — ordre important -->
     <link rel="stylesheet" href="../css/base/variables.css">
     <link rel="stylesheet" href="../css/base/reset.css">
     <link rel="stylesheet" href="../css/base/typography.css">
@@ -24,11 +32,10 @@
     <link rel="stylesheet" href="../css/components/badges.css">
     <link rel="stylesheet" href="../css/components/modal.css">
     <link rel="stylesheet" href="../css/components/animations.css">
-    <link rel="stylesheet" href="../css/pages/home.css">
-    <link rel="stylesheet" href="../css/pages/domain.css">
-    <link rel="stylesheet" href="../css/pages/skills.css">
-    <link rel="stylesheet" href="../css/pages/contact.css">
+    <!-- Styles communs about/ -->
     <link rel="stylesheet" href="../css/pages/about.css">
+    <!-- Styles spécifiques cursus -->
+    <link rel="stylesheet" href="../css/pages/about/cursus.css">
 </head>
 <body>
 
@@ -36,25 +43,22 @@
     <main id="main-content"></main>
     <div id="footer-container"></div>
 
-    <script src="../js/core/theme.js"></script>
-
+    <!-- JS — Traductions d'abord -->
     <script src="../js/data/translations/fr.js"></script>
     <script src="../js/data/translations/en.js"></script>
     <script src="../js/data/translations/ru.js"></script>
     <script src="../js/data/translations/de.js"></script>
-    <script src="../js/data/domains.js"></script>
-    <script src="../js/data/projects.js"></script>
-    <script src="../js/data/skills.js"></script>
 
+    <!-- Core -->
     <script src="../js/core/translator.js"></script>
-    <script src="../js/core/i18n.js"></script>
     <script src="../js/core/navbar.js"></script>
     <script src="../js/core/main.js"></script>
 
+    <!-- Components -->
     <script src="../js/components/footer.js"></script>
     <script src="../js/components/animations.js"></script>
-    <script src="../js/components/modal.js"></script>
 
+    <!-- Page cursus -->
     <script src="../js/pages/about/cursus.js"></script>
 
 </body>
