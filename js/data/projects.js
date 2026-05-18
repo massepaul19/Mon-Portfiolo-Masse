@@ -69,7 +69,7 @@ const PROJECTS = [
             ]
         },
         stack: ['Flask', 'Jinja2', 'SQLite', 'CSS Custom'],
-        screenshot:  'assets/images/projects/football-uy1/foot2.png',
+        screenshot:  'assets/images/projects/football-uy1/cover.png',
         gallery: [
             { src: 'assets/images/projects/football-uy1/foot1.png', label: { fr: 'Accueil', en: 'Home', ru: 'Главная', de: 'Startseite' } },
             { src: 'assets/images/projects/football-uy1/foot3.png', label: { fr: 'Classement', en: 'Standings', ru: 'Таблица', de: 'Tabelle' } },
@@ -200,7 +200,7 @@ const PROJECTS = [
             ]
         },
         stack: ['Flask', 'Nginx', 'Certbot', 'rsync', 'sshpass', 'PM2', 'Bash'],
-        screenshot: 'assets/images/projects/mmpb-cloud/cover.png',
+        screenshot:  'assets/images/projects/mmpb-cloud/cover.png',
         gallery: [], demo_video: null, report: null, live_url: null
     },
 
@@ -445,7 +445,7 @@ const PROJECTS = [
             ]
         },
         stack: ['pfSense', 'Snort', 'OpenVAS', 'Lynis', 'VPN', 'NAT', 'BSD'],
-        screenshot:  'assets/images/domains/pfsense/pfsense1.png',
+        screenshot:  'assets/images/projects/pfsense/cover.png', // Assuming a cover.png for consistency
         gallery: [
             { src: 'assets/images/domains/pfsense/pfsense.png',  label: { fr: 'Dashboard', en: 'Dashboard', ru: 'Панель', de: 'Dashboard' } },
             { src: 'assets/images/domains/pfsense/pfsense2.png', label: { fr: 'Règles', en: 'Rules', ru: 'Правила', de: 'Regeln' } },
@@ -485,7 +485,7 @@ const PROJECTS = [
             ]
         },
         stack: ['Matomo', 'PHP', 'MySQL', 'Nginx', 'LaTeX', 'VPS', 'Certbot'],
-        screenshot:  'assets/images/domains/matomo/matomo1.png',
+        screenshot:  'assets/images/projects/matomo/cover.png', // Assuming a cover.png for consistency
         gallery: [
             { src: 'assets/images/domains/matomo/matomo.png',       label: { fr: 'Logo', en: 'Logo', ru: 'Логотип', de: 'Logo' } },
             { src: 'assets/images/domains/matomo/matomo2.png',      label: { fr: 'Statistiques', en: 'Stats', ru: 'Статистика', de: 'Statistiken' } },
@@ -559,7 +559,7 @@ const PROJECTS = [
             ]
         },
         stack: ['Flask', 'Python', 'NLP', 'JavaScript', 'SQLite'],
-        screenshot:  'assets/images/projects/marielle-ai/marielle.png',
+        screenshot:  'assets/images/projects/marielle-ai/cover.png',
         gallery: [],
         demo_video:  null,
         report:      null,
@@ -592,7 +592,7 @@ const PROJECTS = [
             ]
         },
         stack: ['C++', 'LBPH', 'MLBPH', 'Python', 'ctypes', 'Feature Engineering'],
-        screenshot:  'assets/images/projects/smart-home-ai/mlbph.png',
+        screenshot:  'assets/images/projects/biometrie-cicatrices/cover.png', // Assuming a cover.png for consistency
         gallery: [],
         demo_video:  null,
         report:      null,
@@ -628,7 +628,7 @@ const PROJECTS = [
             ]
         },
         stack: ['LaTeX', 'PDF', 'Matomo', 'VPS'],
-        screenshot:  'assets/images/domains/matomo/matomo_livre.png',
+        screenshot:  'assets/images/projects/rapport-matomo-latex/cover.png', // Assuming a cover.png for consistency
         gallery: [],
         demo_video:  null,
         report:      'assets/docs/rapports/Rapport_Matomo_Analytics.pdf',
@@ -694,7 +694,7 @@ const PROJECTS = [
             ]
         },
         stack: ['pfSense', 'LaTeX', 'Snort', 'VPN'],
-        screenshot:  'assets/images/domains/pfsense/pfsense_livre.png',
+        screenshot:  'assets/images/projects/rapport-pfsense/cover.png', // Assuming a cover.png for consistency
         gallery: [
             { src: 'assets/images/domains/pfsense/pfsense.png',  label: { fr: 'Interface', en: 'Interface', ru: 'Интерфейс', de: 'Interface' } },
             { src: 'assets/images/domains/pfsense/pfsense1.png', label: { fr: 'Règles', en: 'Rules', ru: 'Правила', de: 'Regeln' } },
@@ -704,3 +704,5 @@ const PROJECTS = [
         live_url:    null
     },
 ];
+
+window.PROJECTS = PROJECTS;

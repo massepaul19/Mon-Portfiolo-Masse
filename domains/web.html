@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfolio de Paul-Basthylle Masse Masse — Web Full-Stack">
     <meta name="author" content="Paul-Basthylle Masse Masse">
+    <meta name="theme-color" content="#0f172a">
     <title>Web Full-Stack — Paul-Basthylle Masse Masse</title>
 
+    <!-- ── Fonts & Icons ── -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
           crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -14,30 +16,41 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+    <!-- ── CSS Base ── -->
     <link rel="stylesheet" href="../css/base/variables.css">
     <link rel="stylesheet" href="../css/base/reset.css">
     <link rel="stylesheet" href="../css/base/typography.css">
     <link rel="stylesheet" href="../css/base/global.css">
+
+    <!-- ── CSS Composants ── -->
     <link rel="stylesheet" href="../css/components/navbar.css">
     <link rel="stylesheet" href="../css/components/footer.css">
     <link rel="stylesheet" href="../css/components/cards.css">
     <link rel="stylesheet" href="../css/components/badges.css">
     <link rel="stylesheet" href="../css/components/modal.css">
     <link rel="stylesheet" href="../css/components/animations.css">
-    <link rel="stylesheet" href="../css/pages/home.css">
+
+    <!-- ── CSS Pages ── -->
     <link rel="stylesheet" href="../css/pages/domain.css">
-    <link rel="stylesheet" href="../css/pages/skills.css">
-    <link rel="stylesheet" href="../css/pages/contact.css">
-    <link rel="stylesheet" href="../css/pages/about.css">
+
+    <!-- ── CSS Spécifique domaine ── -->
+    <link rel="stylesheet" href="../css/pages/domains/web.css">
 </head>
 <body>
 
+    <!-- Navbar injectée par navbar.js -->
     <div id="navbar-container"></div>
+
+    <!-- Contenu injecté par domain.js -->
     <main id="main-content"></main>
+
+    <!-- Footer injecté par footer.js -->
     <div id="footer-container"></div>
 
+    <!-- ── Core (en premier) ── -->
     <script src="../js/core/theme.js"></script>
 
+    <!-- ── Data ── -->
     <script src="../js/data/translations/fr.js"></script>
     <script src="../js/data/translations/en.js"></script>
     <script src="../js/data/translations/ru.js"></script>
@@ -46,16 +59,22 @@
     <script src="../js/data/projects.js"></script>
     <script src="../js/data/skills.js"></script>
 
+    <!-- ── Core (après data) ── -->
     <script src="../js/core/translator.js"></script>
     <script src="../js/core/i18n.js"></script>
     <script src="../js/core/navbar.js"></script>
     <script src="../js/core/main.js"></script>
 
+    <!-- ── Composants ── -->
     <script src="../js/components/footer.js"></script>
     <script src="../js/components/animations.js"></script>
     <script src="../js/components/modal.js"></script>
 
+    <!-- ── Moteur générique domaine ── -->
     <script src="../js/pages/domain.js"></script>
+
+    <!-- ── JS Spécifique domaine ── -->
+    <script src="../js/pages/domains/web.js"></script>
 
 </body>
 </html>
