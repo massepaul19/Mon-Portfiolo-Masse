@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* ── 1. VPS & INFRASTRUCTURE ─────────────────────────── */
         {
             id: 'vps-infra',
-            icon: '🖥️',
+            icon: '',
             color: '#7B61FF',
             badge: 'devops',
             badgeLabel: { fr: 'DevOps', en: 'DevOps', ru: 'DevOps', de: 'DevOps' },
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* ── 2. NGINX, PROXY & DÉPLOIEMENT ──────────────────── */
         {
             id: 'nginx-deploy',
-            icon: '🔀',
+            icon: '',
             color: '#10B981',
             badge: 'devops',
             badgeLabel: { fr: 'DevOps', en: 'DevOps', ru: 'DevOps', de: 'DevOps' },
@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* ── 3. SSH, SCP & OUTILS RÉSEAU ─────────────────────── */
         {
             id: 'ssh-reseau',
-            icon: '🔐',
+            icon: '',
             color: '#F59E0B',
             badge: 'securite',
             badgeLabel: { fr: 'Sécurité', en: 'Security', ru: 'Безопасность', de: 'Sicherheit' },
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* ── 4. ADMINISTRATION LINUX ─────────────────────────── */
         {
             id: 'linux-admin',
-            icon: '🐧',
+            icon: '',
             color: '#00D4FF',
             badge: 'devops',
             badgeLabel: { fr: 'DevOps', en: 'DevOps', ru: 'DevOps', de: 'DevOps' },
@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* ── 5. DÉVELOPPEMENT BACKEND ─────────────────────────── */
         {
             id: 'backend-dev',
-            icon: '⚙️',
+            icon: '',
             color: '#534AB7',
             badge: 'web',
             badgeLabel: { fr: 'Backend', en: 'Backend', ru: 'Бэкенд', de: 'Backend' },
@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* ── 6. TEMPS RÉEL & WEBRTC ───────────────────────────── */
         {
             id: 'temps-reel',
-            icon: '📡',
+            icon: '',
             color: '#FF6B35',
             badge: 'streaming',
             badgeLabel: { fr: 'Temps Réel', en: 'Real-Time', ru: 'Реальное время', de: 'Echtzeit' },
@@ -239,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* ── 7. IOT & EMBARQUÉ ────────────────────────────────── */
         {
             id: 'iot-embarque',
-            icon: '🔌',
+            icon: '',
             color: '#10B981',
             badge: 'iot',
             badgeLabel: { fr: 'IoT / Embarqué', en: 'IoT / Embedded', ru: 'IoT / Встраиваемые', de: 'IoT / Embedded' },
@@ -276,7 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* ── 8. SÉCURITÉ ──────────────────────────────────────── */
         {
             id: 'securite',
-            icon: '🛡️',
+            icon: '',
             color: '#F59E0B',
             badge: 'securite',
             badgeLabel: { fr: 'Sécurité', en: 'Security', ru: 'Безопасность', de: 'Sicherheit' },
@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* ── 9. IA, VISION & AUDIO ────────────────────────────── */
         {
             id: 'ia-vision',
-            icon: '🤖',
+            icon: '',
             color: '#8B5CF6',
             badge: 'ia',
             badgeLabel: { fr: 'IA / Vision', en: 'AI / Vision', ru: 'ИИ / Зрение', de: 'KI / Vision' },
@@ -348,7 +348,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* ── 10. APPRENTISSAGE AUTONOME & MINDSET ─────────────── */
         {
             id: 'dev-perso',
-            icon: '🧠',
+            icon: '',
             color: '#EC4899',
             badge: 'web',
             badgeLabel: { fr: 'Mindset', en: 'Mindset', ru: 'Мышление', de: 'Mindset' },
@@ -474,18 +474,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 </p>
             </div>
             <div class="prod-grid fade-in-up">
-                <div class="prod-card"><span class="prod-icon">📺</span><div class="prod-name">zoomia-mmpb-tv.services-ztf.com</div><a href="https://zoomia-mmpb-tv.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
-                <div class="prod-card"><span class="prod-icon">🔌</span><div class="prod-name">smart-h-paulo-ai.services-ztf.com</div><a href="https://smart-h-paulo-ai.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
-                <div class="prod-card"><span class="prod-icon">🖥️</span><div class="prod-name">share-screen.services-ztf.com</div><a href="https://share-screen.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
-                <div class="prod-card"><span class="prod-icon">🤖</span><div class="prod-name">emy-bassa.services-ztf.com</div><a href="https://emy-bassa.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
-                <div class="prod-card"><span class="prod-icon">⚽</span><div class="prod-name">football-uy1.services-ztf.com</div><a href="https://football-uy1.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
-                <div class="prod-card"><span class="prod-icon">⛪</span><div class="prod-name">cmci-obili.services-ztf.com</div><a href="https://cmci-obili.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
-                <div class="prod-card"><span class="prod-icon">📊</span><div class="prod-name">matomo.services-ztf.com</div><a href="https://matomo.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
-                <div class="prod-card"><span class="prod-icon">🗣️</span><div class="prod-name">Lingua AI (mmpb-l.ai)</div><a href="https://mmpb-l.ai.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
-                <div class="prod-card"><span class="prod-icon">☁️</span><div class="prod-name">mmpb-cloud.services-ztf.com</div><div class="prod-private"><i class="fas fa-lock"></i> Privé</div></div>
-                <div class="prod-card"><span class="prod-icon">🕊️</span><div class="prod-name">obseques-gpk.services-ztf.com</div><a href="https://obseques-gpk.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
-                <div class="prod-card"><span class="prod-icon">🛒</span><div class="prod-name">bnm-integrity.services-ztf.com</div><a href="https://bnm-integrity.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
-                <div class="prod-card"><span class="prod-icon">🌐</span><div class="prod-name">other-paulo-* (4 sites clients)</div><div class="prod-private"><i class="fas fa-lock"></i> Clients</div></div>
+                <div class="prod-card"><span class="prod-icon"></span><div class="prod-name">zoomia-mmpb-tv.services-ztf.com</div><a href="https://zoomia-mmpb-tv.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
+                <div class="prod-card"><span class="prod-icon"></span><div class="prod-name">smart-h-paulo-ai.services-ztf.com</div><a href="https://smart-h-paulo-ai.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
+                <div class="prod-card"><span class="prod-icon"></span><div class="prod-name">share-screen.services-ztf.com</div><a href="https://share-screen.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
+                <div class="prod-card"><span class="prod-icon"></span><div class="prod-name">emy-bassa.services-ztf.com</div><a href="https://emy-bassa.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
+                <div class="prod-card"><span class="prod-icon"></span><div class="prod-name">football-uy1.services-ztf.com</div><a href="https://football-uy1.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
+                <div class="prod-card"><span class="prod-icon"></span><div class="prod-name">cmci-obili.services-ztf.com</div><a href="https://cmci-obili.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
+                <div class="prod-card"><span class="prod-icon"></span><div class="prod-name">matomo.services-ztf.com</div><a href="https://matomo.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
+                <div class="prod-card"><span class="prod-icon"></span><div class="prod-name">Lingua AI (mmpb-l.ai)</div><a href="https://mmpb-l.ai.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
+                <div class="prod-card"><span class="prod-icon"></span><div class="prod-name">mmpb-cloud.services-ztf.com</div><div class="prod-private"><i class="fas fa-lock"></i> Privé</div></div>
+                <div class="prod-card"><span class="prod-icon"></span><div class="prod-name">obseques-gpk.services-ztf.com</div><a href="https://obseques-gpk.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
+                <div class="prod-card"><span class="prod-icon"></span><div class="prod-name">bnm-integrity.services-ztf.com</div><a href="https://bnm-integrity.services-ztf.com" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i></a></div>
+                <div class="prod-card"><span class="prod-icon"></span><div class="prod-name">other-paulo-* (4 sites clients)</div><div class="prod-private"><i class="fas fa-lock"></i> Clients</div></div>
             </div>
         </div>
     </section>

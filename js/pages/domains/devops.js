@@ -237,7 +237,7 @@ cta_skills: 'Meine Fähigkeiten ansehen',
     const DEVOPS_EXPERIENCES = [
         {
             id: 'vps-infra',
-            icon: '☁️',
+            icon: '',
             color: '#7B61FF',
             title: 'exp_vps_title',
             summary: 'exp_vps_summary',
@@ -251,7 +251,7 @@ cta_skills: 'Meine Fähigkeiten ansehen',
         },
         {
             id: 'nginx-deploy',
-            icon: '🚀',
+            icon: '',
             color: '#10B981',
             title: 'exp_nginx_title',
             summary: 'exp_nginx_summary',
@@ -265,7 +265,7 @@ cta_skills: 'Meine Fähigkeiten ansehen',
         },
         {
             id: 'ssh-reseau',
-            icon: '🔑',
+            icon: '',
             color: '#F59E0B',
             title: 'exp_ssh_title',
             summary: 'exp_ssh_summary',
@@ -279,7 +279,7 @@ cta_skills: 'Meine Fähigkeiten ansehen',
         },
         {
             id: 'linux-admin',
-            icon: '🐧',
+            icon: '',
             color: '#00D4FF',
             title: 'exp_linux_admin_title',
             summary: 'exp_linux_admin_summary',
@@ -390,7 +390,7 @@ cta_skills: 'Meine Fähigkeiten ansehen',
                                     <div class="tech-badges">
                                         ${exp.tools.map(tool => `<span class="tech-badge">${tool}</span>`).join('')}
                                     </div>
-                                    ${exp.errors ? `<div class="exp-error"><div class="exp-error-title">⚠️ ${t('errors_lessons')}</div><p>${t(exp.errors)}</p></div>` : ''}
+                                    ${exp.errors ? `<div class="exp-error"><div class="exp-error-title">${t('errors_lessons')}</div><p>${t(exp.errors)}</p></div>` : ''}
                                 </div>
                             </div>
                         `).join('')}

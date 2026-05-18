@@ -33,7 +33,7 @@ function openProjectModal(projectId) {
 
     /* ── Vidéo démo ─── */
     const videoHTML = project.demo_video
-        ? `<div class="modal-section-title">🎬 DÉMO VIDÉO</div>
+        ? `<div class="modal-section-title">DÉMO VIDÉO</div>
            <video class="modal-video" controls preload="none">
                <source src="${prefix}${project.demo_video}" type="video/mp4">
            </video>`
@@ -42,7 +42,7 @@ function openProjectModal(projectId) {
     /* ── Lien live ─── */
     const liveHTML = project.live_url
         ? `<a class="modal-link modal-link-primary" href="${project.live_url}" target="_blank" rel="noopener">
-               🔗 Voir le site en ligne
+               Voir le site en ligne
            </a>`
         : '';
 
@@ -53,7 +53,7 @@ function openProjectModal(projectId) {
 
     /* ── Highlights ─── */
     const hlHTML = hl.length
-        ? `<div class="modal-section-title">⚡ POINTS CLÉS</div>
+        ? `<div class="modal-section-title">POINTS CLÉS</div>
            <ul class="modal-highlights">
                ${hl.map(h => `<li>${h}</li>`).join('')}
            </ul>`
@@ -78,7 +78,7 @@ function openProjectModal(projectId) {
             <div class="modal-body">
                 <p class="modal-desc">${desc}</p>
                 ${videoHTML}
-                <div class="modal-section-title">🛠️ STACK TECHNIQUE</div>
+                <div class="modal-section-title">STACK TECHNIQUE</div>
                 <div class="modal-stack">${stackHTML}</div>
                 ${hlHTML}
                 <div class="modal-links">${liveHTML}</div>
@@ -113,8 +113,8 @@ function _escListener(e) {
 
 function _domainIcon(domain) {
     const icons = {
-        web:'🌐', streaming:'📡', iot:'🔌', devops:'🖥️',
-        securite:'🛡️', analyse:'📊', ia:'🤖', academique:'📚'
+        web:'', streaming:'', iot:'', devops:'',
+        securite:'', analyse:'', ia:'', academique:''
     };
-    return icons[domain] || '📁';
+    return icons[domain] || '';
 }

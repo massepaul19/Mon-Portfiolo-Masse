@@ -26,5 +26,5 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
-    console.log('%c PBM Portfolio v2 🚀 ', 'background:#00D4FF;color:#0A0E1A;font-weight:bold;padding:4px 10px;border-radius:4px;');
+    console.log('%c PBM Portfolio v2 ', 'background:#00D4FF;color:#0A0E1A;font-weight:bold;padding:4px 10px;border-radius:4px;');
 });

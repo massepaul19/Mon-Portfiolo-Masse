@@ -81,6 +81,7 @@ function toggleTheme() {
    Les boutons [data-theme-pick] sont injectés par navbar.js
    après le chargement — on sync une fois le DOM prêt.
 ─────────────────────────────────────────────────────────── */
+
 document.addEventListener('DOMContentLoaded', () => {
     const current = getStoredTheme();
     /* Ré-appliquer pour synchroniser les boutons navbar */
